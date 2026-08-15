@@ -1,0 +1,1491 @@
+/* =============================================================
+   KESTRO AI - website + demo-request handler
+   Serves kestro.co.nz and texts you every lead from the form.
+
+   To change the site: edit the HTML inside the backticks below.
+   To make the form work: add these secrets in
+   Settings > Variables and Secrets (same values as the
+   kestro-receptionist worker):
+     TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN,
+     TWILIO_FROM_NUMBER, OWNER_PHONE_NUMBER
+   Until those exist the form still accepts submissions and
+   logs them - it just cannot text you.
+   ============================================================= */
+
+const HTML = `<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestro AI — AI Phone Receptionist for New Zealand Trades</title>
+<meta name="description" content="Kestro AI answers the calls you miss. An AI phone receptionist for New Zealand tradespeople. Keeps your existing number, texts you the job details in seconds. Auckland based.">
+<meta name="theme-color" content="#0a1119">
+<meta property="og:title" content="Kestro AI — AI Phone Receptionist for NZ Trades">
+<meta property="og:description" content="Most calls to small trade businesses go unanswered. Kestro answers the ones you miss and texts you the job in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:url" content="https://kestro.co.nz">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e7c68'/><text x='50' y='72' font-size='62' font-family='system-ui,sans-serif' font-weight='800' fill='white' text-anchor='middle'>K</text></svg>">
+<style>
+  :root{
+    --ink:#0a1119; --ink-2:#16202c;
+    --body:#465a6e; --body-2:#7d8fa3;
+    --line:#e2e8ee; --line-dark:#22303f;
+    --bg:#ffffff; --bg-alt:#f6f9fb;
+    --brand:#0e7c68; --brand-dark:#0a5d4e; --brand-soft:#e6f4f0; --brand-glow:#3ddcb6;
+    --warn:#b4531a; --warn-soft:#fdf1e7;
+    --r:16px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:var(--brand);text-decoration:none}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.12}
+  ::selection{background:var(--brand);color:#fff}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff !important;
+       padding:14px 26px;border-radius:999px;font-weight:650;font-size:15.5px;border:0;cursor:pointer;
+       transition:transform .15s ease,background .15s ease,box-shadow .15s ease;box-shadow:0 6px 20px rgba(14,124,104,.22)}
+  .btn:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 10px 26px rgba(14,124,104,.3)}
+  .btn-ghost{background:transparent;color:#fff !important;border:1.5px solid rgba(255,255,255,.32);box-shadow:none}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+  .btn-line{background:transparent;color:var(--brand) !important;border:1.5px solid var(--brand);box-shadow:none}
+  .btn-line:hover{background:var(--brand-soft)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:100;background:rgba(10,17,25,.86);backdrop-filter:blur(14px);
+         border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:800;font-size:20.5px;letter-spacing:-.03em;color:#fff}
+  .logo i{color:var(--brand-glow);font-style:normal}
+  .nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  .nav ul a{color:#a9bccd;font-size:15px;font-weight:500}
+  .nav ul a:hover{color:#fff}
+  .nav .btn{padding:11px 20px;font-size:14.5px}
+  @media(max-width:840px){.nav ul li:not(.cta){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--ink);color:#fff;padding:100px 0 108px;overflow:hidden}
+  .hero:before{content:"";position:absolute;width:820px;height:820px;right:-260px;top:-380px;border-radius:50%;
+               background:radial-gradient(circle,rgba(14,124,104,.42) 0%,rgba(14,124,104,0) 68%)}
+  .hero:after{content:"";position:absolute;width:560px;height:560px;left:-220px;bottom:-320px;border-radius:50%;
+              background:radial-gradient(circle,rgba(61,220,182,.16) 0%,rgba(61,220,182,0) 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+        color:#cfe3dc;font-weight:600;font-size:13px;padding:7px 16px;border-radius:999px;margin-bottom:26px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand-glow);box-shadow:0 0 0 0 rgba(61,220,182,.6);
+       animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,182,.55)}70%{box-shadow:0 0 0 11px rgba(61,220,182,0)}100%{box-shadow:0 0 0 0 rgba(61,220,182,0)}}
+  h1{font-size:clamp(38px,6vw,66px);font-weight:800;max-width:15ch}
+  h1 em{font-style:normal;color:var(--brand-glow)}
+  .lede{font-size:clamp(17px,2vw,20.5px);color:#a9bccd;margin-top:24px;max-width:54ch;line-height:1.6}
+  .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+  .microcopy{margin-top:20px;font-size:14px;color:#7d94a8}
+
+  /* ---------- stat bar ---------- */
+  .statbar{background:var(--ink-2);border-top:1px solid var(--line-dark);padding:0}
+  .stats3{display:grid;grid-template-columns:repeat(3,1fr)}
+  .stat{padding:38px 28px;border-right:1px solid var(--line-dark)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:clamp(32px,4.4vw,44px);font-weight:800;color:var(--brand-glow);letter-spacing:-.03em;line-height:1}
+  .stat span{display:block;color:#94a9bd;font-size:14.5px;margin-top:10px;line-height:1.5}
+  @media(max-width:800px){.stats3{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line-dark)}}
+
+  /* ---------- generic section ---------- */
+  section{padding:96px 0}
+  .alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{display:inline-block;color:var(--brand);font-weight:700;font-size:12.5px;letter-spacing:.14em;
+          text-transform:uppercase;margin-bottom:16px}
+  h2{font-size:clamp(28px,4.2vw,42px);font-weight:800;max-width:19ch}
+  .sub{color:var(--body);margin-top:18px;max-width:62ch;font-size:17.5px}
+  .center{text-align:center}
+  .center h2,.center .sub{margin-left:auto;margin-right:auto}
+
+  /* ---------- calculator ---------- */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:52px;align-items:stretch}
+  @media(max-width:900px){.calc{grid-template-columns:1fr}}
+  .calc-in{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px}
+  .field{margin-bottom:30px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:15.5px;margin-bottom:14px}
+  .field .val{color:var(--brand);font-weight:800;font-size:19px}
+  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:var(--line);outline:0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:var(--brand);cursor:pointer;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brand);cursor:pointer;
+    border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+  .hint{font-size:13.5px;color:var(--body-2);margin-top:10px}
+  .calc-out{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;display:flex;flex-direction:column;justify-content:center}
+  .calc-out .lbl{color:#8fa4b8;font-size:14.5px;font-weight:600;letter-spacing:.02em}
+  .bignum{font-size:clamp(44px,7vw,68px);font-weight:800;letter-spacing:-.04em;color:var(--brand-glow);line-height:1.05;margin:10px 0 4px}
+  .peryear{color:#a9bccd;font-size:16px}
+  .working{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-dark);display:grid;gap:11px}
+  .wrow{display:flex;justify-content:space-between;font-size:14.5px;color:#a9bccd;gap:14px}
+  .wrow b{color:#fff;font-weight:650;white-space:nowrap}
+  .verdict{margin-top:26px;background:rgba(61,220,182,.1);border:1px solid rgba(61,220,182,.28);
+           border-radius:12px;padding:18px 20px;font-size:15px;color:#d6f5ec;line-height:1.55}
+  .verdict b{color:#fff}
+
+  /* ---------- sticky scroll story ---------- */
+  .story{background:var(--ink);color:#fff;padding:0}
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  @media(max-width:960px){.story .wrap{grid-template-columns:1fr;gap:0}}
+  .story-left{position:sticky;top:68px;height:100vh;display:flex;flex-direction:column;justify-content:center}
+  @media(max-width:960px){.story-left{position:relative;height:auto;padding:60px 0 0}}
+  .counter{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--brand-glow);margin-bottom:20px}
+  .story-left h2{color:#fff;font-size:clamp(28px,3.8vw,40px)}
+  .story-left p{color:#a9bccd;margin-top:20px;max-width:44ch;font-size:17px;line-height:1.65}
+  .steps{padding:12vh 0}
+  @media(max-width:960px){.steps{padding:0 0 60px}}
+  .step{min-height:78vh;display:flex;align-items:center;opacity:.24;transition:opacity .45s ease}
+  .step.on{opacity:1}
+  @media(max-width:960px){.step{min-height:auto;opacity:1;margin-bottom:44px}}
+  .panel{background:linear-gradient(160deg,#16202c 0%,#101a24 100%);border:1px solid var(--line-dark);
+         border-radius:20px;padding:30px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .panel h3{font-size:19px;margin-bottom:8px}
+  .panel .pd{color:#8fa4b8;font-size:15px;line-height:1.6}
+  .mob-title{display:none}
+  @media(max-width:960px){.mob-title{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;
+    color:var(--brand-glow);margin-bottom:12px}}
+
+  /* phone/sms mock */
+  .sms{background:#0c141d;border:1px solid var(--line-dark);border-radius:14px;padding:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       font-size:13.5px;line-height:1.7;color:#cfe3dc;white-space:pre-wrap}
+  .sms .hd{color:#ff8f6b;font-weight:700}
+  .sms .ok{color:var(--brand-glow)}
+  .convo{display:grid;gap:12px}
+  .bub{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14.5px;line-height:1.55}
+  .bub.them{background:#1d2937;color:#dbe7f1;border-bottom-left-radius:5px}
+  .bub.us{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+  .meta{font-size:12.5px;color:#6e8497;margin-bottom:2px}
+
+  /* ---------- feature grid ---------- */
+  .grid{display:grid;gap:24px;margin-top:52px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){.g3,.g2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(10,17,25,.08)}
+  .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;margin-bottom:18px}
+  .ic svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;margin-bottom:10px}
+  .card p{color:var(--body);font-size:15.5px}
+  .num{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;
+       font-weight:800;font-size:16px;margin-bottom:18px}
+
+  /* ---------- pricing ---------- */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;align-items:start}
+  @media(max-width:960px){.prices{grid-template-columns:1fr}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;position:relative}
+  .plan.hot{border:2px solid var(--brand);box-shadow:0 24px 60px rgba(14,124,104,.14);transform:scale(1.02)}
+  @media(max-width:960px){.plan.hot{transform:none}}
+  .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;
+         font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--body-2);font-weight:800}
+  .price{font-size:46px;font-weight:800;letter-spacing:-.04em;margin:16px 0 2px}
+  .price small{font-size:16px;font-weight:600;color:var(--body-2);letter-spacing:0}
+  .planfor{color:var(--body);font-size:15px;min-height:44px}
+  .plan ul{list-style:none;margin:24px 0 0;display:grid;gap:12px}
+  .plan li{font-size:15px;color:var(--body);padding-left:28px;position:relative;line-height:1.5}
+  .plan li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:6px;
+    border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+  .plan .btn{margin-top:28px;width:100%}
+  .setup{margin-top:34px;background:var(--warn-soft);border:1px solid #f0d9c4;border-radius:12px;padding:20px 24px;
+         font-size:15px;color:#6b3a12;line-height:1.6}
+  .setup b{color:var(--warn)}
+
+  /* ---------- demo / lead form ---------- */
+  .demo{background:var(--ink);color:#fff;border-radius:24px;padding:56px;position:relative;overflow:hidden}
+  .demo:before{content:"";position:absolute;width:520px;height:520px;right:-200px;top:-240px;border-radius:50%;
+               background:radial-gradient(circle,rgba(14,124,104,.4) 0%,rgba(14,124,104,0) 70%)}
+  .demo .inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:900px){.demo{padding:36px 26px}.demo .inner{grid-template-columns:1fr;gap:34px}}
+  .demo h2{color:#fff}
+  .demo .sub{color:#a9bccd}
+  .clips{display:flex;flex-direction:column;gap:12px}
+  .clipcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+  .clipcard.lead{border-color:rgba(61,220,182,.45)}
+  .cliptop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:3px}
+  .clipname{font-weight:650;font-size:15.5px;color:#fff}
+  .clipvoice{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-glow);font-weight:700;white-space:nowrap}
+  .clipdesc{font-size:13.5px;color:#a9bccd;margin-bottom:10px;line-height:1.5}
+  .clipcard audio{width:100%;height:34px;display:block}
+  .clipcard .broke{display:none;font-size:12.5px;color:#ffb4a2;margin-top:6px}
+  .clipcard.broken .broke{display:block}
+  .clipnote{font-size:12.5px;color:#7d8fa3;margin-top:14px;line-height:1.5}
+  form{display:grid;gap:14px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.frow{grid-template-columns:1fr}}
+  input[type=text],input[type=tel],input[type=email],select,textarea{
+    width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;
+    border-radius:11px;padding:14px 16px;font-size:15.5px;font-family:inherit;transition:border .15s}
+  input::placeholder,textarea::placeholder{color:#7d94a8}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand-glow);background:rgba(255,255,255,.09)}
+  select option{background:var(--ink);color:#fff}
+  .formnote{font-size:13.5px;color:#7d94a8;margin-top:4px}
+  .msg{display:none;padding:15px 18px;border-radius:11px;font-size:15px;margin-top:6px;line-height:1.55}
+  .msg.ok{display:block;background:rgba(61,220,182,.12);border:1px solid rgba(61,220,182,.32);color:#d6f5ec}
+  .msg.bad{display:block;background:rgba(255,120,90,.12);border:1px solid rgba(255,120,90,.32);color:#ffd8cd}
+
+  /* ---------- faq ---------- */
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{font-weight:650;font-size:17.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+          align-items:center;gap:22px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"";width:11px;height:11px;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);
+                transform:rotate(45deg);flex:none;transition:transform .2s;margin-bottom:4px}
+  details[open] summary:after{transform:rotate(-135deg);margin-bottom:0}
+  details p{color:var(--body);margin-top:16px;max-width:74ch;font-size:16px}
+
+  /* ---------- contact + legal ---------- */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  @media(max-width:840px){.contact-grid{grid-template-columns:1fr}}
+  .cc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  .cc span{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--body-2);font-weight:700;margin-bottom:10px}
+  .cc a,.cc p{font-size:17px;font-weight:650;color:var(--ink)}
+  .legal{font-size:14.5px;color:var(--body)}
+  .legal h3{font-size:16.5px;color:var(--ink);margin:28px 0 8px}
+  .legal p{margin-bottom:10px;max-width:80ch}
+  .legal ul{margin:8px 0 14px 20px}
+  .legal li{margin-bottom:6px}
+
+  footer{background:var(--ink);color:#8fa4b8;padding:52px 0;font-size:14.5px}
+  .foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
+  footer a{color:#a9bccd}
+  footer a:hover{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.step{opacity:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Kestro<i> AI</i></a>
+    <ul>
+      <li><a href="#cost">The cost</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li class="cta"><a class="btn" href="#demo">Hear it yourself</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> Auckland · built for New Zealand trades</span>
+    <h1>The calls you miss are the jobs you <em>lose</em>.</h1>
+    <p class="lede">
+      Kestro answers your phone when you can't — under a ladder, on a roof, halfway through a job.
+      It takes the caller's name, address and what's gone wrong, then texts you the lot before
+      you've climbed down.
+    </p>
+    <div class="hero-cta">
+      <a class="btn" href="#demo">Hear it answer a call</a>
+      <a class="btn btn-ghost" href="#cost">What missed calls cost you</a>
+    </div>
+    <p class="microcopy">You keep your existing number · Two weeks free · No contract</p>
+  </div>
+</div>
+
+<!-- STAT BAR -->
+<div class="statbar">
+  <div class="wrap">
+    <div class="stats3">
+      <div class="stat">
+        <b>62%</b>
+        <span>of calls to small businesses go unanswered — voicemail or ringing out. Commonly cited estimate from a 2016 study of 85 businesses.</span>
+      </div>
+      <div class="stat">
+        <b>80%</b>
+        <span>of callers who reach voicemail hang up without leaving a message. Same study.</span>
+      </div>
+      <div class="stat">
+        <b>1st</b>
+        <span>The tradie who calls back first usually gets the job. Ask anyone who's quoted against three others.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATOR -->
+<section id="cost">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">The maths nobody does</span>
+      <h2>Work out what your missed calls are actually worth</h2>
+      <p class="sub">
+        Move the sliders to match your week. The numbers are yours, not ours — we've just done
+        the arithmetic you've been avoiding.
+      </p>
+    </div>
+
+    <div class="calc reveal">
+      <div class="calc-in">
+        <div class="field">
+          <label>Calls you miss in a week <span class="val" id="vCalls">5</span></label>
+          <input type="range" id="calls" min="1" max="25" value="5">
+          <p class="hint">On the tools, driving, or after 5pm. Most solo operators underestimate this.</p>
+        </div>
+        <div class="field">
+          <label>Your average job value <span class="val" id="vJob">$500</span></label>
+          <input type="range" id="job" min="120" max="3000" step="20" value="500">
+          <p class="hint">Callout plus labour and parts, on a typical job.</p>
+        </div>
+        <div class="field">
+          <label>Genuine new-job enquiries <span class="val" id="vGen">50%</span></label>
+          <input type="range" id="gen" min="10" max="100" step="5" value="50">
+          <p class="hint">The rest are suppliers, existing customers and spam. We assume half by default.</p>
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div class="lbl">Work going to your competitors</div>
+        <div class="bignum" id="lostMonth">$3,400</div>
+        <div class="peryear" id="lostYear">roughly $40,800 a year</div>
+
+        <div class="working">
+          <div class="wrow"><span>Missed calls a month</span><b id="wCalls">21.7</b></div>
+          <div class="wrow"><span>Genuine job enquiries</span><b id="wGen">10.9</b></div>
+          <div class="wrow"><span>Likely lost to a faster competitor (assume 62%)</span><b id="wLost">6.8</b></div>
+          <div class="wrow"><span>At your average job value</span><b id="wJob">$500</b></div>
+        </div>
+
+        <div class="verdict" id="verdict">
+          Kestro Growth costs <b>$297 a month</b>. On these numbers it pays for itself
+          the moment it saves you <b>one job</b>.
+        </div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:22px;max-width:70ch">
+      The 62% and 80% figures come from a widely quoted 2016 study of 85 small businesses by
+      411 Locals. It's the number this whole industry cites, and you should know it's a decade
+      old, self-published and based on a small sample. Everything else here is your own input.
+      We'd rather show you the working — and the weak spots in it — than hand you a scary
+      number with no explanation.
+    </p>
+  </div>
+</section>
+
+<!-- STICKY STORY -->
+<div class="story" id="how">
+  <div class="wrap">
+    <div class="story-left">
+      <div class="counter" id="counter">01 / 04</div>
+      <h2 id="storyTitle">Your phone rings first. Every time.</h2>
+      <p id="storyBody">
+        Nothing about your number changes. Customers ring the same number that's on your van
+        and your invoices. Kestro only picks up the calls you didn't.
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-i="0">
+        <div class="panel">
+          <div class="mob-title">01 / 04</div>
+          <h3>Your number, unchanged</h3>
+          <p class="pd">A short code on your handset sends unanswered calls through to Kestro after however many rings you choose. Turn it off with one tap whenever you want.</p>
+          <div style="margin-top:22px" class="sms">Incoming · <span class="ok">+64 21 ••• ••••</span>
+Ringing your mobile... 1, 2, 3, 4
+<span style="color:#6e8497">No answer — passing to Kestro</span></div>
+        </div>
+      </div>
+
+      <div class="step" data-i="1">
+        <div class="panel">
+          <div class="mob-title">02 / 04</div>
+          <h3>It has an actual conversation</h3>
+          <p class="pd">A calm New Zealand voice. It asks what's happened, gets the full address, and works out how urgent it is.</p>
+          <div style="margin-top:22px" class="convo">
+            <div>
+              <div class="meta">Kestro</div>
+              <div class="bub us">Hi there, you've reached Rapid Flow Plumbing — this call may be recorded. What can I help you with?</div>
+            </div>
+            <div>
+              <div class="meta">Caller</div>
+              <div class="bub them">Yeah, hot water cylinder's burst, there's water everywhere.</div>
+            </div>
+            <div>
+              <div class="meta">Kestro</div>
+              <div class="bub us">Oh no, that sounds like a mess. Can I grab your name and the full address?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-i="2">
+        <div class="panel">
+          <div class="mob-title">03 / 04</div>
+          <h3>It checks the address is real</h3>
+          <p class="pd">Every address is checked against mapping data while the caller is still on the line. If it doesn't exist, Kestro asks them to spell the street rather than sending you to a road that isn't there.</p>
+          <div style="margin-top:22px" class="sms">12 Beach Road, Milford, Auckland
+<span class="ok">✓ Address confirmed on map</span>
+
+999 Nonexistent Street, Fakefield
+<span class="hd">⚠ Not found — caller asked to confirm</span></div>
+        </div>
+      </div>
+
+      <div class="step" data-i="3">
+        <div class="panel">
+          <div class="mob-title">04 / 04</div>
+          <h3>The job lands in your pocket</h3>
+          <p class="pd">Seconds after the caller hangs up, you get a text with everything you need to ring back and win it.</p>
+          <div style="margin-top:22px" class="sms"><span class="hd">URGENT - Rapid Flow Plumbing</span>
+
+Sarah Thompson
++64 21 123 4567
+
+Hot water cylinder burst, flooding the hallway
+
+12 Beach Road, Milford, Auckland
+
+Callback: ASAP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAFETY + FEATURES -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">What's included</span>
+      <h2>Everything a good receptionist does. None of the sick days.</h2>
+      <p class="sub">Built specifically for plumbers, electricians and appliance repair — not adapted from a generic office assistant.</p>
+    </div>
+
+    <div class="grid g3 reveal">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <h3>Answers every single call</h3>
+        <p>No hold music, no voicemail, no "leave a message after the tone". A real conversation, day or night.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Texts you the job</h3>
+        <p>Name, number, full address, what's wrong, how urgent. Formatted so you can read it at a glance and tap to call back.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Knows when to stop</h3>
+        <p>Gas, smoke, fire or live wiring and it stops immediately, tells the caller to hang up and dial 111. It won't try to book a job.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Verifies the address</h3>
+        <p>Checked against mapping data mid-call. No more driving twenty minutes to a street that doesn't exist.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M17 2v6M7 2v6"/><path d="M4 8h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Puts callers through to you</h3>
+        <p>If someone asks to speak to a real person, Kestro transfers them straight to your mobile. If you don't pick up, it takes their details instead.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>You decide when it answers</h3>
+        <p>Three rings or six, yours to choose. Weekends only, after-hours only, or all the time. One tap to switch it off entirely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">Setup</span>
+      <h2>Running in about ten minutes</h2>
+      <p class="sub">No new hardware, no app for your customers, nothing to reprint.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>We build your greeting</h3>
+        <p>Your business name, your services, your hours and your pricing rules. We write it, you approve it.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>You dial one short code</h3>
+        <p>A single code on your handset points unanswered calls at Kestro. Takes about thirty seconds and we walk you through it.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>You test it yourself</h3>
+        <p>Ring your own number, let it go through, and read the text that arrives. Then get back to work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TELCO -->
+<section id="telco" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;text-align:center">
+      <h3 style="font-size:22px;margin-bottom:10px">Works on the network you're already on</h3>
+      <p class="sub" style="max-width:64ch;margin:0 auto 18px">
+        Conditional call forwarding is a standard feature on every New Zealand mobile network —
+        not a workaround, and nothing to install. You dial one short code on your handset. Your
+        plan, your number and your billing don't change.
+      </p>
+      <p style="font-weight:650;letter-spacing:.02em;color:var(--ink);font-size:17px">
+        Spark &nbsp;·&nbsp; One NZ &nbsp;·&nbsp; 2degrees
+      </p>
+      <p class="hint" style="margin-top:8px">
+        And every reseller running on their networks. Prepay or on-account, iPhone or Android.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">Pricing</span>
+      <h2>Priced against one job, not one hour</h2>
+      <p class="sub">Two weeks free to start. Month to month after that — no contract, no exit fee, cancel whenever it stops earning its keep.</p>
+    </div>
+
+    <div class="prices reveal">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">$197<small> /month</small></div>
+        <p class="planfor">For solo operators who miss a handful of calls a week.</p>
+        <ul>
+          <li>Up to 100 answered calls a month</li>
+          <li>Job details texted to you instantly</li>
+          <li>Name, address, issue and urgency captured</li>
+          <li>Emergency escalation to 111</li>
+          <li>Custom greeting in your business name</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn-line" href="#demo">Start free trial</a>
+      </div>
+
+      <div class="plan hot">
+        <span class="badge">MOST CHOSEN</span>
+        <h3>Growth</h3>
+        <div class="price">$297<small> /month</small></div>
+        <p class="planfor">For busy operators and small teams with a phone that won't stop.</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Up to 300 answered calls a month</li>
+          <li>Transfer callers to your mobile on request</li>
+          <li>Addresses verified against mapping data</li>
+          <li>Customer records kept in a CRM</li>
+          <li>Call recordings and transcripts</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn" href="#demo">Start free trial</a>
+      </div>
+
+      <div class="plan">
+        <h3>Unlimited</h3>
+        <div class="price">$449<small> /month</small></div>
+        <p class="planfor">For multi-van operations that genuinely cannot miss a call.</p>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Unlimited answered calls</li>
+          <li>Multiple numbers or locations</li>
+          <li>Custom call handling rules</li>
+          <li>Priority onboarding</li>
+          <li>Direct line to me</li>
+        </ul>
+        <a class="btn btn-line" href="#demo">Talk it through</a>
+      </div>
+    </div>
+
+    <div class="setup reveal">
+      <b>One-off setup: $149.</b> That covers writing and testing your greeting, configuring how
+      calls are handled, and getting you live — I do it personally, not a wizard.
+      <b>Waived completely if you subscribe during your two-week free trial</b>, which is what
+      almost everyone does. All prices in New Zealand dollars.
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="demo reveal">
+      <div class="inner">
+        <div>
+          <span class="kicker" style="color:var(--brand-glow)">Hear it yourself</span>
+          <h2>Twenty seconds. Judge it yourself.</h2>
+          <p class="sub">
+            This is the assistant taking a call that stops being routine. Someone rings a
+            gasfitter with a gas leak, and it stops the conversation dead and sends them to
+            111 rather than trying to book a job.
+          </p>
+          <p class="sub" style="font-size:15.5px">
+            It's the clearest picture of what the thing actually does &mdash; and of what it
+            refuses to do.
+          </p>
+
+          <form id="leadForm" style="margin-top:26px">
+            <div class="frow">
+              <input type="text" name="name" placeholder="Your name" required autocomplete="name">
+              <input type="tel" name="phone" placeholder="Mobile number" required autocomplete="tel">
+            </div>
+            <button class="btn" type="submit" id="leadBtn">Get Jaxon to ring me</button>
+            <p class="formnote">Or just ring me on 027 347 4600 &mdash; I answer it myself.</p>
+            <div class="msg" id="leadMsg"></div>
+          </form>
+        </div>
+
+        <div class="clips">
+          <div class="clipcard lead" data-clip>
+            <div class="cliptop">
+              <span class="clipname">Someone rings with a gas leak</span>
+              <span class="clipvoice">Ellie</span>
+            </div>
+            <p class="clipdesc">
+              It doesn't try to be clever. It tells them to hang up and dial 111, and it
+              doesn't take a booking.
+            </p>
+            <audio controls preload="none" src="/audio/kestro-ellie.mp3"></audio>
+            <p class="broke">Clip unavailable &mdash; ring 027 347 4600 and I'll play it to you.</p>
+          </div>
+
+          <p class="clipnote">
+            A demonstration, not a recording of a real customer call &mdash; Northside
+            Gasfitting isn't a real business. More clips going up as I record them, and you
+            can choose which New Zealand voice answers your phone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">Questions</span>
+      <h2>The things people actually ask</h2>
+    </div>
+    <div style="margin-top:44px;max-width:860px;margin-left:auto;margin-right:auto" class="reveal">
+      <details open>
+        <summary>Do my customers have to ring a different number?</summary>
+        <p>No — and that's the whole point. You keep your existing number. Nothing on your van, your website or your invoices becomes wrong. Calls divert quietly behind the scenes, and only when you don't answer.</p>
+      </details>
+      <details>
+        <summary>Does it pretend to be a person?</summary>
+        <p>No. It introduces itself as your assistant. Getting caught faking it would cost you far more goodwill than a missed call ever would, so we don't.</p>
+      </details>
+      <details>
+        <summary>How many rings before it picks up?</summary>
+        <p>You choose, anywhere from about two rings to six. Most people settle on three or four — long enough that you can grab it yourself, short enough that the caller hasn't given up.</p>
+      </details>
+      <details>
+        <summary>What if two people ring me at the same time?</summary>
+        <p>Both get answered. That's the part a human receptionist can't do — Kestro handles multiple calls at once, so a second caller never hears an engaged tone or gets parked on hold while someone else finishes describing a blocked drain. On a busy morning that's usually where the jobs are being lost.</p>
+      </details>
+      <details>
+        <summary>Will this mess up my existing voicemail?</summary>
+        <p>No. Conditional forwarding sits <em>in front of</em> voicemail, not on top of it. Your phone rings as normal. If you don't pick up within the number of rings you chose, the network passes the call to Kestro before it ever reaches your voicemail — so callers get a conversation instead of a beep.</p>
+        <p style="margin-top:10px">Your voicemail box, greeting and saved messages are untouched. Turn the divert off with one short code and voicemail picks up again exactly as it did before. Nothing is deleted and nothing is reconfigured on your account.</p>
+      </details>
+      <details>
+        <summary>What if I want to answer everything myself for a while?</summary>
+        <p>Turn the divert off with one tap on your phone, and back on the same way. You're never locked into having it running, and there's no penalty either way.</p>
+      </details>
+      <details>
+        <summary>What happens if someone rings with a real emergency?</summary>
+        <p>If a caller mentions gas, smoke, fire or exposed wiring, Kestro stops the normal conversation immediately and tells them to hang up and dial 111. It won't try to take a booking. Kestro is not an emergency service and never presents itself as one.</p>
+      </details>
+      <details>
+        <summary>Can a caller ask to speak to me directly?</summary>
+        <p>Yes, on Growth and above. If someone asks for a real person, Kestro puts the call straight through to your mobile. If you don't pick up, it falls back to taking their details so you don't lose them.</p>
+      </details>
+      <details>
+        <summary>What if it mishears an address?</summary>
+        <p>Every address is checked against mapping data while the caller is still on the line. If it can't be found, Kestro asks them to spell the street name rather than guessing — and the text you receive is flagged so you know to double-check.</p>
+      </details>
+      <details>
+        <summary>Are calls recorded?</summary>
+        <p>Yes, and every caller is told so in the first sentence. Recordings and transcripts are kept for 90 days and then deleted. Full detail is in the privacy section below.</p>
+      </details>
+      <details>
+        <summary>What does it cost me if it doesn't work out?</summary>
+        <p>Nothing for the first two weeks. After that it's month to month with no contract and no exit fee — cancel by email before your next billing date and the service runs to the end of the period you've paid for.</p>
+      </details>
+      <details>
+        <summary>Is this actually run by a person in New Zealand?</summary>
+        <p>Yes. Kestro is based in Auckland and run by me, Jaxon. When you ring the number on this page, I answer it. That's not going to change as we grow.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section id="proof" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="max-width:66ch;margin:0 auto;text-align:center">
+      <span class="kicker">Founding customers</span>
+      <h2 style="font-size:clamp(24px,3.4vw,32px);margin-bottom:14px">No testimonials here yet. Here's why.</h2>
+      <p class="sub">
+        Kestro is new. I could fill this space with stock photos and invented quotes like half
+        the AI answering services out there, and you'd have no way to check any of it.
+      </p>
+      <p class="sub" style="margin-top:14px">
+        Instead: I'm taking on <b>three founding customers</b> at a locked-in price they keep for
+        as long as they stay, in exchange for honest feedback and — if it actually works for
+        them — a quote with their real name and trade on it.
+      </p>
+      <p class="sub" style="margin-top:14px">
+        If it doesn't work for your business, I want to hear that too, and I'll say so on this page.
+      </p>
+      <p style="margin-top:24px"><a class="btn" href="#demo">Three spots. Auckland trades.</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">Get in touch</span>
+      <h2>Talk to a person, not a form</h2>
+      <p class="sub">Tell me what you do and roughly how many calls you're missing. If Kestro isn't the right fit, I'll say so.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="cc"><span>Email</span><a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a></div>
+      <div class="cc"><span>Phone</span><a href="tel:+64273474600">027 347 4600</a></div>
+      <div class="cc"><span>Hours</span><p>Mon–Fri, 8am–6pm NZT</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="alt" id="legal">
+  <div class="wrap legal">
+    <span class="kicker">Legal</span>
+    <h2 style="font-size:28px;margin-bottom:6px">Privacy &amp; Terms</h2>
+    <p style="margin-bottom:26px">Last updated: August 2026.</p>
+
+    <h3>Who we are</h3>
+    <p>Kestro AI is an AI phone answering service operated as a sole trader based in Auckland, New Zealand. Contact: <a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a>, 027 347 4600.</p>
+
+    <h3>What the service does</h3>
+    <p>We answer inbound telephone calls on behalf of our business customers when those calls are not answered directly. We collect the caller's details, provide them to our customer, and keep a record of the call.</p>
+
+    <h3>Call recording</h3>
+    <p>Calls handled by Kestro AI are recorded and transcribed so that job details can be captured accurately. Callers are informed at the start of every call that the call may be recorded. New Zealand law permits recording where one party to the call consents; we go further and give notice regardless.</p>
+
+    <h3>What we collect</h3>
+    <ul>
+      <li>The caller's telephone number, as supplied by the telephone network</li>
+      <li>Any name, address, and job details the caller provides during the call</li>
+      <li>An audio recording and written transcript of the call</li>
+      <li>Basic call metadata such as time, duration and outcome</li>
+      <li>Your name and phone number if you ask us to call you back through this website</li>
+    </ul>
+
+    <h3>How we use it</h3>
+    <p>Solely to pass the enquiry to the business the caller was trying to reach, to maintain that business's customer records, and to monitor and improve the quality of the service. We do not sell personal information and we do not use it for advertising.</p>
+
+    <h3>Overseas processing</h3>
+    <p>Delivering the service requires sending call audio and text to third-party providers, some of which process data outside New Zealand. These currently include Twilio (telephony), Vapi (voice orchestration), Anthropic (language model), ElevenLabs (speech synthesis), Soniox (speech recognition), Cloudflare (application hosting), OpenStreetMap (address verification) and HubSpot (customer records). Each is bound by its own privacy commitments. By using the service you acknowledge that information may be processed overseas.</p>
+
+    <h3>Retention</h3>
+    <p>Call recordings and transcripts are retained for 90 days and then deleted. Job details passed to our customer remain with that customer and are governed by their own privacy practices.</p>
+
+    <h3>Your rights</h3>
+    <p>Under the Privacy Act 2020 you may request access to, or correction of, personal information we hold about you. Email <a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a> and we will respond within 20 working days. If you are unhappy with our response you may complain to the Office of the Privacy Commissioner.</p>
+
+    <h3>Terms of service</h3>
+    <p><strong>Trial and billing.</strong> New customers receive a two-week free trial. After the trial, fees are billed monthly in advance. A one-off setup fee of $149 applies, waived for customers who subscribe during their free trial. There is no minimum term and no exit fee. Cancel by emailing us before your next billing date; service continues to the end of the paid period.</p>
+    <p><strong>Call allowances.</strong> Plans include the number of answered calls stated on this page, measured per calendar month. If you consistently exceed your allowance we will contact you to move you to a more suitable plan rather than billing you by surprise.</p>
+    <p><strong>What we do not promise.</strong> Kestro AI depends on telephone networks, internet connectivity and third-party services we do not control. We do not guarantee uninterrupted service, and we do not guarantee that every call will be answered or every detail captured correctly. The service is an assistant, not a substitute for your own judgement.</p>
+    <p><strong>Emergencies.</strong> Kestro AI is not an emergency service. Where a caller describes a situation involving immediate danger, the assistant directs them to hang up and dial 111. Customers must not represent the service as an emergency line.</p>
+    <p><strong>Liability.</strong> To the extent permitted by law, our total liability in connection with the service is limited to the fees paid by you in the three months preceding the event giving rise to the claim. We are not liable for lost profits or lost business opportunities. Nothing in these terms limits rights under the Consumer Guarantees Act 1993 where it applies.</p>
+    <p><strong>Acceptable use.</strong> The service must not be used for unlawful purposes, or to mislead callers about who they are dealing with.</p>
+    <p><strong>Governing law.</strong> These terms are governed by New Zealand law and the New Zealand courts have exclusive jurisdiction.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Kestro AI · Auckland, New Zealand</div>
+    <div><a href="#legal">Privacy &amp; Terms</a> · <a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a> · <a href="tel:+64273474600">027 347 4600</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- calculator ---- */
+  var WEEKS = 4.33,
+      TO_COMPETITOR = 0.62,   /* planning assumption, NOT a measured switch-to-competitor rate */
+      PLAN = 297;
+  var calls = document.getElementById('calls'),
+      job   = document.getElementById('job'),
+      gen   = document.getElementById('gen');
+
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-NZ'); }
+  function round1(n){ return Math.round(n * 10) / 10; }
+
+  function recalc(){
+    /* Keep the slider value as a whole-number percent. Reading it as a fraction and
+       multiplying back up for display gives 0.55 * 100 === 55.00000000000001. */
+    var c = +calls.value, j = +job.value, gPct = +gen.value;
+
+    /* Round once and reuse, so the numbers shown are the numbers actually used. */
+    var perMonth = round1(c * WEEKS);
+    var genuine  = round1(perMonth * (gPct / 100));
+    var lostJobs = round1(genuine * TO_COMPETITOR);
+    var lost     = Math.round(lostJobs * j);
+
+    document.getElementById('vCalls').textContent = c;
+    document.getElementById('vJob').textContent   = money(j);
+    document.getElementById('vGen').textContent   = gPct + '%';
+
+    document.getElementById('lostMonth').textContent = money(lost);
+    /* Derive the annual from the ROUNDED monthly, so monthly x 12 always checks out. */
+    document.getElementById('lostYear').textContent  = 'roughly ' + money(lost * 12) + ' a year';
+
+    document.getElementById('wCalls').textContent = perMonth.toFixed(1);
+    document.getElementById('wGen').textContent   = genuine.toFixed(1);
+    document.getElementById('wLost').textContent  = lostJobs.toFixed(1);
+    document.getElementById('wJob').textContent   = money(j);
+
+    var v = document.getElementById('verdict');
+    if (j >= PLAN) {
+      v.innerHTML = 'Kestro Growth costs <b>' + money(PLAN) + ' a month</b>. On these numbers it pays for itself the moment it saves you <b>one job</b>.';
+    } else {
+      var need = Math.ceil(PLAN / j);
+      v.innerHTML = 'Kestro Growth costs <b>' + money(PLAN) + ' a month</b>. On these numbers it pays for itself if it saves you <b>' + need + ' jobs a month</b>.';
+    }
+  }
+  [calls, job, gen].forEach(function(el){ el.addEventListener('input', recalc); });
+  recalc();
+
+  /* ---- sticky story ---- */
+  var STORY = [
+    ['Your phone rings first. Every time.',
+     "Nothing about your number changes. Customers ring the same number that's on your van and your invoices. Kestro only picks up the calls you didn't."],
+    ['It has a proper conversation.',
+     "Not a menu, not a robot reading a script. A calm New Zealand voice that asks what's happened, gets the details, and treats your customer like a person."],
+    ['It checks the address is real.',
+     "Mishearing a street name costs you a wasted morning. Every address is verified against mapping data before the caller hangs up."],
+    ['The job lands in your pocket.',
+     "One text with everything you need. Read it between jobs, tap the number, win the work."]
+  ];
+  var steps = [].slice.call(document.querySelectorAll('.step')),
+      counter = document.getElementById('counter'),
+      title = document.getElementById('storyTitle'),
+      bodyEl = document.getElementById('storyBody'),
+      current = -1;
+
+  function setStory(i){
+    if (i === current) return;
+    current = i;
+    counter.textContent = '0' + (i + 1) + ' / 04';
+    title.textContent = STORY[i][0];
+    bodyEl.textContent = STORY[i][1];
+    steps.forEach(function(s, k){ s.classList.toggle('on', k === i); });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) setStory(+e.target.dataset.i);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    steps.forEach(function(s){ so.observe(s); });
+
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('on'); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el){ ro.observe(el); });
+  } else {
+    setStory(0);
+    [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el){ el.classList.add('on'); });
+  }
+  setStory(0);
+
+  /* ---- demo clips ---- */
+  [].slice.call(document.querySelectorAll('[data-clip]')).forEach(function(card){
+    var a = card.querySelector('audio');
+    a.addEventListener('error', function(){ card.classList.add('broken'); });
+    a.addEventListener('play', function(){
+      [].slice.call(document.querySelectorAll('audio')).forEach(function(o){ if (o !== a) o.pause(); });
+    });
+  });
+
+  /* ---- lead form ---- */
+  var form = document.getElementById('leadForm'),
+      btn  = document.getElementById('leadBtn'),
+      msg  = document.getElementById('leadMsg');
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    msg.className = 'msg';
+
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      if (res.ok) {
+        form.reset();
+        msg.className = 'msg ok';
+        msg.textContent = "Got it — I'll ring you back shortly, usually the same day.";
+      } else {
+        throw new Error('bad');
+      }
+    })
+    .catch(function(){
+      msg.className = 'msg bad';
+      msg.innerHTML = "Something went wrong on our end. Ring me directly on <a href='tel:+64273474600' style='color:#fff;text-decoration:underline'>027 347 4600</a> or email <a href='mailto:hello@kestro.co.nz' style='color:#fff;text-decoration:underline'>hello@kestro.co.nz</a>.";
+    })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = 'Get Jaxon to ring me';
+    });
+  });
+})();
+</script>
+</body>
+</html>
+`;
+
+const POSTS = [{"slug": "what-missed-calls-cost-a-tradie", "title": "What missed calls actually cost a New Zealand tradie (with the maths)", "description": "Work out what your unanswered phone is really costing you. Real arithmetic, honest assumptions, no scary numbers pulled out of thin air.", "date": "2026-08-12", "html": "<p>Every answering service in the country will tell you missed calls are costing you a fortune.\nAlmost none of them show you the arithmetic. Here it is, including the bits that make the\nnumber smaller.</p>\n<h2>Start with how many you actually miss</h2>\n<p>Ask a solo plumber how many calls they miss in a week and you'll usually get \"oh, a couple.\"\nThen they check their phone.</p>\n<p>The honest number is higher than you think, because the calls you miss are the ones you don't\nnotice — you're under a house, on a roof, in a ceiling cavity, driving, or it's 6:40pm and\nyou've stopped looking. If you want the real figure, go into your call log and count the\noutgoing-missed entries for the last fortnight. Most solo operators land somewhere between\nfour and ten a week.</p>\n<p>Let's use <strong>five a week</strong>. That's 21.7 a month, because a month is 4.33 weeks, not four.</p>\n<h2>Now cut it down honestly</h2>\n<p>Not every missed call is a job. Some are:</p>\n<ul>\n<li>Suppliers chasing you</li>\n<li>Existing customers asking when you're coming back</li>\n<li>Your accountant</li>\n<li>Someone selling you SEO</li>\n<li>Wrong numbers</li>\n</ul>\n<p>In most trade businesses roughly <strong>half</strong> of inbound calls are genuine new-work enquiries.\nThat's a rule of thumb, not a measurement — but it's the honest direction to err in, and\nplenty of services quietly skip this step so the final number looks worse.</p>\n<p>21.7 × 50% = <strong>10.8 genuine new-job enquiries a month that ring out.</strong></p>\n<h2>What happens to those callers</h2>\n<p>Here's where you should be sceptical of anyone quoting you a percentage.</p>\n<p>The figure everyone in this industry cites — including us — comes from a 2016 study by\n411 Locals that monitored 85 businesses for 30 days. It found 62% of calls to small\nbusinesses went unanswered, and that around 80% of people who reach voicemail hang up without\nleaving a message. It's a small, decade-old, self-published study by a marketing agency. It's\nthe best-known number available and it is not strong evidence.</p>\n<p>What you don't need a study for: <strong>you already know what you do.</strong> When you ring a plumber and\nget voicemail, you ring the next plumber. Everyone does. The Google results page has four more\nof you on it and it's still open in the other tab.</p>\n<p>So rather than borrowing a percentage, use your own judgement. If you reckon <strong>six in ten</strong> of\nthose callers don't wait around, that's:</p>\n<p>10.8 × 60% = <strong>6.5 jobs a month going somewhere else.</strong></p>\n<h2>Multiply by what a job is worth</h2>\n<p>This is the bit that changes everything, and it's the number only you know.</p>\n<p>A callout plus labour and a couple of parts. For a lot of residential plumbers and sparkies\nthat's <strong>$300 to $700</strong>. Say <strong>$500</strong>.</p>\n<p>6.5 × $500 = <strong>$3,250 a month.</strong>\n<strong>About $39,000 a year.</strong></p>\n<h2>Before you get too excited about that number</h2>\n<p>Three honest caveats, because a number you don't trust is worth nothing:</p>\n<ol>\n<li><strong>Not every enquiry becomes a job.</strong> Some are tyre-kickers, some are outside your area,\n   some want a price you won't do. If you convert two-thirds of the ones you actually speak\n   to, knock a third off.</li>\n<li><strong>You'd never have done all of them anyway.</strong> There are only so many hours. Some of that\n   $39,000 is work you'd have turned down.</li>\n<li><strong>The average job value does the heavy lifting.</strong> Change $500 to $350 and the annual figure\n   drops by nearly $12,000. Use your real number, not a flattering one.</li>\n</ol>\n<p>Adjust for all three and you're probably looking at <strong>$15,000 to $25,000 a year</strong> of real,\nrecoverable work. Which is still a lot of money to lose to a phone ringing out.</p>\n<h2>What to do about it</h2>\n<p>You've got four options and they're all legitimate.</p>\n<p><strong>Answer more calls yourself.</strong> Free, and genuinely the right answer for some people. Doesn't\nwork if you're up a ladder with both hands full, which is most of the day.</p>\n<p><strong>Voicemail with a good greeting.</strong> Cheap. But you're relying on the caller to leave a message,\nand most won't.</p>\n<p><strong>A human answering service.</strong> Around $200 to $600 a month in New Zealand depending on volume.\nReal person, handles nuance well. Business hours only unless you pay more, and they can only\ntake one call at a time.</p>\n<p><strong>An AI receptionist.</strong> What we do. Answers day or night, handles several calls at once, texts\nyou the job details in seconds. It's not a human and it won't handle a genuinely weird\nconversation as well as one would.</p>\n<p>Whichever you pick, the maths above is yours to keep. Run it with your own numbers before you\npay anyone anything — including us.</p>\n<hr />\n<p><em>Kestro AI is an AI phone receptionist built for New Zealand trades. You keep your existing\nnumber, calls divert only when you don't answer, and the job details land as a text.\n<a href=\"/#demo\">Try it on your own phone</a> — two weeks free.</em></p>", "blurb": "Every answering service says missed calls cost you a fortune. Almost none show the arithmetic — including the bits that make the number smaller."}, {"slug": "call-forwarding-codes-nz", "title": "NZ call forwarding codes: divert unanswered calls on Spark, One NZ and 2degrees", "description": "The exact short codes to divert calls when you're busy, unreachable or don't answer — on every New Zealand mobile network. Plus what it does to your voicemail.", "date": "2026-08-12", "html": "<p>If you want unanswered calls to go somewhere other than voicemail — an answering service, your\noffice, your partner's phone, a receptionist — you don't need an app or a new number. You need\nthree short codes that have been built into every mobile network since the 1990s.</p>\n<p>This page has them, plus the part nobody explains: what it does to your voicemail.</p>\n<h2>The three codes that matter</h2>\n<p>These are GSM standard codes. They work identically on <strong>Spark</strong>, <strong>One NZ</strong>, <strong>2degrees</strong> and\nevery reseller running on those networks — Skinny, Warehouse Mobile, Kogan, all of them.\niPhone or Android makes no difference; you dial them like a phone number.</p>\n<p>Replace <code>[number]</code> with the full number you want calls sent to, in <code>+64</code> format.</p>\n<h3>Divert when you don't answer</h3>\n<p><code>*61*[number]*11*20#</code></p>\n<p>The <code>20</code> is the delay in seconds before it forwards — roughly four to five rings. Change it to\n<code>10</code> for two rings, <code>30</code> for a longer wait. Most people settle on 20.</p>\n<p>This is the one you want if you're diverting to an answering service. Your phone still rings\nfirst, every time. You get first refusal on every call.</p>\n<h3>Divert when you're already on a call</h3>\n<p><code>*67*[number]#</code></p>\n<p>Without this one, a second caller gets an engaged tone or drops into voicemail while you're\nmid-conversation. On a busy morning that's often where the work is being lost.</p>\n<h3>Divert when your phone is off or has no signal</h3>\n<p><code>*62*[number]#</code></p>\n<p>Flat battery, no coverage in a basement, phone in the van. Covers the gap.</p>\n<h3>Turning them off</h3>\n<p>```</p>\n<h2>61#     turns off the no-answer divert</h2>\n<h2>67#     turns off the busy divert</h2>\n<h2>62#     turns off the unreachable divert</h2>\n<h2>002#    turns off every divert at once</h2>\n<p>```</p>\n<p><code>##002#</code> is the panic button. If anything is behaving oddly, dial it and you're back to\nfactory behaviour.</p>\n<h3>Checking what's currently set</h3>\n<p><code>*#61#\n*#67#\n*#62#</code></p>\n<p>Each returns a status message telling you whether the divert is active and where it points.</p>\n<h2>What this does to your voicemail</h2>\n<p>This is the question everyone asks, and the answer is reassuring.</p>\n<p><strong>Conditional forwarding sits in front of voicemail, not on top of it.</strong></p>\n<p>Normally your network is configured to send unanswered calls to your voicemail box. When you\nset <code>*61*</code>, you're changing the destination of that same rule — instead of voicemail, the call\ngoes to the number you specified.</p>\n<p>Your voicemail box itself is untouched. Your greeting is still recorded. Your saved messages\nare still there. Nothing is deleted and nothing is reconfigured on your account. Dial <code>##61#</code>\nand voicemail resumes picking up exactly as before.</p>\n<p>The one thing to know: <strong>while the divert is on, callers won't reach your voicemail</strong> on that\ncondition. That's the point — but it means if you rely on voicemail for something specific,\nplan for it.</p>\n<h2>Three things that catch people out</h2>\n<p><strong>Use the full +64 number.</strong> <code>0211234567</code> sometimes works and sometimes silently fails\ndepending on the network. <code>+64211234567</code> always works. Drop the leading zero after <code>+64</code>.</p>\n<p><strong>Forwarded calls can cost you.</strong> On most NZ plans a forwarded call is billed as if you made an\noutgoing call to the destination. If you're on a plan with unlimited NZ minutes it's free. If\nyou're on prepay or a limited-minutes plan, check before you set it up — it's usually trivial,\nbut check.</p>\n<p><strong>Set all three, not just the first.</strong> People set the no-answer divert, feel sorted, then lose\ncalls whenever they're already on the phone. The busy divert is arguably the more valuable of\nthe two.</p>\n<h2>Doing it in the phone's settings instead</h2>\n<p>Both iPhone and Android have call-forwarding menus, but they typically only expose\n\"forward all calls\" — the unconditional divert. That's not what you want, because it means\nyour own phone stops ringing entirely.</p>\n<p>The short codes are the only reliable way to set the <em>conditional</em> diverts. Dial them.</p>\n<hr />\n<p><em>Kestro AI answers the calls you divert. Your number stays exactly as it is, your phone rings\nfirst every time, and you get a text with the caller's name, address and what's gone wrong.\nBuilt for New Zealand trades. <a href=\"/#how\">See how it works</a>.</em></p>", "blurb": "The exact short codes for Spark, One NZ and 2degrees — plus the part nobody explains: what it does to your voicemail."}, {"slug": "ai-receptionist-vs-answering-service-nz", "title": "AI receptionist vs human answering service: which suits a NZ trade business?", "description": "An honest comparison for New Zealand tradies — cost, after-hours cover, concurrent calls, and the things an AI genuinely does worse than a person.", "date": "2026-08-12", "html": "<p>We sell one of these, so read this knowing that. I've tried to write the version I'd want to\nread if I were choosing, including the parts that don't flatter us.</p>\n<h2>The short version</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th>Human answering service</th>\n<th>AI receptionist</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Typical NZ cost</strong></td>\n<td>~$200–$600/month, often per-call or per-minute on top</td>\n<td>~$150–$450/month flat</td>\n</tr>\n<tr>\n<td><strong>Hours</strong></td>\n<td>Business hours standard; 24/7 costs more</td>\n<td>24/7 at the same price</td>\n</tr>\n<tr>\n<td><strong>Two calls at once</strong></td>\n<td>No — second caller waits or drops out</td>\n<td>Yes, unlimited concurrent</td>\n</tr>\n<tr>\n<td><strong>Handles a confusing caller</strong></td>\n<td>Much better</td>\n<td>Worse, sometimes noticeably</td>\n</tr>\n<tr>\n<td><strong>Consistency</strong></td>\n<td>Varies by who's on shift</td>\n<td>Identical every time</td>\n</tr>\n<tr>\n<td><strong>Knows your trade</strong></td>\n<td>Only if briefed, and staff turn over</td>\n<td>Briefed once, never forgets</td>\n</tr>\n<tr>\n<td><strong>Sick days, holidays, lunch</strong></td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td><strong>Feels like a person</strong></td>\n<td>Is a person</td>\n<td>Isn't, and shouldn't pretend to be</td>\n</tr>\n</tbody>\n</table>\n<h2>Where a human genuinely wins</h2>\n<p><strong>Confusing, emotional or unusual calls.</strong> An elderly customer who's upset and not making much\nsense, someone describing a problem in a way that doesn't fit any script, a caller with a\nstrong accent and a bad line. A good receptionist navigates all of that. AI handles the\nstraightforward 85% well and the difficult 15% variably.</p>\n<p><strong>Judgement calls.</strong> \"Should I put this one through to him even though he said no\ninterruptions?\" A person weighs it. Software follows the rule you gave it.</p>\n<p><strong>Warmth, when it matters.</strong> For some trades — anything touching people's homes in a crisis —\na human voice carries something an AI doesn't, no matter how good the speech synthesis is.</p>\n<p>If your work is mostly high-value, low-volume, relationship-driven jobs, a human service is\nprobably the better fit and I'd tell you that on the phone.</p>\n<h2>Where AI genuinely wins</h2>\n<p><strong>Concurrent calls.</strong> This is the one people underrate. A human answering service takes one\ncall at a time. On a Monday morning after a storm, or at 5:30pm when everyone gets home and\nfinds the hot water's out, calls stack up — and the second caller hears an engaged tone or\nsits on hold. AI answers all of them at once. For a busy trade phone this is often the single\nbiggest difference in jobs captured.</p>\n<p><strong>After hours, at no extra cost.</strong> A burst pipe at 11pm is the most valuable call you'll get\nall week, and it's the one a business-hours service definitively misses.</p>\n<p><strong>Flat, predictable cost.</strong> Most human services bill per call or per minute. A busy month\nproduces a bill you didn't plan for, which is exactly backwards — your costs spike in the same\nmonth your workload does.</p>\n<p><strong>It never has an off day.</strong> Same greeting, same questions, same details captured, at 3am on a\npublic holiday.</p>\n<h2>Questions worth asking either kind of provider</h2>\n<p>Ask these of us too.</p>\n<ol>\n<li><strong>Do I keep my existing number?</strong> If the answer involves reprinting your van, walk away.\n   Conditional forwarding means nothing about your number changes.</li>\n<li><strong>What happens when two people ring at once?</strong> Get a specific answer, not a reassurance.</li>\n<li><strong>How fast do I get the job details, and in what format?</strong> A text you can read at a glance\n   beats an email you'll find at 9pm.</li>\n<li><strong>What happens with a genuine emergency?</strong> Gas, smoke, live wiring. There should be a hard\n   stop that sends the caller to 111 and doesn't try to book a job.</li>\n<li><strong>Are calls recorded, and are callers told?</strong> In New Zealand, recording is lawful where one\n   party consents — but a provider who doesn't tell callers is making a decision on your\n   behalf about your customers.</li>\n<li><strong>Where does my customer data go?</strong> Most services in this category route audio through\n   overseas providers. That's normal, but under the Privacy Act 2020 you should know who and\n   where, and it should be written down.</li>\n<li><strong>What does it cost to leave?</strong> Setup fees, minimum terms and exit fees are where the\n   friction hides.</li>\n</ol>\n<h2>What I'd actually recommend</h2>\n<p><strong>Low call volume, high job value, lots of nuance</strong> — a human service, or just get better at\nanswering your own phone.</p>\n<p><strong>Steady volume, jobs that are broadly similar, calls arriving at times you physically can't\nanswer</strong> — AI. This is most plumbers, sparkies and appliance repair operators.</p>\n<p><strong>Very high volume, multiple vans, a real dispatch problem</strong> — you probably need both, or an\nactual employee.</p>\n<h2>One thing to refuse from anyone</h2>\n<p>If a provider offers to have their assistant present itself as a person, say no.</p>\n<p>Your customers finding out they were misled by something answering your phone costs you far\nmore goodwill than any missed call ever would. Under the Fair Trading Act, misleading callers\nabout who they're dealing with is also its own problem. A good assistant introduces itself as\nan assistant and gets on with it — and in practice almost nobody minds, because what people\nactually want is for the phone to be answered.</p>\n<hr />\n<p><em>Kestro AI is an Auckland-based AI phone receptionist for New Zealand trades. It introduces\nitself as an assistant, answers as many calls as come in, and texts you the job.\n<a href=\"/#demo\">Two weeks free</a> — you keep your number.</em></p>", "blurb": "An honest comparison, written by someone who sells one of them. Including where a human genuinely wins."}];
+
+
+const BLOG_CSS = `<style>
+  :root{
+    --ink:#0a1119; --ink-2:#16202c;
+    --body:#465a6e; --body-2:#7d8fa3;
+    --line:#e2e8ee; --line-dark:#22303f;
+    --bg:#ffffff; --bg-alt:#f6f9fb;
+    --brand:#0e7c68; --brand-dark:#0a5d4e; --brand-soft:#e6f4f0; --brand-glow:#3ddcb6;
+    --warn:#b4531a; --warn-soft:#fdf1e7;
+    --r:16px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:var(--brand);text-decoration:none}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.12}
+  ::selection{background:var(--brand);color:#fff}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff !important;
+       padding:14px 26px;border-radius:999px;font-weight:650;font-size:15.5px;border:0;cursor:pointer;
+       transition:transform .15s ease,background .15s ease,box-shadow .15s ease;box-shadow:0 6px 20px rgba(14,124,104,.22)}
+  .btn:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 10px 26px rgba(14,124,104,.3)}
+  .btn-ghost{background:transparent;color:#fff !important;border:1.5px solid rgba(255,255,255,.32);box-shadow:none}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+  .btn-line{background:transparent;color:var(--brand) !important;border:1.5px solid var(--brand);box-shadow:none}
+  .btn-line:hover{background:var(--brand-soft)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:100;background:rgba(10,17,25,.86);backdrop-filter:blur(14px);
+         border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:800;font-size:20.5px;letter-spacing:-.03em;color:#fff}
+  .logo i{color:var(--brand-glow);font-style:normal}
+  .nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  .nav ul a{color:#a9bccd;font-size:15px;font-weight:500}
+  .nav ul a:hover{color:#fff}
+  .nav .btn{padding:11px 20px;font-size:14.5px}
+  @media(max-width:840px){.nav ul li:not(.cta){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--ink);color:#fff;padding:100px 0 108px;overflow:hidden}
+  .hero:before{content:"";position:absolute;width:820px;height:820px;right:-260px;top:-380px;border-radius:50%;
+               background:radial-gradient(circle,rgba(14,124,104,.42) 0%,rgba(14,124,104,0) 68%)}
+  .hero:after{content:"";position:absolute;width:560px;height:560px;left:-220px;bottom:-320px;border-radius:50%;
+              background:radial-gradient(circle,rgba(61,220,182,.16) 0%,rgba(61,220,182,0) 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+        color:#cfe3dc;font-weight:600;font-size:13px;padding:7px 16px;border-radius:999px;margin-bottom:26px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand-glow);box-shadow:0 0 0 0 rgba(61,220,182,.6);
+       animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,182,.55)}70%{box-shadow:0 0 0 11px rgba(61,220,182,0)}100%{box-shadow:0 0 0 0 rgba(61,220,182,0)}}
+  h1{font-size:clamp(38px,6vw,66px);font-weight:800;max-width:15ch}
+  h1 em{font-style:normal;color:var(--brand-glow)}
+  .lede{font-size:clamp(17px,2vw,20.5px);color:#a9bccd;margin-top:24px;max-width:54ch;line-height:1.6}
+  .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+  .microcopy{margin-top:20px;font-size:14px;color:#7d94a8}
+
+  /* ---------- stat bar ---------- */
+  .statbar{background:var(--ink-2);border-top:1px solid var(--line-dark);padding:0}
+  .stats3{display:grid;grid-template-columns:repeat(3,1fr)}
+  .stat{padding:38px 28px;border-right:1px solid var(--line-dark)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:clamp(32px,4.4vw,44px);font-weight:800;color:var(--brand-glow);letter-spacing:-.03em;line-height:1}
+  .stat span{display:block;color:#94a9bd;font-size:14.5px;margin-top:10px;line-height:1.5}
+  @media(max-width:800px){.stats3{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line-dark)}}
+
+  /* ---------- generic section ---------- */
+  section{padding:96px 0}
+  .alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{display:inline-block;color:var(--brand);font-weight:700;font-size:12.5px;letter-spacing:.14em;
+          text-transform:uppercase;margin-bottom:16px}
+  h2{font-size:clamp(28px,4.2vw,42px);font-weight:800;max-width:19ch}
+  .sub{color:var(--body);margin-top:18px;max-width:62ch;font-size:17.5px}
+  .center{text-align:center}
+  .center h2,.center .sub{margin-left:auto;margin-right:auto}
+
+  /* ---------- calculator ---------- */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:52px;align-items:stretch}
+  @media(max-width:900px){.calc{grid-template-columns:1fr}}
+  .calc-in{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px}
+  .field{margin-bottom:30px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:15.5px;margin-bottom:14px}
+  .field .val{color:var(--brand);font-weight:800;font-size:19px}
+  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:var(--line);outline:0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:var(--brand);cursor:pointer;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brand);cursor:pointer;
+    border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+  .hint{font-size:13.5px;color:var(--body-2);margin-top:10px}
+  .calc-out{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;display:flex;flex-direction:column;justify-content:center}
+  .calc-out .lbl{color:#8fa4b8;font-size:14.5px;font-weight:600;letter-spacing:.02em}
+  .bignum{font-size:clamp(44px,7vw,68px);font-weight:800;letter-spacing:-.04em;color:var(--brand-glow);line-height:1.05;margin:10px 0 4px}
+  .peryear{color:#a9bccd;font-size:16px}
+  .working{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-dark);display:grid;gap:11px}
+  .wrow{display:flex;justify-content:space-between;font-size:14.5px;color:#a9bccd;gap:14px}
+  .wrow b{color:#fff;font-weight:650;white-space:nowrap}
+  .verdict{margin-top:26px;background:rgba(61,220,182,.1);border:1px solid rgba(61,220,182,.28);
+           border-radius:12px;padding:18px 20px;font-size:15px;color:#d6f5ec;line-height:1.55}
+  .verdict b{color:#fff}
+
+  /* ---------- sticky scroll story ---------- */
+  .story{background:var(--ink);color:#fff;padding:0}
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  @media(max-width:960px){.story .wrap{grid-template-columns:1fr;gap:0}}
+  .story-left{position:sticky;top:68px;height:100vh;display:flex;flex-direction:column;justify-content:center}
+  @media(max-width:960px){.story-left{position:relative;height:auto;padding:60px 0 0}}
+  .counter{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--brand-glow);margin-bottom:20px}
+  .story-left h2{color:#fff;font-size:clamp(28px,3.8vw,40px)}
+  .story-left p{color:#a9bccd;margin-top:20px;max-width:44ch;font-size:17px;line-height:1.65}
+  .steps{padding:12vh 0}
+  @media(max-width:960px){.steps{padding:0 0 60px}}
+  .step{min-height:78vh;display:flex;align-items:center;opacity:.24;transition:opacity .45s ease}
+  .step.on{opacity:1}
+  @media(max-width:960px){.step{min-height:auto;opacity:1;margin-bottom:44px}}
+  .panel{background:linear-gradient(160deg,#16202c 0%,#101a24 100%);border:1px solid var(--line-dark);
+         border-radius:20px;padding:30px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .panel h3{font-size:19px;margin-bottom:8px}
+  .panel .pd{color:#8fa4b8;font-size:15px;line-height:1.6}
+  .mob-title{display:none}
+  @media(max-width:960px){.mob-title{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;
+    color:var(--brand-glow);margin-bottom:12px}}
+
+  /* phone/sms mock */
+  .sms{background:#0c141d;border:1px solid var(--line-dark);border-radius:14px;padding:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       font-size:13.5px;line-height:1.7;color:#cfe3dc;white-space:pre-wrap}
+  .sms .hd{color:#ff8f6b;font-weight:700}
+  .sms .ok{color:var(--brand-glow)}
+  .convo{display:grid;gap:12px}
+  .bub{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14.5px;line-height:1.55}
+  .bub.them{background:#1d2937;color:#dbe7f1;border-bottom-left-radius:5px}
+  .bub.us{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+  .meta{font-size:12.5px;color:#6e8497;margin-bottom:2px}
+
+  /* ---------- feature grid ---------- */
+  .grid{display:grid;gap:24px;margin-top:52px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){.g3,.g2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(10,17,25,.08)}
+  .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;margin-bottom:18px}
+  .ic svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;margin-bottom:10px}
+  .card p{color:var(--body);font-size:15.5px}
+  .num{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;
+       font-weight:800;font-size:16px;margin-bottom:18px}
+
+  /* ---------- pricing ---------- */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;align-items:start}
+  @media(max-width:960px){.prices{grid-template-columns:1fr}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;position:relative}
+  .plan.hot{border:2px solid var(--brand);box-shadow:0 24px 60px rgba(14,124,104,.14);transform:scale(1.02)}
+  @media(max-width:960px){.plan.hot{transform:none}}
+  .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;
+         font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--body-2);font-weight:800}
+  .price{font-size:46px;font-weight:800;letter-spacing:-.04em;margin:16px 0 2px}
+  .price small{font-size:16px;font-weight:600;color:var(--body-2);letter-spacing:0}
+  .planfor{color:var(--body);font-size:15px;min-height:44px}
+  .plan ul{list-style:none;margin:24px 0 0;display:grid;gap:12px}
+  .plan li{font-size:15px;color:var(--body);padding-left:28px;position:relative;line-height:1.5}
+  .plan li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:6px;
+    border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+  .plan .btn{margin-top:28px;width:100%}
+  .setup{margin-top:34px;background:var(--warn-soft);border:1px solid #f0d9c4;border-radius:12px;padding:20px 24px;
+         font-size:15px;color:#6b3a12;line-height:1.6}
+  .setup b{color:var(--warn)}
+
+  /* ---------- demo / lead form ---------- */
+  .demo{background:var(--ink);color:#fff;border-radius:24px;padding:56px;position:relative;overflow:hidden}
+  .demo:before{content:"";position:absolute;width:520px;height:520px;right:-200px;top:-240px;border-radius:50%;
+               background:radial-gradient(circle,rgba(14,124,104,.4) 0%,rgba(14,124,104,0) 70%)}
+  .demo .inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:900px){.demo{padding:36px 26px}.demo .inner{grid-template-columns:1fr;gap:34px}}
+  .demo h2{color:#fff}
+  .demo .sub{color:#a9bccd}
+  .clips{display:flex;flex-direction:column;gap:12px}
+  .clipcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+  .clipcard.lead{border-color:rgba(61,220,182,.45)}
+  .cliptop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:3px}
+  .clipname{font-weight:650;font-size:15.5px;color:#fff}
+  .clipvoice{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-glow);font-weight:700;white-space:nowrap}
+  .clipdesc{font-size:13.5px;color:#a9bccd;margin-bottom:10px;line-height:1.5}
+  .clipcard audio{width:100%;height:34px;display:block}
+  .clipcard .broke{display:none;font-size:12.5px;color:#ffb4a2;margin-top:6px}
+  .clipcard.broken .broke{display:block}
+  .clipnote{font-size:12.5px;color:#7d8fa3;margin-top:14px;line-height:1.5}
+  form{display:grid;gap:14px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.frow{grid-template-columns:1fr}}
+  input[type=text],input[type=tel],input[type=email],select,textarea{
+    width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;
+    border-radius:11px;padding:14px 16px;font-size:15.5px;font-family:inherit;transition:border .15s}
+  input::placeholder,textarea::placeholder{color:#7d94a8}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand-glow);background:rgba(255,255,255,.09)}
+  select option{background:var(--ink);color:#fff}
+  .formnote{font-size:13.5px;color:#7d94a8;margin-top:4px}
+  .msg{display:none;padding:15px 18px;border-radius:11px;font-size:15px;margin-top:6px;line-height:1.55}
+  .msg.ok{display:block;background:rgba(61,220,182,.12);border:1px solid rgba(61,220,182,.32);color:#d6f5ec}
+  .msg.bad{display:block;background:rgba(255,120,90,.12);border:1px solid rgba(255,120,90,.32);color:#ffd8cd}
+
+  /* ---------- faq ---------- */
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{font-weight:650;font-size:17.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;
+          align-items:center;gap:22px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"";width:11px;height:11px;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);
+                transform:rotate(45deg);flex:none;transition:transform .2s;margin-bottom:4px}
+  details[open] summary:after{transform:rotate(-135deg);margin-bottom:0}
+  details p{color:var(--body);margin-top:16px;max-width:74ch;font-size:16px}
+
+  /* ---------- contact + legal ---------- */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  @media(max-width:840px){.contact-grid{grid-template-columns:1fr}}
+  .cc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  .cc span{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--body-2);font-weight:700;margin-bottom:10px}
+  .cc a,.cc p{font-size:17px;font-weight:650;color:var(--ink)}
+  .legal{font-size:14.5px;color:var(--body)}
+  .legal h3{font-size:16.5px;color:var(--ink);margin:28px 0 8px}
+  .legal p{margin-bottom:10px;max-width:80ch}
+  .legal ul{margin:8px 0 14px 20px}
+  .legal li{margin-bottom:6px}
+
+  footer{background:var(--ink);color:#8fa4b8;padding:52px 0;font-size:14.5px}
+  .foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
+  footer a{color:#a9bccd}
+  footer a:hover{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.step{opacity:1}}
+
+  .post{max-width:74ch;margin:0 auto;padding:70px 0 20px}
+  .post h1{font-size:clamp(30px,5vw,44px);margin-bottom:14px}
+  .post .meta{color:var(--body-2);font-size:14.5px;margin-bottom:34px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .post h2{font-size:26px;margin:38px 0 12px}
+  .post h3{font-size:20px;margin:28px 0 10px}
+  .post p{margin-bottom:16px;color:var(--body);font-size:17px;line-height:1.75}
+  .post ul,.post ol{margin:0 0 18px 22px;color:var(--body);font-size:17px;line-height:1.75}
+  .post li{margin-bottom:7px}
+  .post strong{color:var(--ink)}
+  .post table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15.5px}
+  .post th,.post td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--body)}
+  .post th{background:var(--bg-alt);color:var(--ink);font-weight:650}
+  .post hr{border:0;border-top:1px solid var(--line);margin:38px 0}
+  .post em{color:var(--body-2)}
+  .post blockquote{border-left:3px solid var(--brand);padding-left:18px;margin:22px 0;color:var(--body-2)}
+  .post .backlink{display:inline-block;margin-bottom:26px;font-size:14.5px}
+  .postend{margin-top:44px;padding:26px 28px;background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--r)}
+  .postend p{margin:0;font-size:16px}
+  .bloglist{max-width:74ch;margin:0 auto;padding:70px 0 30px}
+  .bloglist h1{font-size:clamp(30px,5vw,42px);margin-bottom:12px}
+  .bloglist .lede{color:var(--body);font-size:18px;margin-bottom:40px}
+  .bcard{display:block;padding:26px 0;border-top:1px solid var(--line);text-decoration:none}
+  .bcard:hover h2{color:var(--brand)}
+  .bcard h2{font-size:22px;color:var(--ink);margin-bottom:8px;transition:color .15s}
+  .bcard p{color:var(--body);font-size:16px;line-height:1.6}
+</style>`;
+
+const SITE_NAV = `
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Kestro <i>AI</i></a>
+    <ul class="links">
+      <li><a href="/#cost">The cost</a></li>
+      <li><a href="/#how">How it works</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li class="cta"><a class="btn" href="/#demo">Hear it yourself</a></li>
+    </ul>
+  </div>
+</header>`;
+
+const SITE_FOOT = `
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Kestro AI &middot; Auckland, New Zealand</p>
+    <p><a href="/#legal">Privacy &amp; Terms</a> &middot; <a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a> &middot; <a href="tel:+64273474600">027 347 4600</a></p>
+  </div>
+</footer>`;
+
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function nzDate(iso){
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString("en-NZ", { day:"numeric", month:"long", year:"numeric" });
+  } catch { return iso; }
+}
+
+function blogIndex(){
+  const cards = POSTS.map(p =>
+    `<a class="bcard" href="/blog/${p.slug}"><h2>${esc(p.title)}</h2><p>${esc(p.blurb)}</p></a>`
+  ).join("");
+  return `<!DOCTYPE html><html lang="en-NZ"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Kestro AI</title>
+<meta name="description" content="Straight answers for New Zealand tradies on missed calls, call forwarding codes, and whether an AI receptionist is worth it.">
+<meta name="theme-color" content="#0a1119">
+<link rel="canonical" href="https://kestro.co.nz/blog">
+${BLOG_CSS}</head><body>${SITE_NAV}
+<main class="wrap"><div class="bloglist">
+<h1>Straight answers for tradies</h1>
+<p class="lede">No fluff, no gated PDFs. If a post talks you out of buying this, it's done its job.</p>
+${cards}
+</div></main>${SITE_FOOT}</body></html>`;
+}
+
+function blogPost(post){
+  const ld = {
+    "@context":"https://schema.org","@type":"BlogPosting",
+    "headline": post.title, "description": post.description,
+    "datePublished": post.date, "inLanguage":"en-NZ",
+    "author":{"@type":"Person","name":"Jaxon Humphrey"},
+    "publisher":{"@type":"Organization","name":"Kestro AI"},
+    "mainEntityOfPage":"https://kestro.co.nz/blog/" + post.slug
+  };
+  return `<!DOCTYPE html><html lang="en-NZ"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(post.title)} — Kestro AI</title>
+<meta name="description" content="${esc(post.description)}">
+<meta name="theme-color" content="#0a1119">
+<link rel="canonical" href="https://kestro.co.nz/blog/${post.slug}">
+<meta property="og:title" content="${esc(post.title)}">
+<meta property="og:description" content="${esc(post.description)}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:url" content="https://kestro.co.nz/blog/${post.slug}">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${BLOG_CSS}</head><body>${SITE_NAV}
+<main class="wrap"><article class="post">
+<a class="backlink" href="/blog">&larr; All posts</a>
+<h1>${esc(post.title)}</h1>
+<p class="meta">Jaxon Humphrey &middot; ${nzDate(post.date)}</p>
+${post.html}
+<div class="postend">
+<p><b>Kestro AI</b> answers the calls you miss and texts you the job — name, address and what's gone wrong. You keep your existing number. <a href="/#demo">Have a listen</a>, or ring me on <a href="tel:+64273474600">027 347 4600</a>.</p>
+</div>
+</article></main>${SITE_FOOT}</body></html>`;
+}
+
+function htmlResponse(body){
+  return new Response(body, { headers: {
+    "content-type":"text/html;charset=utf-8",
+    "cache-control":"public, max-age=600",
+    "x-content-type-options":"nosniff",
+    "referrer-policy":"strict-origin-when-cross-origin"
+  }});
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/lead" && request.method === "POST") {
+      return handleLead(request, env, ctx);
+    }
+
+    if (url.pathname === "/robots.txt") {
+      return new Response(
+        "User-agent: *\nAllow: /\nSitemap: https://kestro.co.nz/sitemap.xml\n",
+        { headers: { "content-type": "text/plain" } }
+      );
+    }
+
+    if (url.pathname === "/blog" || url.pathname === "/blog/") {
+      return htmlResponse(blogIndex());
+    }
+
+    if (url.pathname.startsWith("/blog/")) {
+      const slug = url.pathname.slice(6).replace(/\/$/, "");
+      const post = POSTS.find((p) => p.slug === slug);
+      if (post) return htmlResponse(blogPost(post));
+      return new Response("Not found", { status: 404 });
+    }
+
+    if (url.pathname === "/demo" || url.pathname === "/demo/") {
+      return Response.redirect(new URL("/#demo", url).toString(), 301);
+    }
+
+    if (url.pathname === "/sitemap.xml") {
+      return new Response(
+        '<?xml version="1.0" encoding="UTF-8"?>' +
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        "<url><loc>https://kestro.co.nz/</loc><priority>1.0</priority></url>" +
+        "<url><loc>https://kestro.co.nz/blog</loc><priority>0.8</priority></url>" +
+        POSTS.map((p) => "<url><loc>https://kestro.co.nz/blog/" + p.slug + "</loc><priority>0.7</priority></url>").join("") +
+        "</urlset>",
+        { headers: { "content-type": "application/xml" } }
+      );
+    }
+
+    return new Response(HTML, {
+      headers: {
+        "content-type": "text/html;charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+      },
+    });
+  },
+};
+
+/* ------------------------------------------------------------
+   Demo request handler
+   ------------------------------------------------------------ */
+async function handleLead(request, env, ctx) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad json" }, 400);
+  }
+
+  const clean = (v, max) => String(v == null ? "" : v).trim().slice(0, max || 80);
+
+  const name     = clean(body.name);
+  const phone    = clean(body.phone, 32);
+  const business = clean(body.business);
+  const trade    = clean(body.trade, 40);
+  const missed   = clean(body.missed, 40);
+
+  // Bare minimum to be a usable lead.
+  if (!name || !phone) {
+    return json({ error: "name and phone required" }, 400);
+  }
+
+  // Very light spam guard: a phone number needs some digits in it.
+  const digits = (phone.match(/[0-9]/g) || []).length;
+  if (digits < 7) {
+    return json({ error: "phone looks wrong" }, 400);
+  }
+
+  // ASCII only - a single smart quote would flip the SMS to UCS-2
+  // and halve the characters per segment.
+  const lines = [
+    "NEW DEMO REQUEST - kestro.co.nz",
+    "",
+    name + (business ? " - " + business : ""),
+    phone,
+  ];
+  if (trade)  lines.push("", "Trade: " + trade);
+  if (missed) lines.push("Missing: " + missed + " calls/week");
+
+  const text = lines.join("\n");
+
+  // Always log first. Observability is on, so even if every delivery channel
+  // fails, the lead is recoverable from Cloudflare's Log Explorer.
+  console.log("LEAD:", JSON.stringify({ name, phone, business, trade, missed, at: new Date().toISOString() }));
+
+  // Deliver it, and WAIT for the result.
+  //
+  // This used to fire-and-forget with ctx.waitUntil and return ok:true no matter
+  // what — so if Twilio was unconfigured or failing, the visitor was told
+  // "I'll ring you back shortly" and the lead vanished. A form that lies about
+  // success is worse than one that visibly breaks: you never find out.
+  let delivered = false;
+  let failure = "not configured";
+
+  try {
+    await sendSMS(env, text);
+    delivered = true;
+  } catch (err) {
+    failure = String(err && err.message ? err.message : err);
+    console.error("LEAD SMS FAILED:", failure);
+  }
+
+  if (!delivered) {
+    // Tell the visitor the truth so they ring instead of waiting on a callback
+    // that was never queued.
+    return json({ error: "delivery failed", detail: failure }, 502);
+  }
+
+  return json({ ok: true });
+}
+
+async function sendSMS(env, message) {
+  const sid   = (env.TWILIO_ACCOUNT_SID || "").trim();
+  const token = (env.TWILIO_AUTH_TOKEN  || "").trim();
+  const from  = (env.TWILIO_FROM_NUMBER || "").trim();
+  const to    = (env.OWNER_PHONE_NUMBER || "").trim();
+
+  if (!sid || !token || !from || !to) throw new Error("missing twilio config");
+
+  const form = new URLSearchParams({ To: to, From: from, Body: message });
+
+  const res = await fetch(
+    "https://api.twilio.com/2010-04-01/Accounts/" + sid + "/Messages.json",
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Basic " + btoa(sid + ":" + token),
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: form.toString(),
+    }
+  );
+
+  if (!res.ok) throw new Error("Twilio " + res.status + ": " + (await res.text()));
+  return res.json();
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
+}
