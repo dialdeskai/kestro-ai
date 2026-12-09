@@ -1276,7 +1276,7 @@ const SITE_FOOT = `
 <footer>
   <div class="wrap">
     <p>&copy; 2026 Kestro AI &middot; Auckland, New Zealand</p>
-    <p><a href="/#legal">Privacy &amp; Terms</a> &middot; <a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a> &middot; <a href="tel:+64273474600">027 347 4600</a></p>
+    <p><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a> &middot; <a href="tel:+64273474600">027 347 4600</a></p>
   </div>
 </footer>`;
 
@@ -1340,12 +1340,294 @@ ${post.html}
 </article></main>${SITE_FOOT}</body></html>`;
 }
 
-function htmlResponse(body){
-  return new Response(body, { headers: {
+/* ------------------------------------------------------------
+   SECURITY HEADERS
+
+   Sent on every page this Worker renders. In plain terms:
+   - nosniff            stop browsers guessing file types
+   - frame-ancestors    stop anyone embedding the site to fake it
+   - HSTS               never load this site over plain HTTP again
+   - CSP                only load code and images from our own domain
+
+   'unsafe-inline' is here because the site's CSS and JS are written
+   inline inside this file. That is a real weakening of the CSP and
+   it is noted rather than hidden. Fixing it means moving styles and
+   scripts into separate asset files.
+   ------------------------------------------------------------ */
+const SECURITY_HEADERS = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "DENY",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "permissions-policy": "geolocation=(), camera=(), payment=(), usb=()",
+  "content-security-policy": [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "media-src 'self'",
+    "connect-src 'self'",
+    "font-src 'self'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join("; "),
+};
+
+/* ------------------------------------------------------------
+   LEGAL PAGES
+
+   Written to describe what the service ACTUALLY does. Anywhere a
+   real-world fact is still missing it says so in the page rather
+   than inventing one - a policy that describes a fictional company
+   is worse than no policy.
+
+   NOT reviewed by a lawyer. See /notes for what still needs filling in.
+   ------------------------------------------------------------ */
+
+// Everything here must stay true. If the stack changes, change this.
+const SUBPROCESSORS = [
+  ["Twilio",     "United States", "Phone numbers, call delivery, text messages"],
+  ["Vapi",       "United States", "Runs the voice assistant during a call"],
+  ["Anthropic",  "United States", "The language model that understands the caller"],
+  ["ElevenLabs", "United States", "Turns the assistant's words into speech"],
+  ["Soniox",     "United States", "Turns the caller's speech into text"],
+  ["Cloudflare", "Global edge network, including Australia and the United States", "Hosts this website and the job-capture service"],
+];
+
+const LEGAL_UPDATED = "9 December 2026";
+
+function legalPage(title, description, slug, body){
+  return `<!DOCTYPE html><html lang="en-NZ"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} — Kestro AI</title>
+<meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#0a1119">
+<link rel="canonical" href="https://kestro.co.nz/${slug}">
+<meta property="og:title" content="${esc(title)} — Kestro AI">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:url" content="https://kestro.co.nz/${slug}">
+${BLOG_CSS}</head><body>${SITE_NAV}
+<main class="wrap"><article class="post">
+<a class="backlink" href="/">&larr; Back to Kestro</a>
+<h1>${esc(title)}</h1>
+<p class="meta">Last updated ${LEGAL_UPDATED}</p>
+${body}
+</article></main>${SITE_FOOT}</body></html>`;
+}
+
+const SUBPROCESSOR_TABLE = `<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:15px">
+<thead><tr>
+<th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Provider</th>
+<th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">Where it processes</th>
+<th style="text-align:left;padding:8px;border-bottom:2px solid currentColor">What it does</th>
+</tr></thead><tbody>
+${SUBPROCESSORS.map(([n,w,d]) =>
+  `<tr><td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)"><b>${n}</b></td>` +
+  `<td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">${w}</td>` +
+  `<td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">${d}</td></tr>`
+).join("")}
+</tbody></table>`;
+
+const PRIVACY_HTML = `
+<p>This explains what Kestro AI does with personal information. It is written in plain English
+rather than legal language, and it describes what the service actually does today — not what it
+might do later.</p>
+
+<h2>Who runs Kestro</h2>
+<p>Kestro AI is operated by <b>Jaxon Humphrey</b>, a sole trader based in Auckland, New Zealand.
+NZBN <b>9429053898968</b>, trading as Kestro AI.</p>
+<p>Contact: <a href="tel:+64273474600">027 347 4600</a>.</p>
+
+<h2>Two different kinds of information</h2>
+<p>This matters, because the rules are different for each.</p>
+<p><b>1. Information about our own customers.</b> If you are a tradesperson who contacts Kestro or
+signs up, we decide what to do with your details and we are responsible for them.</p>
+<p><b>2. Information about <i>your</i> customers.</b> When our assistant answers a call for a
+business, it collects details about the person calling. That information belongs to the business,
+not to us. We only handle it to deliver the service, and we act on that business's instructions.</p>
+
+<h2>What we collect</h2>
+<p><b>From businesses who contact us:</b> name, mobile number, business name and trade, plus
+anything you tell us in a message or on a call.</p>
+<p><b>From people who ring a business using Kestro:</b> their name, the phone number they rang
+from, the address of the job, a description of the problem, and a recording and written transcript
+of the call.</p>
+<p><b>From this website:</b> standard server logs created by our hosting provider, such as IP
+address and browser type, used to keep the site working and secure.</p>
+
+<h2>Calls are recorded, and callers are told</h2>
+<p>Every call answered by the assistant is recorded and transcribed. <b>The assistant says
+"this call may be recorded" in its opening sentence, before the caller says anything.</b></p>
+<p>Recordings and transcripts are used to pass the job details to the business, and to check that
+the assistant is working correctly and handling emergencies properly.</p>
+
+<h2>Why we collect it</h2>
+<ul>
+<li>To answer calls and pass job details to the business</li>
+<li>To respond to enquiries about Kestro</li>
+<li>To keep the service working, secure and accurate</li>
+<li>To meet our legal obligations</li>
+</ul>
+<p>We do not sell personal information. We do not use it to train AI models.</p>
+
+<h2>Who else handles it</h2>
+<p>Delivering the service means passing information to other companies. <b>Most of them process it
+outside New Zealand, mainly in the United States.</b> We cannot provide the service without doing
+this.</p>
+${SUBPROCESSOR_TABLE}
+<p>Each provider is bound by its own privacy terms. Information may also be disclosed where the
+law requires it.</p>
+
+<h2>How long we keep it</h2>
+<p><b>This is still being finalised and will be stated here precisely before we take on paying
+customers.</b> We would rather say that than publish a number we do not yet enforce.</p>
+<p>Currently: job details sent by text remain on the recipient's phone and in our service logs.
+Recordings and transcripts are held by Vapi under its own retention settings. Server logs are kept
+by Cloudflare for a short period.</p>
+
+<h2>How it is protected</h2>
+<ul>
+<li>The whole site and all connections use HTTPS encryption</li>
+<li>Credentials are stored as encrypted secrets, never in the website's code</li>
+<li>The job-capture service is protected by a secret token</li>
+<li>Access is limited to the operator of Kestro</li>
+</ul>
+<p>No system is perfectly secure, and we will not pretend otherwise. Kestro has <b>not</b> been
+independently security tested or certified, and we do not claim SOC 2, ISO 27001 or any other
+certification.</p>
+
+<h2>Your rights</h2>
+<p>Under the <b>Privacy Act 2020</b> you can ask to see the personal information we hold about you,
+and ask us to correct it if it is wrong. Ring <a href="tel:+64273474600">027 347 4600</a> and we
+will respond within 20 working days.</p>
+<p>If the information was collected during a call to a business using Kestro, that business
+controls it. We will help them respond, and we will tell you who to contact.</p>
+
+<h2>If something goes wrong</h2>
+<p>If personal information is lost or accessed when it should not have been, we will assess whether
+it is likely to cause serious harm. If it is, we will notify the <b>Office of the Privacy
+Commissioner</b> and the people affected, as the Privacy Act requires.</p>
+
+<h2>Complaints</h2>
+<p>Ring us first on <a href="tel:+64273474600">027 347 4600</a>. If you are not satisfied you can
+complain to the Office of the Privacy Commissioner at
+<a href="https://www.privacy.org.nz" rel="noopener">privacy.org.nz</a> or 0800 803 909.</p>
+
+<h2>Cookies and tracking</h2>
+<p><b>This website currently uses no analytics, no advertising trackers and no third-party
+cookies.</b> Nothing is set that would require a consent banner. If that changes, this page will be
+updated and a cookie consent control will be added first.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top changes. Significant changes affecting existing
+customers will be notified directly.</p>
+
+<div style="margin-top:34px;padding:16px 18px;border:1px solid rgba(128,128,128,.35);border-radius:8px">
+<p style="margin:0"><b>Honest note.</b> This policy was drafted to describe Kestro's real data flows
+and has <b>not yet been reviewed by a lawyer</b>. It is accurate to the best of our knowledge. A
+business address and precise retention periods will be added before Kestro takes on paying
+customers.</p>
+</div>`;
+
+const TERMS_HTML = `
+<p>These are the terms for using Kestro AI. Plain English on purpose.</p>
+
+<h2>Who you are dealing with</h2>
+<p>Kestro AI is operated by <b>Jaxon Humphrey</b>, sole trader, Auckland, New Zealand.
+NZBN <b>9429053898968</b>. Contact <a href="tel:+64273474600">027 347 4600</a>.</p>
+
+<h2>What the service does</h2>
+<p>Kestro answers calls you do not answer. It takes the caller's name, contact number, address and
+a description of the problem, and sends those details to you by text message.</p>
+<p>Your own phone rings first on every call. Kestro only answers if you do not. <b>Your phone
+number does not change.</b></p>
+
+<h2>What it does not do</h2>
+<ul>
+<li>It does <b>not</b> book, confirm or schedule appointments</li>
+<li>It does <b>not</b> quote prices or agree costs</li>
+<li>It does <b>not</b> give technical or trade advice, or diagnose faults</li>
+<li>It does <b>not</b> replace emergency services</li>
+</ul>
+<p>You remain responsible for ringing customers back, confirming jobs, quoting and doing the work.</p>
+
+<h2>Emergencies</h2>
+<p>Where a caller describes fire, smoke, gas, a downed powerline or an electric shock, the assistant
+tells them to ring 111 and does not take a booking.</p>
+<p><b>Kestro is an answering service, not an emergency service.</b> It cannot guarantee that every
+call will be correctly identified as an emergency. Anyone with a genuine emergency must contact
+emergency services directly.</p>
+
+<h2>It is an AI, and it can get things wrong</h2>
+<p>The assistant is software. It can mishear an address, misjudge how urgent something is, or
+capture a detail incorrectly. <b>Always check the details before acting on them.</b> It never
+claims to be a person.</p>
+
+<h2>What you agree to do</h2>
+<ul>
+<li>Give us a <b>mobile</b> number for job alerts — text messages cannot be delivered to landlines</li>
+<li>Set up and maintain call diversion on your own phone</li>
+<li>Tell us promptly if your alert number or business details change</li>
+<li>Not use the service for anything unlawful</li>
+</ul>
+
+<h2>Payment</h2>
+<p>Plan fees are invoiced monthly in advance and payable within 7 days by bank transfer.</p>
+<p>Kestro is <b>not currently registered for GST</b>, and no GST is charged.</p>
+<p>If an invoice is more than 14 days overdue we may suspend the service after telling you.</p>
+
+<h2>Cancelling</h2>
+<p><b>Either of us may end this at any time, for any reason, with no notice period and no
+penalty.</b> You turn the service off by removing the call diversion from your phone. Fees already
+paid for the current month are not refunded, and nothing further is charged.</p>
+
+<h2>Limits of liability</h2>
+<p>We provide the service with reasonable care and skill, but <b>we do not guarantee that every
+call will be answered, that every detail will be captured accurately, or that the service will be
+available without interruption.</b> It depends on third-party telephone and software providers.</p>
+<p><b>Our total liability for any and all claims is limited to the total fees you have paid in the
+three months before the claim arose.</b></p>
+<p>We are not liable for indirect or consequential loss, including lost profits, lost jobs, lost
+customers or damage to reputation.</p>
+<p>Nothing here limits any right you have under the <b>Consumer Guarantees Act 1993</b> or the
+<b>Fair Trading Act 1986</b> that cannot lawfully be limited.</p>
+
+<h2>Your customers' information</h2>
+<p>Information collected when the assistant answers your calls belongs to you. We handle it only to
+deliver the service. See the <a href="/privacy">Privacy Policy</a> for who processes it and where.</p>
+
+<h2>Changes</h2>
+<p>We may change the plan fee by giving 30 days' notice in writing. If you do not accept the change
+you may cancel before it takes effect.</p>
+
+<h2>General</h2>
+<p>These terms are governed by New Zealand law.</p>
+
+<div style="margin-top:34px;padding:16px 18px;border:1px solid rgba(128,128,128,.35);border-radius:8px">
+<p style="margin:0"><b>Honest note.</b> These terms have <b>not yet been reviewed by a lawyer</b>.
+They describe how the service actually works. A business address will be added, and the terms
+reviewed, before Kestro takes on paying customers.</p>
+</div>`;
+
+const NOTFOUND_HTML = `
+<p>That page does not exist. It may have moved, or the link may be wrong.</p>
+<p>Useful places to go instead:</p>
+<ul>
+<li><a href="/">The main page</a> — what Kestro does</li>
+<li><a href="/try">Talk to the assistant</a> — 30 seconds, in your browser</li>
+<li><a href="/blog">The blog</a></li>
+<li><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms</a></li>
+</ul>
+<p>Or ring me directly on <a href="tel:+64273474600">027 347 4600</a>.</p>`;
+
+function htmlResponse(body, status){
+  return new Response(body, { status: status || 200, headers: {
     "content-type":"text/html;charset=utf-8",
     "cache-control":"public, max-age=600",
-    "x-content-type-options":"nosniff",
-    "referrer-policy":"strict-origin-when-cross-origin"
+    ...SECURITY_HEADERS
   }});
 }
 
@@ -1405,26 +1687,53 @@ export default {
       return Response.redirect(new URL("/try.html", url).toString(), 302);
     }
 
+    if (url.pathname === "/privacy" || url.pathname === "/privacy/") {
+      return htmlResponse(legalPage(
+        "Privacy Policy",
+        "What Kestro AI does with personal information, who processes it, and where. Written in plain English.",
+        "privacy", PRIVACY_HTML));
+    }
+
+    if (url.pathname === "/terms" || url.pathname === "/terms/") {
+      return htmlResponse(legalPage(
+        "Terms of Service",
+        "The terms for using Kestro AI — what the service does, what it does not do, and the limits of our liability.",
+        "terms", TERMS_HTML));
+    }
+
     if (url.pathname === "/sitemap.xml") {
       return new Response(
         '<?xml version="1.0" encoding="UTF-8"?>' +
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "<url><loc>https://kestro.co.nz/</loc><priority>1.0</priority></url>" +
+        "<url><loc>https://kestro.co.nz/try</loc><priority>0.9</priority></url>" +
         "<url><loc>https://kestro.co.nz/blog</loc><priority>0.8</priority></url>" +
+        "<url><loc>https://kestro.co.nz/privacy</loc><priority>0.3</priority></url>" +
+        "<url><loc>https://kestro.co.nz/terms</loc><priority>0.3</priority></url>" +
         POSTS.map((p) => "<url><loc>https://kestro.co.nz/blog/" + p.slug + "</loc><priority>0.7</priority></url>").join("") +
         "</urlset>",
         { headers: { "content-type": "application/xml" } }
       );
     }
 
-    return new Response(HTML, {
-      headers: {
-        "content-type": "text/html;charset=utf-8",
-        "cache-control": "public, max-age=300",
-        "x-content-type-options": "nosniff",
-        "referrer-policy": "strict-origin-when-cross-origin",
-      },
-    });
+    // The home page, and only the home page.
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      return new Response(HTML, {
+        headers: {
+          "content-type": "text/html;charset=utf-8",
+          "cache-control": "public, max-age=300",
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+
+    // Anything else is genuinely missing. Previously this returned the home
+    // page for every unknown URL, which meant search engines saw dozens of
+    // duplicate copies of it and nobody ever got told a link was broken.
+    return htmlResponse(
+      legalPage("Page not found", "That page does not exist on kestro.co.nz.", "404", NOTFOUND_HTML),
+      404
+    );
   },
 
   // Runs on the cron in wrangler.jsonc. See healthCheck() below.
