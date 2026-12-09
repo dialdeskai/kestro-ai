@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talk to it yourself — Kestro AI</title>
+<meta name="description" content="Hear the AI receptionist that answers the calls tradies miss. Talk to it right now from your phone. No signup.">
+<meta property="og:title" content="Talk to it yourself — Kestro AI">
+<meta property="og:description" content="An AI that answers the calls you miss, gets the job details, and texts them to you. Try it right now — takes 30 seconds.">
+<meta property="og:url" content="https://kestro.co.nz/try">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#26303b; --ink:#e8eef5; --dim:#8b98a5;
+    --acc:#3fb98f; --acc2:#2f9d78; --hot:#e5534b; --amber:#d9a441;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:620px;margin:0 auto;padding:34px 20px 80px}
+  .brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+  h1{font-size:35px;line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+  .lede{color:var(--dim);font-size:18px;margin:0 0 8px}
+  .lede b{color:var(--ink);font-weight:600}
+
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:26px 22px;margin:26px 0;text-align:center}
+  .mic{width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--acc);color:#04140e;display:inline-flex;align-items:center;justify-content:center;
+    transition:transform .15s,background .2s;box-shadow:0 6px 26px rgba(63,185,143,.28)}
+  .mic:hover{transform:scale(1.04)}
+  .mic:active{transform:scale(.97)}
+  .mic svg{width:44px;height:44px}
+  .mic.live{background:var(--hot);box-shadow:0 0 0 0 rgba(229,83,75,.6);animation:pulse 1.6s infinite;color:#fff}
+  .mic.busy{background:var(--dim);cursor:wait}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(229,83,75,.55)}
+    70%{box-shadow:0 0 0 22px rgba(229,83,75,0)}
+    100%{box-shadow:0 0 0 0 rgba(229,83,75,0)}
+  }
+  .cta-label{font-size:19px;font-weight:650;margin:16px 0 4px}
+  .status{color:var(--dim);font-size:15px;min-height:22px}
+  .status.err{color:var(--hot)}
+
+  .hint{background:#11221c;border:1px solid #1f4536;border-radius:10px;
+    padding:13px 15px;margin:18px 0 0;font-size:15px;text-align:left;color:#bfe6d5}
+  .hint b{color:#e8f7f0}
+
+  #convo{display:none;text-align:left;margin-top:20px;border-top:1px solid var(--line);padding-top:16px;
+    max-height:320px;overflow-y:auto}
+  .turn{margin:0 0 12px;font-size:16px;line-height:1.45}
+  .turn .who{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin-bottom:2px}
+  .turn.a .who{color:var(--acc)}
+
+  #after{display:none;background:#1a1408;border:1px solid #4a3a15;border-radius:14px;
+    padding:20px 20px;margin:24px 0}
+  #after h3{margin:0 0 8px;font-size:19px;color:var(--amber)}
+  #after p{margin:8px 0;font-size:16px;color:#e5d9bd}
+  .sms{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+    margin:14px 0 4px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfe3d6;white-space:pre-wrap}
+
+  h2{font-size:23px;margin:40px 0 10px;letter-spacing:-.01em}
+  p.body{color:var(--dim);font-size:17px}
+  ul{padding-left:20px;color:var(--dim)}li{margin:7px 0}
+  ul b{color:var(--ink)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  label{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:14px 0 5px}
+  input{width:100%;background:#0d1117;border:1px solid var(--line);border-radius:9px;
+    padding:13px 14px;color:var(--ink);font:inherit}
+  input:focus{outline:0;border-color:var(--acc)}
+  button.send{width:100%;margin-top:20px;background:var(--acc);color:#04140e;border:0;border-radius:9px;
+    padding:15px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  button.send:hover{background:var(--acc2)}
+  button.send:disabled{background:var(--dim);cursor:default}
+  .formnote{color:var(--dim);font-size:14px;margin-top:12px}
+  .ok{color:var(--acc)}
+
+  .foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+  .foot a{color:var(--ink)}
+  .tel{display:inline-block;margin-top:6px;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">Kestro AI · Auckland</div>
+
+  <h1>Talk to it yourself.</h1>
+  <p class="lede">This is a <b>live</b> AI receptionist, set up for a one-man electrical business.
+  Press the button and talk to it like you're a customer whose switchboard is buzzing.</p>
+  <p class="lede" style="font-size:16px">Takes about thirty seconds. No signup, nothing to install.</p>
+
+  <div class="stage">
+    <button class="mic" id="mic" aria-label="Start talking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>
+      </svg>
+    </button>
+    <div class="cta-label" id="ctaLabel">Tap to talk</div>
+    <div class="status" id="status">Your browser will ask for the microphone</div>
+
+    <div class="hint" id="hint">
+      <b>Try saying:</b> “There's a burning smell coming from my switchboard.”<br>
+      Then give it a name and an address when it asks — make them up, it's a demo.
+    </div>
+
+    <div id="convo"></div>
+  </div>
+
+  <div id="after">
+    <h3>That's the bit that matters.</h3>
+    <p>While you were talking, it worked out what had gone wrong, how urgent it was, and wrote up
+    the job — then texted it straight through. On a real account that text lands on
+    <b>your</b> phone, about ten seconds after the caller hangs up.</p>
+    <p style="margin-bottom:4px;color:#bda869;font-size:14px">Roughly what it sends:</p>
+    <div class="sms">URGENT - Halverson Electrical
+
+Michelle Tan
++64 21 123 4567
+
+Burning smell at the switchboard, buzzing since this morning.
+
+22 Bucklands Beach Road, Bucklands Beach
+
+!! SWITCHBOARD FAULT - PRIORITY
+
+Callback: ASAP</div>
+    <p style="font-size:15px">No app to check. No dashboard to log into. Just a text, like a mate
+    sending you a job.</p>
+  </div>
+
+  <h2>What it actually does</h2>
+  <ul>
+    <li><b>Your number doesn't change.</b> Nothing on your van or your invoices is different.</li>
+    <li><b>Your phone rings first, every time.</b> It only answers if you don't, after four rings.</li>
+    <li><b>It never books and never quotes.</b> It takes the details and texts you — you ring back.</li>
+    <li><b>Gas, smoke, fire or a downed line</b> and it stops and tells them to ring one one one.</li>
+    <li><b>One code turns it off.</b> Whenever you want, for as long as you want.</li>
+  </ul>
+
+  <h2>Want it on your number?</h2>
+  <p class="body">One week free, then $99 a month for the first three customers — half what it'll
+  be after. Month to month, no contract, cancel any time.</p>
+
+  <div class="card">
+    <form id="lead">
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="phone">Mobile</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+      <label for="business">Business</label>
+      <input id="business" name="business" autocomplete="organization">
+      <label for="trade">Trade</label>
+      <input id="trade" name="trade" placeholder="Sparky, plumber, gasfitter…">
+      <button class="send" type="submit" id="send">Get me set up</button>
+      <div class="formnote" id="formnote">I'll ring you back myself, usually the same day.</div>
+    </form>
+  </div>
+
+  <div class="foot">
+    Built and run by Jaxon, in Auckland. If you'd rather just ring me:
+    <a class="tel" href="tel:+64273474600">027 347 4600</a><br><br>
+    <a href="/">kestro.co.nz</a>
+  </div>
+
+</div>
+
+<script type="module">
+  import Vapi from "https://esm.sh/@vapi-ai/web@2.3.9";
+
+  const PUBLIC_KEY  = "9718bb9d-e2bb-486d-937d-c989a2fb8706";
+  const ASSISTANT   = "946c4b95-59c1-4381-8c07-848c6c1125b1";
+
+  const mic    = document.getElementById("mic");
+  const label  = document.getElementById("ctaLabel");
+  const status = document.getElementById("status");
+  const convo  = document.getElementById("convo");
+  const after  = document.getElementById("after");
+  const hint   = document.getElementById("hint");
+
+  let vapi = null, live = false, starting = false;
+
+  function say(t, isErr){ status.textContent = t; status.classList.toggle("err", !!isErr); }
+
+  function addTurn(role, text){
+    convo.style.display = "block";
+    const d = document.createElement("div");
+    d.className = "turn" + (role === "assistant" ? " a" : "");
+    const w = document.createElement("span");
+    w.className = "who";
+    w.textContent = role === "assistant" ? "Kestro" : "You";
+    d.appendChild(w);
+    d.appendChild(document.createTextNode(text));
+    convo.appendChild(d);
+    convo.scrollTop = convo.scrollHeight;
+  }
+
+  function ended(){
+    live = false; starting = false;
+    mic.classList.remove("live","busy");
+    label.textContent = "Talk to it again";
+    say("Call ended");
+    after.style.display = "block";
+    after.scrollIntoView({ behavior:"smooth", block:"center" });
+  }
+
+  mic.addEventListener("click", async () => {
+    if (starting) return;
+
+    if (live) { try { vapi.stop(); } catch(e){} ended(); return; }
+
+    if (!navigator.mediaDevices || !window.isSecureContext) {
+      say("Your browser can't do this — try Chrome or Safari, or just ring 027 347 4600", true);
+      return;
+    }
+
+    starting = true;
+    mic.classList.add("busy");
+    label.textContent = "Connecting…";
+    say("Allow the microphone when your browser asks");
+
+    try {
+      if (!vapi) {
+        vapi = new Vapi(PUBLIC_KEY);
+
+        vapi.on("call-start", () => {
+          starting = false; live = true;
+          mic.classList.remove("busy"); mic.classList.add("live");
+          label.textContent = "Tap to hang up";
+          say("Connected — start talking");
+          hint.style.display = "none";
+          convo.innerHTML = "";
+          after.style.display = "none";
+        });
+
+        vapi.on("call-end", ended);
+
+        vapi.on("message", (m) => {
+          if (m && m.type === "transcript" && m.transcriptType === "final" && m.transcript) {
+            addTurn(m.role, m.transcript);
+          }
+        });
+
+        vapi.on("error", (e) => {
+          console.error(e);
+          starting = false; live = false;
+          mic.classList.remove("live","busy");
+          label.textContent = "Tap to talk";
+          say("Couldn't connect. Ring 027 347 4600 and I'll do it live.", true);
+        });
+      }
+
+      await vapi.start(ASSISTANT);
+    } catch (err) {
+      console.error(err);
+      starting = false;
+      mic.classList.remove("busy");
+      label.textContent = "Tap to talk";
+      say("Microphone blocked, or the demo's busy. Ring 027 347 4600.", true);
+    }
+  });
+
+  /* ---- callback form ---- */
+  const form = document.getElementById("lead");
+  const send = document.getElementById("send");
+  const note = document.getElementById("formnote");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    send.disabled = true;
+    send.textContent = "Sending…";
+    note.classList.remove("ok");
+
+    const payload = {
+      name:     document.getElementById("name").value.trim(),
+      phone:    document.getElementById("phone").value.trim(),
+      business: document.getElementById("business").value.trim(),
+      trade:    document.getElementById("trade").value.trim(),
+      missed:   "via /try demo page",
+    };
+
+    try {
+      const r = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!r.ok) throw new Error("bad response");
+      form.innerHTML =
+        '<div style="text-align:center;padding:18px 0">' +
+        '<div style="font-size:19px;font-weight:650;margin-bottom:6px">Got it.</div>' +
+        '<div style="color:#8b98a5">I\'ll ring you back myself, usually the same day. ' +
+        'If it\'s urgent, ring me on 027 347 4600.</div></div>';
+    } catch (err) {
+      send.disabled = false;
+      send.textContent = "Try again";
+      note.textContent = "That didn't send. Ring me on 027 347 4600 instead.";
+      note.style.color = "#e5534b";
+    }
+  });
+</script>
+</body>
+</html>
