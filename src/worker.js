@@ -884,6 +884,8 @@ Reply W/L/N - won/lost/not a job</div>
   <div class="wrap">
     <div class="center reveal">
       <span class="kicker">Get in touch</span>
+      <!-- TODO(Jaxon): founder photo goes here. A real photo you supply; no stock images.
+      <img src="/jaxon.jpg" alt="Jaxon Humphrey, who runs Kestro AI" width="120" height="120" style="border-radius:50%;margin-bottom:16px"> -->
       <h2>Talk to a person, not a form</h2>
       <p class="sub">Tell me what you do and roughly how many calls you're missing. If Kestro isn't the right fit, I'll say so.</p>
     </div>

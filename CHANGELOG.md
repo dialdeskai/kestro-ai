@@ -1,0 +1,66 @@
+# Changelog
+
+## Unreleased: branch `phase1-fixes` (15 Dec 2026, not deployed)
+
+Rollback point: tag `live-2026-12-15` is exactly what was live on kestro.co.nz on 15 Dec 2026
+(the live /try page was checked byte-for-byte against it).
+
+### Carried over (commit 50ca50e)
+Edits that were sitting uncommitted on top of the live snapshot, from an earlier session. They
+were never deployed. Included: honeypot and Origin check on the lead form, daily caps on demo texts,
+Twilio signature check on `/api/sms`, constant-time token comparison, contrast fixes, `<main>`
+landmarks, demo-line copy, iPhone audio byte ranges, FAQ structured data, privacy page updates
+for the demo line and Cloudflare Web Analytics.
+
+### Security
+- Hard-coded `JOB_TOKEN` removed. Webhooks now need the `JOB_TOKEN` secret and refuse everything
+  if it is missing. Same URL shapes (`/api/job|demo|vapi|sms/<token>`).
+- `/api/sms`: `X-Twilio-Signature` checked with `TWILIO_AUTH_TOKEN`; 403 on mismatch.
+- `/api/lead`: Origin or Referer must be kestro.co.nz (localhost only when running locally);
+  4 KB body cap; 5 submissions per IP per 10 minutes; server-side checks on name, NZ phone number,
+  trade and network; error replies no longer include internal error text.
+- Demo line: no more than 3 texts per caller number per day; over that, the job goes to Jaxon.
+- Rate-limit counters use a `LIMITS` KV namespace if bound, otherwise Cloudflare's edge cache.
+- Daily health check now texts if `JOB_TOKEN` or `TWILIO_AUTH_TOKEN` is missing.
+- Removed stale `src/worker.js.bak` from the repo (still in git history).
+- README with a deploy checklist.
+
+### Website: home page
+- Primary CTA everywhere: "Ring the demo line" (tel:+6498737227, shows 09 873 7227).
+  Secondary: "Start my free week" to the one form. Desktop and mobile nav have the same links.
+- Sticky "Ring the demo line" bar at the bottom on mobile only (home, /try, blog, legal pages).
+- Hero subhead: "For Auckland plumbers, gasfitters and sparkies. When you can't pick up, Kestro
+  answers, gets the name, address and job, and texts it to you."
+- Stats block (62% / 80% / "1st") and the 2016 study references removed.
+- Calculator: the fixed 62% replaced by a slider "Share you'd lose to someone else" (default 30%),
+  labelled as the visitor's own estimate. Verdict now "One extra $500 job a month covers Growth."
+  Moved below the demo section.
+- Section order: hero, how it works, demo, calculator, features, setup, networks, pricing,
+  founding offer, form, FAQ, contact, legal.
+- Pricing: Unlimited card and the plan-fit table removed. Added "Sole traders: Starter. Crews with
+  a busy phone: Growth." and "More than one number or location? Talk to me." Setup box uses the
+  Terms' sentence: "The $149 setup fee is waived if you continue onto a paid plan at the end of your
+  trial." Prices $197 / $297, "no GST to add".
+- Founding offer: 10 spots for Auckland plumbers, gasfitters, electricians and appliance repairers;
+  $99/month Starter locked; in return for a short case study and two feedback calls.
+  "Spots left: 10" (hard-coded, with a comment saying where to edit it).
+- Every sample business, job and address labelled "Example, fictional business" (or addresses).
+- "Answers diverted calls 24/7" replaces the old feature heading. Busy divert added to How it works
+  step 1 and the setup section. "I'll set it up with you on a 15-minute call."
+- One lead form: name, mobile, trade (plumber, gasfitter, electrician, appliance repair, other),
+  network (Spark, One NZ, 2degrees, other), button "Start my free week". Visible labels. If the text
+  to Jaxon fails, the visitor is told to ring 027 347 4600.
+- 027 347 4600 now only in the contact section, footer and error fallbacks.
+- Placeholder comment for the founder photo (not added; Jaxon to supply).
+- JSON-LD price range $197–$297; meta description updated.
+
+### Website: /try
+- Demo line as the primary CTA (top and middle), mobile call bar, new subhead.
+- Second form removed; "Start my free week" links to the form on the home page.
+- Founding offer updated to 10 spots, four trades, case study and feedback calls.
+- Sample text labelled "Example, fictional business". Link contrast fixed.
+
+### Blog and legal pages
+- Blog nav matches the home nav; CTA "Ring the demo line".
+- Terms: Unlimited plan removed (call allowance line and fair-use paragraph); founding customers
+  "three" to "ten". No other legal text changed.
