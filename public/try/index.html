@@ -20,7 +20,7 @@
 <meta name="robots" content="index,follow">
 <style>
   :root{
-    --bg:#0d1117; --panel:#161b22; --line:#26303b; --ink:#e8eef5; --dim:#8b98a5;
+    --bg:#0d1117; --panel:#161b22; --line:#26303b; --ink:#e8eef5; --dim:#a3afbb;
     --acc:#3fb98f; --acc2:#2f9d78; --hot:#e5534b; --amber:#d9a441;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -69,7 +69,8 @@
   .clip audio{width:100%}
   #after{display:block;background:#1a1408;border:1px solid #4a3a15;border-radius:14px;
     padding:20px 20px;margin:24px 0}
-  #after h3{margin:0 0 8px;font-size:19px;color:var(--amber)}
+  #after h2{margin:0 0 8px;font-size:19px;color:var(--amber)}
+  .broke{font-size:14px;color:#ffb4a2;margin:6px 0 0}
   #after p{margin:8px 0;font-size:16px;color:#e5d9bd}
   .sms{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
     margin:14px 0 4px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfe3d6;white-space:pre-wrap}
@@ -97,12 +98,17 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 
   <div class="brand">Kestro AI · Auckland</div>
 
   <h1>Hear it yourself.</h1>
   <p class="lede">This is the voice your customers would hear. Two short clips &mdash; press play.</p>
+  <div class="hint" style="margin-bottom:22px"><b>Or hear it on a real call:</b> ring
+  <a class="tel" style="font-size:inherit" href="tel:+6498737227">09 873 7227</a> from your mobile and
+  tell it a job, the way one of your customers would. It's Kestro's demo line &mdash; it takes the
+  details, and the job text lands on <b>your</b> phone about a minute later. The call is transcribed,
+  and that text is the only one we send you from it.</div>
   <p class="lede" style="font-size:16px">The businesses in them aren't real and nobody here is a real
   customer. It's the assistant handling the scenario, start to finish.</p>
 
@@ -110,16 +116,18 @@
     <div class="ct"><b>What is Kestro?</b><span>36 sec</span></div>
     <p>The assistant explaining what it does, what it captures, and what it won't do.</p>
     <audio controls preload="none" src="/audio/kestro-intro.mp3"></audio>
+    <p class="broke" hidden>Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
   </div>
   <div class="clip">
     <div class="ct"><b>When it's an emergency</b><span>22 sec</span></div>
     <p>Someone rings a gasfitter with a gas leak. It stops, sends them to 111, and doesn't take a job.</p>
     <audio controls preload="none" src="/audio/kestro-live.mp3"></audio>
+    <p class="broke" hidden>Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
   </div>
 
   <div id="after">
-    <h3>Then this lands on your phone.</h3>
-    <p>About a minute after the caller hangs up, you get a text like this:</p>
+    <h2>Then this lands on your phone.</h2>
+    <p>About a minute after the caller hangs up, you get a text like this (example only &mdash; made-up caller and address):</p>
     <div class="sms">URGENT - Your Business 2:47pm Wed
 
 Michelle Tan
@@ -136,8 +144,8 @@ Reply W/L/N - won/lost/not a job</div>
     <p style="font-size:15px">No app to check. Just a text, like a mate sending you a job.</p>
   </div>
 
-  <p class="body" style="text-align:center">Want to hear it on a real call? Ring me on
-  <a class="tel" style="font-size:inherit" href="tel:+64273474600">027 347 4600</a> and I'll put you through to it.</p>
+  <p class="body" style="text-align:center">Want to hear it on a real call? Ring the demo line on
+  <a class="tel" style="font-size:inherit" href="tel:+6498737227">09 873 7227</a> from your mobile.</p>
 
   <h2>What it actually does</h2>
   <ul>
@@ -153,12 +161,12 @@ Reply W/L/N - won/lost/not a job</div>
   <b>$99 a month instead of $197</b> — that's the Starter plan: up to 100 answered calls a
   month, job details texted to you, your own greeting, emergency callers told to ring 111, email support.
   You keep $99 for as long as you stay, even once the price goes back up for everyone else.
-  Three spots, Auckland plumbers and electricians. Month to month, no contract, cancel any time.
+  Three spots, Auckland plumbers, electricians and gasfitters. Month to month, no contract, cancel any time.
   Not registered for GST, so no GST on top. <a href="/terms">Full terms</a>.</p>
   <p class="body"><b>What happens when you send this:</b> nothing starts automatically and I
   don't take card details. I ring you back, usually the same day, we set your greeting up
   together in about twenty minutes, and your free week starts the day it first answers a call for you. The $149 setup fee is
-  waived if you carry on afterwards.</p>
+  waived if you carry on after your free week &mdash; and if you don't carry on, you pay nothing.</p>
 
   <div class="card">
     <form id="lead" method="post" action="/api/lead">
@@ -171,6 +179,7 @@ Reply W/L/N - won/lost/not a job</div>
       <label for="trade">Trade</label>
       <input id="trade" name="trade" placeholder="Sparky, plumber, gasfitter…">
       <input type="hidden" name="missed" value="via /try listen page">
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="send" type="submit" id="send">Get me set up</button>
       <div class="formnote" id="formnote">I'll ring you back myself, usually the same day.</div>
     </form>
@@ -184,9 +193,14 @@ Reply W/L/N - won/lost/not a job</div>
     &nbsp;·&nbsp; <a href="/terms">Terms</a>
   </div>
 
-</div>
+</main>
 
 <script>
+  /* ---- clips: if one won't play, point to the demo line ---- */
+  document.querySelectorAll(".clip audio").forEach((a) => {
+    a.addEventListener("error", () => { const b = a.parentNode.querySelector(".broke"); if (b) b.hidden = false; });
+  });
+
   /* ---- callback form ---- */
   const form = document.getElementById("lead");
   const send = document.getElementById("send");
@@ -204,6 +218,7 @@ Reply W/L/N - won/lost/not a job</div>
       business: document.getElementById("business").value.trim(),
       trade:    document.getElementById("trade").value.trim(),
       missed:   "via /try listen page",
+      website:  document.getElementById("website").value,
     };
 
     try {
@@ -216,7 +231,7 @@ Reply W/L/N - won/lost/not a job</div>
       form.innerHTML =
         '<div style="text-align:center;padding:18px 0">' +
         '<div style="font-size:19px;font-weight:650;margin-bottom:6px">Got it.</div>' +
-        '<div style="color:#8b98a5">I\'ll ring you back myself, usually the same day. ' +
+        '<div style="color:#a3afbb">I\'ll ring you back myself, usually the same day. ' +
         'If it\'s urgent, ring me on 027 347 4600.</div></div>';
     } catch (err) {
       send.disabled = false;

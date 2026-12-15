@@ -31,13 +31,13 @@ const HTML = `<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kestro AI - an AI phone receptionist for New Zealand plumbers and electricians">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kestro AI","url":"https://kestro.co.nz/","description":"AI phone receptionist for New Zealand plumbers and electricians.","telephone":"+64273474600","email":"hello@kestro.co.nz","image":"https://kestro.co.nz/og.png","founder":{"@type":"Person","name":"Jaxon Humphrey"},"address":{"@type":"PostalAddress","addressLocality":"Auckland","addressCountry":"NZ"},"areaServed":{"@type":"City","name":"Auckland"},"priceRange":"$99–$449 NZD/month"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kestro AI","url":"https://kestro.co.nz/","description":"AI phone receptionist for New Zealand plumbers, electricians and gasfitters.","telephone":"+64273474600","email":"hello@kestro.co.nz","image":"https://kestro.co.nz/og.png","founder":{"@type":"Person","name":"Jaxon Humphrey"},"address":{"@type":"PostalAddress","addressLocality":"Auckland","addressCountry":"NZ"},"areaServed":{"@type":"City","name":"Auckland"},"priceRange":"$197–$449 NZD/month"}</script>
 <link rel="canonical" href="https://kestro.co.nz/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e7c68'/><text x='50' y='72' font-size='62' font-family='system-ui,sans-serif' font-weight='800' fill='white' text-anchor='middle'>K</text></svg>">
 <style>
   :root{
     --ink:#0a1119; --ink-2:#16202c;
-    --body:#465a6e; --body-2:#7d8fa3;
+    --body:#465a6e; --body-2:#5b6e82;
     --line:#e2e8ee; --line-dark:#22303f;
     --bg:#ffffff; --bg-alt:#f6f9fb;
     --brand:#0e7c68; --brand-dark:#0a5d4e; --brand-soft:#e6f4f0; --brand-glow:#3ddcb6;
@@ -126,7 +126,7 @@ const HTML = `<!DOCTYPE html>
   h1 em{font-style:normal;color:var(--brand-glow)}
   .lede{font-size:clamp(17px,2vw,20.5px);color:#a9bccd;margin-top:24px;max-width:54ch;line-height:1.6}
   .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
-  .microcopy{margin-top:20px;font-size:14px;color:#7d94a8}
+  .microcopy{margin-top:20px;font-size:14px;color:#9fb3c6}
 
   /* ---------- stat bar ---------- */
   .statbar{background:var(--ink-2);border-top:1px solid var(--line-dark);padding:0}
@@ -203,7 +203,7 @@ const HTML = `<!DOCTYPE html>
   .bub{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14.5px;line-height:1.55}
   .bub.them{background:#1d2937;color:#dbe7f1;border-bottom-left-radius:5px}
   .bub.us{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
-  .meta{font-size:12.5px;color:#6e8497;margin-bottom:2px}
+  .meta{font-size:12.5px;color:#5b6e82;margin-bottom:2px}
 
   /* ---------- feature grid ---------- */
   .grid{display:grid;gap:24px;margin-top:52px}
@@ -258,7 +258,7 @@ const HTML = `<!DOCTYPE html>
   .clipcard audio{width:100%;height:34px;display:block}
   .clipcard .broke{display:none;font-size:12.5px;color:#ffb4a2;margin-top:6px}
   .clipcard.broken .broke{display:block}
-  .clipnote{font-size:12.5px;color:#7d8fa3;margin-top:14px;line-height:1.5}
+  .clipnote{font-size:12.5px;color:#9fb3c6;margin-top:14px;line-height:1.5}
   form{display:grid;gap:14px}
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:560px){.frow{grid-template-columns:1fr}}
@@ -269,7 +269,7 @@ const HTML = `<!DOCTYPE html>
   input::placeholder,textarea::placeholder{color:#7d94a8}
   input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand-glow);background:rgba(255,255,255,.09)}
   select option{background:var(--ink);color:#fff}
-  .formnote{font-size:13.5px;color:#7d94a8;margin-top:4px}
+  .formnote{font-size:13.5px;color:#9fb3c6;margin-top:4px}
   .msg{display:none;padding:15px 18px;border-radius:11px;font-size:15px;margin-top:6px;line-height:1.55}
   .msg.ok{display:block;background:rgba(61,220,182,.12);border:1px solid rgba(61,220,182,.32);color:#d6f5ec}
   .msg.bad{display:block;background:rgba(255,120,90,.12);border:1px solid rgba(255,120,90,.32);color:#ffd8cd}
@@ -326,19 +326,20 @@ const HTML = `<!DOCTYPE html>
       <li><a href="#how">How it works</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="#demo">Hear it</a></li>
+      <li><a href="/try">Hear it</a></li>
       <li><a href="/blog">Blog</a></li>
     </ul>
   </nav>
 </header>
 
+<main>
 <!-- HERO -->
 <div class="hero" id="top">
   <div class="wrap">
     <span class="pill"><span class="dot"></span> Auckland · built for New Zealand trades</span>
     <h1>The calls you miss are the jobs you <em>lose</em>.</h1>
     <p class="lede">
-      Kestro answers your phone when you can't — under a ladder, on a roof, halfway through a job.
+      Kestro picks up the calls you can't get to — under a ladder, on a roof, halfway through a job.
       It takes the caller's name, address and what's gone wrong, then texts you the lot before
       you've climbed down.
     </p>
@@ -346,7 +347,7 @@ const HTML = `<!DOCTYPE html>
       <a class="btn" href="/try">Hear it answer a call</a>
       <a class="btn btn-ghost" href="#pricing">See pricing</a>
     </div>
-    <p class="microcopy">Two short clips · under a minute each · nothing to install</p>
+    <p class="microcopy">Two short clips, or ring the demo line on <a href="tel:+6498737227" style="color:#cfe3f3;text-decoration:underline">09 873 7227</a> · nothing to install</p>
   </div>
 </div>
 
@@ -385,31 +386,36 @@ const HTML = `<!DOCTYPE html>
     <div class="calc reveal">
       <div class="calc-in">
         <div class="field">
-          <label>Calls you miss in a week <span class="val" id="vCalls">5</span></label>
+          <label for="calls">Calls you miss in a week <span class="val" id="vCalls">5</span></label>
           <input type="range" id="calls" min="1" max="25" value="5">
           <p class="hint">On the tools, driving, or after 5pm. Most solo operators underestimate this.</p>
         </div>
         <div class="field">
-          <label>Your average job value <span class="val" id="vJob">$500</span></label>
+          <label for="job">Your average job value <span class="val" id="vJob">$500</span></label>
           <input type="range" id="job" min="120" max="3000" step="20" value="500">
           <p class="hint">Callout plus labour and parts, on a typical job.</p>
         </div>
         <div class="field">
-          <label>Genuine new-job enquiries <span class="val" id="vGen">50%</span></label>
+          <label for="gen">Genuine new-job enquiries <span class="val" id="vGen">50%</span></label>
           <input type="range" id="gen" min="10" max="100" step="5" value="50">
           <p class="hint">The rest are suppliers, existing customers and spam. We assume half by default.</p>
+        </div>
+        <div class="field">
+          <label for="lostp">Of those, how many ring someone else <span class="val" id="vLostp">50%</span></label>
+          <input type="range" id="lostp" min="10" max="100" step="5" value="50">
+          <p class="hint">Nobody has good data on this, so it's your call. We've set it to half.</p>
         </div>
       </div>
 
       <div class="calc-out">
         <div class="lbl">Work going to your competitors</div>
-        <div class="bignum" id="lostMonth">$3,400</div>
-        <div class="peryear" id="lostYear">roughly $40,800 a year</div>
+        <div class="bignum" id="lostMonth">$2,750</div>
+        <div class="peryear" id="lostYear">roughly $33,000 a year</div>
 
         <div class="working">
           <div class="wrow"><span>Missed calls a month</span><b id="wCalls">21.7</b></div>
           <div class="wrow"><span>Genuine job enquiries</span><b id="wGen">10.9</b></div>
-          <div class="wrow"><span>Assumed lost to a competitor (our guess: 62%)</span><b id="wLost">6.8</b></div>
+          <div class="wrow"><span>Lost to someone else (your guess: <span id="wLostp">50%</span>)</span><b id="wLost">5.5</b></div>
           <div class="wrow"><span>At your average job value</span><b id="wJob">$500</b></div>
         </div>
 
@@ -420,8 +426,9 @@ const HTML = `<!DOCTYPE html>
       </div>
     </div>
     <p class="hint" style="margin-top:22px;max-width:70ch">
-      The 62% and 80% figures come from a widely quoted 2016 study of 85 small businesses by
-      411 Locals. It's the number this whole industry cites, and you should know it's a decade
+      The 62% and 80% figures above come from a widely quoted 2016 study of 85 small businesses by
+      411 Locals. The calculator doesn't use them &mdash; how many callers ring someone else is
+      your own guess. It's the number this whole industry cites, and you should know it's a decade
       old, self-published and based on a small sample. Everything else here is your own input.
       We'd rather show you the working — and the weak spots in it — than hand you a scary
       number with no explanation.
@@ -492,7 +499,7 @@ Ringing your mobile... 1, 2, 3, 4
         <div class="panel">
           <div class="mob-title">04 / 04</div>
           <h3>The job lands in your pocket</h3>
-          <p class="pd">Seconds after the caller hangs up, you get a text with everything you need to ring back and win it.</p>
+          <p class="pd">About a minute after the caller hangs up, you get a text with everything you need to ring back and win it. (Example only &mdash; made-up business and caller.)</p>
           <div style="margin-top:22px" class="sms"><span class="hd">URGENT - Rapid Flow Plumbing 7:42am Tue</span>
 
 Sarah Thompson
@@ -522,8 +529,8 @@ Reply W/L/N - won/lost/not a job</div>
     <div class="grid g3 reveal">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-        <h3>Answers the calls you don't</h3>
-        <p>No hold music, no voicemail, no "leave a message after the tone". A real conversation, day or night.</p>
+        <h3>Picks up when you can't</h3>
+        <p>No hold music, no voicemail, no "leave a message after the tone". A real conversation, any time your divert is switched on.</p>
         <p class="lim">Not a guarantee. It answers calls your network forwards to it, when the phone and internet services it depends on are up.</p>
       </div>
       <div class="card">
@@ -572,8 +579,8 @@ Reply W/L/N - won/lost/not a job</div>
       </div>
       <div class="card">
         <div class="num">2</div>
-        <h3>You dial one short code</h3>
-        <p>A single code on your handset points unanswered calls at Kestro. Takes about thirty seconds and we walk you through it.</p>
+        <h3>You dial two short codes</h3>
+        <p>One sends calls you don't answer to Kestro. The other covers calls that come in while you're already on the phone &mdash; often where jobs get lost. A couple of minutes, and I walk you through both.</p>
       </div>
       <div class="card">
         <div class="num">3</div>
@@ -588,7 +595,7 @@ Reply W/L/N - won/lost/not a job</div>
 <section id="telco" style="padding-top:0">
   <div class="wrap">
     <div class="reveal" style="background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;text-align:center">
-      <h3 style="font-size:22px;margin-bottom:10px">Works on most NZ mobile plans</h3>
+      <h3 style="font-size:22px;margin-bottom:10px">Works on most NZ pay-monthly plans &mdash; check yours first</h3>
       <p class="sub" style="max-width:64ch;margin:0 auto 18px">
         Conditional call forwarding is a standard network feature &mdash; not a workaround, and
         nothing to install. You dial a short code on your handset. Your number stays the same.
@@ -597,9 +604,12 @@ Reply W/L/N - won/lost/not a job</div>
         Spark &nbsp;·&nbsp; One NZ &nbsp;·&nbsp; 2degrees
       </p>
       <p class="hint" style="margin-top:8px">
-        Not every plan includes it: One NZ doesn't offer call divert on prepay, and 2degrees sets
-        it up through your phone's call settings. <a href="/blog/call-forwarding-codes-nz">Check
-        your network's codes</a> &mdash; I'll check your plan with you before you start.
+        Not every plan includes it. One NZ doesn't offer call divert on prepay. 2degrees sets it up
+        through your phone's call settings. On Spark you can choose how long your phone rings first,
+        but not from an iPhone. Resellers like Skinny set their own rules, especially on prepay.
+        And the busy divert is a separate code from the no-answer one.
+        <a href="/blog/call-forwarding-codes-nz">Check your network's codes</a> &mdash; I'll check
+        your plan with you before you start.
       </p>
     </div>
   </div>
@@ -627,7 +637,7 @@ Reply W/L/N - won/lost/not a job</div>
           <li>Custom greeting in your business name</li>
           <li>Email support</li>
         </ul>
-        <a class="btn btn-line" href="#demo">Book a free trial setup call</a>
+        <a class="btn btn-line" href="#start">Book a free trial setup call</a>
       </div>
 
       <div class="plan hot">
@@ -641,7 +651,7 @@ Reply W/L/N - won/lost/not a job</div>
           <li>Written transcript of every call</li>
           <li>Priority support</li>
         </ul>
-        <a class="btn" href="#demo">Book a free trial setup call</a>
+        <a class="btn" href="#start">Book a free trial setup call</a>
       </div>
 
       <div class="plan">
@@ -656,14 +666,14 @@ Reply W/L/N - won/lost/not a job</div>
           <li>Priority onboarding</li>
           <li>Direct line to me</li>
         </ul>
-        <a class="btn btn-line" href="#demo">Talk it through</a>
+        <a class="btn btn-line" href="#start">Talk it through</a>
       </div>
     </div>
 
     <div class="setup reveal">
       <b>One-off setup: $149.</b> That covers writing and testing your greeting, configuring how
       calls are handled, and getting you live — I do it personally, not a wizard.
-      <b>Waived completely if you subscribe during your one-week free trial.</b>
+      <b>Waived if you carry on after your one-week free trial &mdash; and if you try it and don't carry on, you pay nothing.</b>
       All prices in New Zealand dollars. Kestro is not registered for GST, so there is no GST
       on top. <a href="/terms">How the trial works</a>.
     </div>
@@ -706,7 +716,10 @@ Reply W/L/N - won/lost/not a job</div>
           <h2>A minute, and you'll know.</h2>
           <p class="sub" style="margin-bottom:22px">
             <span style="display:block;font-size:15px;opacity:.75">
-              Two short clips below. Want to hear it on a real call? Ring me on 027 347 4600.
+              Two short clips below. Or hear it on a real call: ring the demo line on
+              <a href="tel:+6498737227" style="color:#fff;text-decoration:underline">09 873 7227</a> from your
+              mobile and tell it a job like a customer would. The job text lands on your phone a
+              minute later &mdash; the only text we send you from it.
             </span>
           </p>
           <p class="sub">
@@ -718,19 +731,21 @@ Reply W/L/N - won/lost/not a job</div>
             want answering your phone, that's a fair reason not to bother.
           </p>
 
-          <form id="leadForm" method="post" action="/api/lead" style="margin-top:26px">
+          <form id="leadForm" method="post" action="/api/lead" style="margin-top:26px;scroll-margin-top:90px">
+            <span id="start"></span>
             <div class="frow">
               <label class="sr" for="leadName">Your name</label>
               <input id="leadName" type="text" name="name" placeholder="Your name" required autocomplete="name" maxlength="80">
               <label class="sr" for="leadPhone">Mobile number</label>
               <input id="leadPhone" type="tel" name="phone" placeholder="Mobile number" required autocomplete="tel" inputmode="tel" maxlength="32">
             </div>
+            <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="leadWebsite">Leave this empty</label><input id="leadWebsite" name="website" tabindex="-1" autocomplete="off"></div>
             <button class="btn" type="submit" id="leadBtn">Get Jaxon to ring me</button>
             <p class="formnote">
               <b>What happens next:</b> this doesn't start anything automatically. I ring you,
               usually the same day, we spend about twenty minutes setting up your greeting, and
               your free week starts the day it first answers a call for you. No card details, and the $149 setup fee is waived if
-              you carry on afterwards. Or just ring me on 027 347 4600 &mdash; I answer it myself.
+              you carry on after your free week. Or just ring me on 027 347 4600 &mdash; I answer it myself.
             </p>
             <div class="msg" id="leadMsg"></div>
           </form>
@@ -746,7 +761,7 @@ Reply W/L/N - won/lost/not a job</div>
               The assistant explaining what it does, what it captures, and what it refuses to do.
             </p>
             <audio controls preload="none" src="/audio/kestro-intro.mp3"></audio>
-            <p class="broke">Clip unavailable &mdash; ring 027 347 4600 and I'll talk you through it.</p>
+            <p class="broke">Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
           </div>
 
           <div class="clipcard lead" data-clip>
@@ -759,7 +774,7 @@ Reply W/L/N - won/lost/not a job</div>
               clever, and it doesn't take a booking.
             </p>
             <audio controls preload="none" src="/audio/kestro-live.mp3"></audio>
-            <p class="broke">Clip unavailable &mdash; ring 027 347 4600 and I'll play it to you.</p>
+            <p class="broke">Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
           </div>
 
           <p class="clipnote">
@@ -795,7 +810,7 @@ Reply W/L/N - won/lost/not a job</div>
       </details>
       <details>
         <summary>What if two people ring me at the same time?</summary>
-        <p>Both get answered, as long as your busy divert is set up as well as the no-answer one. That's the part a human receptionist can't do — Kestro handles multiple calls at once, so a second caller doesn't hear an engaged tone or get parked on hold while someone else finishes describing a blocked drain. On a busy morning that's usually where the jobs are being lost.</p>
+        <p>Both get answered, as long as your busy divert is set up as well as the no-answer one. That's the part a human receptionist can't do — Kestro can take several calls at once (our phone providers set an upper limit, far above what a solo trade gets), so a second caller doesn't hear an engaged tone or get parked on hold while someone else finishes describing a blocked drain. On a busy morning that's usually where the jobs are being lost.</p>
       </details>
       <details>
         <summary>Will this mess up my existing voicemail?</summary>
@@ -858,15 +873,15 @@ Reply W/L/N - won/lost/not a job</div>
           <li><b>Locked in.</b> You keep $99 for as long as you stay a customer, even once the
               normal price applies to everyone else.</li>
           <li><b>One week free</b> first, and the <b>$149 setup fee is waived</b> if you carry on
-              after it.</li>
-          <li><b>Three only</b>, Auckland plumbers and electricians. Customer four pays $197.</li>
+              after it. If you don't carry on, you pay nothing.</li>
+          <li><b>Three only</b>, Auckland plumbers, electricians and gasfitters. Customer four pays $197.</li>
           <li>Month to month. No contract, no exit fee. Not registered for GST, so no GST on top.</li>
         </ul>
       </div>
       <p class="sub" style="margin-top:14px">
         If it doesn't work for your business, I want to hear that too, and I'll say so on this page.
       </p>
-      <p style="margin-top:24px"><a class="btn" href="#demo">Three spots. Auckland trades.</a></p>
+      <p style="margin-top:24px"><a class="btn" href="#start">Three spots. Auckland trades.</a></p>
     </div>
   </div>
 </section>
@@ -908,6 +923,7 @@ Reply W/L/N - won/lost/not a job</div>
     </p>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot">
@@ -925,11 +941,11 @@ Reply W/L/N - won/lost/not a job</div>
 
   /* ---- calculator ---- */
   var WEEKS = 4.33,
-      TO_COMPETITOR = 0.62,   /* planning assumption, NOT a measured switch-to-competitor rate */
       PLAN = 297;
   var calls = document.getElementById('calls'),
       job   = document.getElementById('job'),
-      gen   = document.getElementById('gen');
+      gen   = document.getElementById('gen'),
+      lostp = document.getElementById('lostp');
 
   function money(n){ return '$' + Math.round(n).toLocaleString('en-NZ'); }
   function round1(n){ return Math.round(n * 10) / 10; }
@@ -937,17 +953,19 @@ Reply W/L/N - won/lost/not a job</div>
   function recalc(){
     /* Keep the slider value as a whole-number percent. Reading it as a fraction and
        multiplying back up for display gives 0.55 * 100 === 55.00000000000001. */
-    var c = +calls.value, j = +job.value, gPct = +gen.value;
+    var c = +calls.value, j = +job.value, gPct = +gen.value, lPct = +lostp.value;
 
     /* Round once and reuse, so the numbers shown are the numbers actually used. */
     var perMonth = round1(c * WEEKS);
     var genuine  = round1(perMonth * (gPct / 100));
-    var lostJobs = round1(genuine * TO_COMPETITOR);
+    var lostJobs = round1(genuine * (lPct / 100));
     var lost     = Math.round(lostJobs * j);
 
     document.getElementById('vCalls').textContent = c;
     document.getElementById('vJob').textContent   = money(j);
     document.getElementById('vGen').textContent   = gPct + '%';
+    document.getElementById('vLostp').textContent = lPct + '%';
+    document.getElementById('wLostp').textContent = lPct + '%';
 
     document.getElementById('lostMonth').textContent = money(lost);
     /* Derive the annual from the ROUNDED monthly, so monthly x 12 always checks out. */
@@ -966,7 +984,7 @@ Reply W/L/N - won/lost/not a job</div>
       v.innerHTML = 'Kestro Growth costs <b>' + money(PLAN) + ' a month</b>. On these numbers it pays for itself if it saves you <b>' + need + ' jobs a month</b>.';
     }
   }
-  [calls, job, gen].forEach(function(el){ el.addEventListener('input', recalc); });
+  [calls, job, gen, lostp].forEach(function(el){ el.addEventListener('input', recalc); });
   recalc();
 
   /* ---- sticky story ---- */
@@ -1067,13 +1085,13 @@ Reply W/L/N - won/lost/not a job</div>
 </html>
 `;
 
-const POSTS = [{"slug": "what-missed-calls-cost-a-tradie", "title": "What missed calls actually cost a New Zealand tradie (with the maths)", "description": "Work out what your unanswered phone is really costing you. Real arithmetic, honest assumptions, no scary numbers pulled out of thin air.", "date": "2026-08-12", "html": "<p>Every answering service in the country will tell you missed calls are costing you a fortune.\nAlmost none of them show you the arithmetic. Here it is, including the bits that make the\nnumber smaller.</p>\n<h2>Start with how many you actually miss</h2>\n<p>Ask a solo plumber how many calls they miss in a week and you'll usually get \"oh, a couple.\"\nThen they check their phone.</p>\n<p>The honest number is higher than you think, because the calls you miss are the ones you don't\nnotice — you're under a house, on a roof, in a ceiling cavity, driving, or it's 6:40pm and\nyou've stopped looking. If you want the real figure, go into your call log and count the\noutgoing-missed entries for the last fortnight. Most solo operators land somewhere between\nfour and ten a week.</p>\n<p>Let's use <strong>five a week</strong>. That's 21.7 a month, because a month is 4.33 weeks, not four.</p>\n<h2>Now cut it down honestly</h2>\n<p>Not every missed call is a job. Some are:</p>\n<ul>\n<li>Suppliers chasing you</li>\n<li>Existing customers asking when you're coming back</li>\n<li>Your accountant</li>\n<li>Someone selling you SEO</li>\n<li>Wrong numbers</li>\n</ul>\n<p>In most trade businesses roughly <strong>half</strong> of inbound calls are genuine new-work enquiries.\nThat's a rule of thumb, not a measurement — but it's the honest direction to err in, and\nplenty of services quietly skip this step so the final number looks worse.</p>\n<p>21.7 × 50% = <strong>10.8 genuine new-job enquiries a month that ring out.</strong></p>\n<h2>What happens to those callers</h2>\n<p>Here's where you should be sceptical of anyone quoting you a percentage.</p>\n<p>The figure everyone in this industry cites — including us — comes from a 2016 study by\n411 Locals that monitored 85 businesses for 30 days. It found 62% of calls to small\nbusinesses went unanswered, and that around 80% of people who reach voicemail hang up without\nleaving a message. It's a small, decade-old, self-published study by a marketing agency. It's\nthe best-known number available and it is not strong evidence.</p>\n<p>What you don't need a study for: <strong>you already know what you do.</strong> When you ring a plumber and\nget voicemail, you ring the next plumber. Everyone does. The Google results page has four more\nof you on it and it's still open in the other tab.</p>\n<p>So rather than borrowing a percentage, use your own judgement. If you reckon <strong>six in ten</strong> of\nthose callers don't wait around, that's:</p>\n<p>10.8 × 60% = <strong>6.5 jobs a month going somewhere else.</strong></p>\n<h2>Multiply by what a job is worth</h2>\n<p>This is the bit that changes everything, and it's the number only you know.</p>\n<p>A callout plus labour and a couple of parts. For a lot of residential plumbers and sparkies\nthat's <strong>$300 to $700</strong>. Say <strong>$500</strong>.</p>\n<p>6.5 × $500 = <strong>$3,250 a month.</strong>\n<strong>About $39,000 a year.</strong></p>\n<h2>Before you get too excited about that number</h2>\n<p>Three honest caveats, because a number you don't trust is worth nothing:</p>\n<ol>\n<li><strong>Not every enquiry becomes a job.</strong> Some are tyre-kickers, some are outside your area,\n   some want a price you won't do. If you convert two-thirds of the ones you actually speak\n   to, knock a third off.</li>\n<li><strong>You'd never have done all of them anyway.</strong> There are only so many hours. Some of that\n   $39,000 is work you'd have turned down.</li>\n<li><strong>The average job value does the heavy lifting.</strong> Change $500 to $350 and the annual figure\n   drops by nearly $12,000. Use your real number, not a flattering one.</li>\n</ol>\n<p>Adjust for all three and you're probably looking at <strong>$15,000 to $25,000 a year</strong> of real,\nrecoverable work. Which is still a lot of money to lose to a phone ringing out.</p>\n<h2>What to do about it</h2>\n<p>You've got four options and they're all legitimate.</p>\n<p><strong>Answer more calls yourself.</strong> Free, and genuinely the right answer for some people. Doesn't\nwork if you're up a ladder with both hands full, which is most of the day.</p>\n<p><strong>Voicemail with a good greeting.</strong> Cheap. But you're relying on the caller to leave a message,\nand most won't.</p>\n<p><strong>A human answering service.</strong> Around $200 to $600 a month in New Zealand depending on volume.\nReal person, handles nuance well. Business hours only unless you pay more, and they can only\ntake one call at a time.</p>\n<p><strong>An AI receptionist.</strong> What we do. Answers day or night, handles several calls at once, texts\nyou the job details in seconds. It's not a human and it won't handle a genuinely weird\nconversation as well as one would.</p>\n<p>Whichever you pick, the maths above is yours to keep. Run it with your own numbers before you\npay anyone anything — including us.</p>\n<hr />\n<p><em>Kestro AI is an AI phone receptionist built for New Zealand trades. You keep your existing\nnumber, calls divert only when you don't answer, and the job details land as a text.\n<a href=\"/try\">Have a listen</a> — one week free on your own number.</em></p>", "blurb": "Every answering service says missed calls cost you a fortune. Almost none show the arithmetic — including the bits that make the number smaller.", "seoTitle": "What missed calls cost a NZ tradie, with the maths"}, {"slug": "call-forwarding-codes-nz", "title": "NZ call forwarding codes: Spark and One NZ divert codes, and what 2degrees actually publishes", "description": "The call-divert codes Spark and One NZ actually publish, why they differ, and what 2degrees documents instead. Sourced and dated.", "date": "2026-08-12", "html": "<p>If you want unanswered calls to go somewhere other than voicemail — an answering service, your\noffice, your partner's phone — you don't need an app or a new number. You dial a short code and\nyour network does the rest.</p>\n\n<p><b>What you'll read everywhere else, including on this page until recently, is that one set of\ncodes works on every New Zealand network.</b> It doesn't. Spark and One NZ publish different\nformats, their <em>off</em> codes are different, and One NZ doesn't offer call divert to prepay\ncustomers at all. Below are the codes each network actually publishes, with a link to the page I\ntook them from so you can check me.</p>\n\n<div class=\"callout\">\n<p><b>Before you start:</b> use the full number in <code>+64</code> format, dropping the leading\nzero — <code>+64211234567</code>, not <code>0211234567</code>. The short form works on some\nnetworks and silently fails on others.</p>\n</div>\n\n<h2>Which divert do you actually want?</h2>\n<p>There are four, and the distinction matters more than the codes do.</p>\n<ul>\n<li><b>No answer</b> — your phone rings first, every time, and the call moves on only if you\ndon't pick up. This is the one you want for an answering service. You keep first refusal on\nevery call.</li>\n<li><b>Busy</b> — covers the second caller while you're mid-conversation. Often where the work\nis actually being lost, and the one people forget.</li>\n<li><b>Unreachable</b> — phone off, flat battery, no coverage under a house or in a basement.</li>\n<li><b>All calls</b> — your phone stops ringing entirely. Almost never what you want, and it's\nthe only one most handset menus expose.</li>\n</ul>\n\n<h2>Spark</h2>\n<p>Spark's codes carry an extra <code>*11</code> on the end, which tells the network this applies\nto voice calls. Leave it off and the code may not take. Note the <em>off</em> codes especially\n— they are not the <code>##61#</code> form you'll see quoted on most websites.</p>\n\n<table>\n<thead><tr><th>What you want</th><th>Code</th></tr></thead>\n<tbody>\n<tr><td>Divert when you don't answer</td><td><code>*61*[number]*11#</code></td></tr>\n<tr><td>Divert when you're on a call</td><td><code>*67*[number]*11#</code></td></tr>\n<tr><td>Divert when your phone is off</td><td><code>*62*[number]*11#</code></td></tr>\n<tr><td>Divert everything, immediately</td><td><code>*21*[number]*11#</code></td></tr>\n<tr><td>Check the no-answer divert</td><td><code>*#61*11#</code></td></tr>\n<tr><td>Turn the no-answer divert off</td><td><code>#61**11#</code></td></tr>\n<tr><td>Turn the busy divert off</td><td><code>#67*11#</code></td></tr>\n<tr><td>Turn the unreachable divert off</td><td><code>#62*11#</code></td></tr>\n<tr><td>Turn the divert-everything off</td><td><code>#21**11#</code></td></tr>\n</tbody>\n</table>\n\n<p><b>Changing the ring delay on Spark.</b> Add <code>*[seconds]</code> before the final\n<code>#</code>. So <code>*61*[number]*11*25#</code> waits 25 seconds before forwarding. Spark\ndocuments <b>5-second increments up to a maximum of 25 seconds</b>, and says the delay setting\n<b>is not available on Apple iPhones</b>. If you've read that you can set 30 seconds, that's\nlonger than Spark says it supports.</p>\n\n<p>Spark also lets you point a divert at your own voicemail by using <code>083200000</code> as the\nnumber.</p>\n\n<p class=\"src\">Source: <a href=\"https://www.spark.co.nz/help/mobile/manage/mobile-call-features\"\nrel=\"nofollow\">Spark — Set up call diversion</a>. Spark's page was last modified\n12 August 2020.</p>\n\n<h2>One NZ</h2>\n<p>One NZ uses a <b>double</b> asterisk to activate and the <code>##</code> form to cancel — a\ngenuinely different pattern from Spark's. One NZ notes you may need to leave a two-second gap\nbetween the two <code>*</code> presses for the handset to register both.</p>\n\n<table>\n<thead><tr><th>What you want</th><th>Activate</th><th>Cancel</th></tr></thead>\n<tbody>\n<tr><td>Divert when you don't answer</td><td><code>**61*[number]#</code></td><td><code>##61#</code></td></tr>\n<tr><td>Divert when you're on a call</td><td><code>**67*[number]#</code></td><td><code>##67#</code></td></tr>\n<tr><td>Divert when your phone is off</td><td><code>**62*[number]#</code></td><td><code>##62#</code></td></tr>\n<tr><td>Divert everything, immediately</td><td><code>**21*[number]#</code></td><td><code>##21#</code></td></tr>\n<tr><td>Turn off every divert at once</td><td>—</td><td><code>##002#</code></td></tr>\n</tbody>\n</table>\n\n<p>To check a divert, dial <code>*#</code> then the divert number then <code>#</code> — so\n<code>*#61#</code> for the no-answer one.</p>\n\n<div class=\"callout warn\">\n<p><b>Three things One NZ states that change whether this works for you:</b></p>\n<ul>\n<li><b>Prepay customers can't use it.</b> One NZ says the service is not available on\nprepay. Pay Monthly only.</li>\n<li><b>It's already on</b> for On Account mobile customers, at no charge.</li>\n<li><b>You can't divert to an international number.</b></li>\n</ul>\n</div>\n\n<p>One NZ doesn't document a way to change the ring delay. Its page says the no-answer divert\nfires after roughly <b>20 to 30 seconds</b> on a mobile, and about 10 seconds on a rural\nbroadband phone.</p>\n\n<p class=\"src\">Source: <a href=\"https://one.nz/faq/set-up-mobile-call-divert\"\nrel=\"nofollow\">One NZ — Call Divert setup guide for Mobile</a>, published 17 August 2026.</p>\n\n<h2>2degrees</h2>\n<p>Here's the honest answer: <b>I could not find a published list of mobile divert short codes\nfrom 2degrees.</b> The star-code lists on their help site belong to Slingshot and Orcon home\nlandlines, which are different products on different networks, and I'm not going to pass those\noff as working on a 2degrees mobile.</p>\n\n<p>What 2degrees does document:</p>\n<ul>\n<li>Conditional forwarding to voicemail is supported — and they note you're charged for the\nincoming call <em>and</em> the outgoing leg to voicemail each time.</li>\n<li>Their guidance for setting diverts is to use <b>Call Settings on your handset</b> rather than\nshort codes.</li>\n<li>Changing call forwarding isn't supported over WiFi Calling on some older handsets — switch\nto the mobile network first.</li>\n<li>Home landline customers set diverts through Your2degrees, or by ringing 2degrees.</li>\n</ul>\n\n<p>So on 2degrees: try the handset menu first, and if it only offers \"forward all calls\", ring\n2degrees and ask them to enable conditional forwarding on your account. The GSM codes above may\nwell work — a lot of networks accept them — but I haven't verified it on 2degrees and\nwon't claim it.</p>\n\n<h2>Resellers: Skinny, Warehouse Mobile, Kogan and the rest</h2>\n<p>Resellers run on one of the three host networks, so the underlying capability is usually there.\nBut <b>the reseller sets its own plan rules</b>, and that's where this breaks: divert is frequently\nexcluded from prepay plans specifically, and One NZ's own prepay exclusion above shows that isn't\na theoretical worry. Check with your provider rather than assuming you inherit the host network's\nfeatures. If the codes don't take, that's your answer.</p>\n\n<h2>What this does to your voicemail</h2>\n<p>This is the question everyone asks, and the answer is reassuring.</p>\n<p><b>Conditional forwarding sits in front of voicemail, not on top of it.</b> Your network was\nalready sending unanswered calls somewhere — your voicemail box. Setting a no-answer divert\nchanges the destination of that same rule.</p>\n<p>Your voicemail box itself is untouched. Your greeting is still there, your saved messages are\nstill there, nothing is deleted and nothing else on your account is reconfigured. Cancel the\ndivert and voicemail picks up exactly as before.</p>\n<p>While the divert is on, callers won't reach your voicemail <em>on that condition</em>. That's\nthe whole point — but if you rely on voicemail for something specific, plan for it.</p>\n<p>One NZ adds a wrinkle worth knowing: if you divert calls from your number to another number,\na caller who ends up in voicemail reaches <em>that second number's</em> voicemail, not yours.</p>\n\n<h2>What it costs</h2>\n<p>This varies by provider and plan, and the honest answer is to check your own. One NZ says\nthere's no charge for Pay Monthly mobile customers. 2degrees says conditional forwarding to\nvoicemail is charged on both legs — the call in, and the call out. On plans with unlimited NZ\nminutes a forwarded call is typically covered. On prepay or limited-minutes plans, check before\nyou set it up; it's usually trivial, but check.</p>\n\n<h2>Two things that catch people out</h2>\n<p><b>Set the busy divert too, not just the no-answer one.</b> People set no-answer, feel sorted,\nthen keep losing calls every time they're already on the phone. For a one-person trade business\nthe busy divert is arguably the more valuable of the two.</p>\n<p><b>The handset menu usually only offers the wrong one.</b> iPhone and Android call-forwarding\nscreens typically expose \"forward all calls\" and nothing else — which stops your own phone\nringing entirely. The short codes are how you reach the conditional diverts. Dial them like a\nphone number.</p>\n\n<h2>If something looks wrong</h2>\n<p>Cancel the diverts and start again. On One NZ, <code>##002#</code> clears all of them at once.\nOn Spark, cancel each one individually with the codes in the table above. If a code doesn't work,\nring your provider — it's a free call and they can set it from their end.</p>\n\n<hr />\n<p><em>Kestro AI answers the calls you divert. Your number stays exactly as it is, your phone rings\nfirst every time, and you get a text with the caller's name, address and what's gone wrong. Built\nfor New Zealand trades. <a href=\"/#how\">See how it works</a>.</em></p>", "blurb": "The codes are not the same on every network, whatever everyone says. Spark's and One NZ's published codes side by side — plus why 2degrees isn't in the table.", "updated": "2026-12-09", "seoTitle": "NZ call forwarding codes for Spark and One NZ"}, {"slug": "ai-receptionist-vs-answering-service-nz", "title": "AI receptionist vs human answering service: which suits a NZ trade business?", "description": "An honest comparison for New Zealand tradies — cost, after-hours cover, concurrent calls, and the things an AI genuinely does worse than a person.", "date": "2026-08-12", "html": "<p>We sell one of these, so read this knowing that. I've tried to write the version I'd want to\nread if I were choosing, including the parts that don't flatter us.</p>\n<h2>The short version</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th>Human answering service</th>\n<th>AI receptionist</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Typical NZ cost</strong></td>\n<td>~$200–$600/month, often per-call or per-minute on top</td>\n<td>~$150–$450/month flat</td>\n</tr>\n<tr>\n<td><strong>Hours</strong></td>\n<td>Business hours standard; 24/7 costs more</td>\n<td>24/7 at the same price</td>\n</tr>\n<tr>\n<td><strong>Two calls at once</strong></td>\n<td>No — second caller waits or drops out</td>\n<td>Yes, unlimited concurrent</td>\n</tr>\n<tr>\n<td><strong>Handles a confusing caller</strong></td>\n<td>Much better</td>\n<td>Worse, sometimes noticeably</td>\n</tr>\n<tr>\n<td><strong>Consistency</strong></td>\n<td>Varies by who's on shift</td>\n<td>Identical every time</td>\n</tr>\n<tr>\n<td><strong>Knows your trade</strong></td>\n<td>Only if briefed, and staff turn over</td>\n<td>Briefed once, never forgets</td>\n</tr>\n<tr>\n<td><strong>Sick days, holidays, lunch</strong></td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td><strong>Feels like a person</strong></td>\n<td>Is a person</td>\n<td>Isn't, and shouldn't pretend to be</td>\n</tr>\n</tbody>\n</table>\n<h2>Where a human genuinely wins</h2>\n<p><strong>Confusing, emotional or unusual calls.</strong> An elderly customer who's upset and not making much\nsense, someone describing a problem in a way that doesn't fit any script, a caller with a\nstrong accent and a bad line. A good receptionist navigates all of that. AI handles the\nstraightforward 85% well and the difficult 15% variably.</p>\n<p><strong>Judgement calls.</strong> \"Should I put this one through to him even though he said no\ninterruptions?\" A person weighs it. Software follows the rule you gave it.</p>\n<p><strong>Warmth, when it matters.</strong> For some trades — anything touching people's homes in a crisis —\na human voice carries something an AI doesn't, no matter how good the speech synthesis is.</p>\n<p>If your work is mostly high-value, low-volume, relationship-driven jobs, a human service is\nprobably the better fit and I'd tell you that on the phone.</p>\n<h2>Where AI genuinely wins</h2>\n<p><strong>Concurrent calls.</strong> This is the one people underrate. A human answering service takes one\ncall at a time. On a Monday morning after a storm, or at 5:30pm when everyone gets home and\nfinds the hot water's out, calls stack up — and the second caller hears an engaged tone or\nsits on hold. AI answers all of them at once. For a busy trade phone this is often the single\nbiggest difference in jobs captured.</p>\n<p><strong>After hours, at no extra cost.</strong> A burst pipe at 11pm is the most valuable call you'll get\nall week, and it's the one a business-hours service definitively misses.</p>\n<p><strong>Flat, predictable cost.</strong> Most human services bill per call or per minute. A busy month\nproduces a bill you didn't plan for, which is exactly backwards — your costs spike in the same\nmonth your workload does.</p>\n<p><strong>It never has an off day.</strong> Same greeting, same questions, same details captured, at 3am on a\npublic holiday.</p>\n<h2>Questions worth asking either kind of provider</h2>\n<p>Ask these of us too.</p>\n<ol>\n<li><strong>Do I keep my existing number?</strong> If the answer involves reprinting your van, walk away.\n   Conditional forwarding means nothing about your number changes.</li>\n<li><strong>What happens when two people ring at once?</strong> Get a specific answer, not a reassurance.</li>\n<li><strong>How fast do I get the job details, and in what format?</strong> A text you can read at a glance\n   beats an email you'll find at 9pm.</li>\n<li><strong>What happens with a genuine emergency?</strong> Gas, smoke, live wiring. There should be a hard\n   stop that sends the caller to 111 and doesn't try to book a job.</li>\n<li><strong>Are calls recorded, and are callers told?</strong> In New Zealand, recording is lawful where one\n   party consents — but a provider who doesn't tell callers is making a decision on your\n   behalf about your customers.</li>\n<li><strong>Where does my customer data go?</strong> Most services in this category route audio through\n   overseas providers. That's normal, but under the Privacy Act 2020 you should know who and\n   where, and it should be written down.</li>\n<li><strong>What does it cost to leave?</strong> Setup fees, minimum terms and exit fees are where the\n   friction hides.</li>\n</ol>\n<h2>What I'd actually recommend</h2>\n<p><strong>Low call volume, high job value, lots of nuance</strong> — a human service, or just get better at\nanswering your own phone.</p>\n<p><strong>Steady volume, jobs that are broadly similar, calls arriving at times you physically can't\nanswer</strong> — AI. This is most plumbers, sparkies and appliance repair operators.</p>\n<p><strong>Very high volume, multiple vans, a real dispatch problem</strong> — you probably need both, or an\nactual employee.</p>\n<h2>One thing to refuse from anyone</h2>\n<p>If a provider offers to have their assistant present itself as a person, say no.</p>\n<p>Your customers finding out they were misled by something answering your phone costs you far\nmore goodwill than any missed call ever would. Under the Fair Trading Act, misleading callers\nabout who they're dealing with is also its own problem. A good assistant introduces itself as\nan assistant and gets on with it — and in practice almost nobody minds, because what people\nactually want is for the phone to be answered.</p>\n<hr />\n<p><em>Kestro AI is an Auckland-based AI phone receptionist for New Zealand trades. It introduces\nitself as an assistant, answers as many calls as come in, and texts you the job.\n<a href=\"/#demo\">One week free</a> — you keep your number.</em></p>", "blurb": "An honest comparison, written by someone who sells one of them. Including where a human genuinely wins.", "seoTitle": "AI receptionist vs answering service for NZ trades"}];
+const POSTS = [{"slug": "what-missed-calls-cost-a-tradie", "title": "What missed calls actually cost a New Zealand tradie (with the maths)", "description": "Work out what your unanswered phone is really costing you. Real arithmetic, honest assumptions, no scary numbers pulled out of thin air.", "date": "2026-08-12", "html": "<p>Every answering service in the country will tell you missed calls are costing you a fortune.\nAlmost none of them show you the arithmetic. Here it is, including the bits that make the\nnumber smaller.</p>\n<h2>Start with how many you actually miss</h2>\n<p>Ask a solo plumber how many calls they miss in a week and you'll usually get \"oh, a couple.\"\nThen they check their phone.</p>\n<p>The honest number is higher than you think, because the calls you miss are the ones you don't\nnotice — you're under a house, on a roof, in a ceiling cavity, driving, or it's 6:40pm and\nyou've stopped looking. If you want the real figure, go into your call log and count the\noutgoing-missed entries for the last fortnight. Most solo operators land somewhere between\nfour and ten a week.</p>\n<p>Let's use <strong>five a week</strong>. That's 21.7 a month, because a month is 4.33 weeks, not four.</p>\n<h2>Now cut it down honestly</h2>\n<p>Not every missed call is a job. Some are:</p>\n<ul>\n<li>Suppliers chasing you</li>\n<li>Existing customers asking when you're coming back</li>\n<li>Your accountant</li>\n<li>Someone selling you SEO</li>\n<li>Wrong numbers</li>\n</ul>\n<p>In most trade businesses roughly <strong>half</strong> of inbound calls are genuine new-work enquiries.\nThat's a rule of thumb, not a measurement — but it's the honest direction to err in, and\nplenty of services quietly skip this step so the final number looks worse.</p>\n<p>21.7 × 50% = <strong>10.8 genuine new-job enquiries a month that ring out.</strong></p>\n<h2>What happens to those callers</h2>\n<p>Here's where you should be sceptical of anyone quoting you a percentage.</p>\n<p>The figure everyone in this industry cites — including us — comes from a 2016 study by\n411 Locals that monitored 85 businesses for 30 days. It found 62% of calls to small\nbusinesses went unanswered, and that around 80% of people who reach voicemail hang up without\nleaving a message. It's a small, decade-old, self-published study by a marketing agency. It's\nthe best-known number available and it is not strong evidence.</p>\n<p>What you don't need a study for: <strong>you already know what you do.</strong> When you ring a plumber and\nget voicemail, you ring the next plumber. Everyone does. The Google results page has four more\nof you on it and it's still open in the other tab.</p>\n<p>So rather than borrowing a percentage, use your own judgement. If you reckon <strong>six in ten</strong> of\nthose callers don't wait around, that's:</p>\n<p>10.8 × 60% = <strong>6.5 jobs a month going somewhere else.</strong></p>\n<h2>Multiply by what a job is worth</h2>\n<p>This is the bit that changes everything, and it's the number only you know.</p>\n<p>A callout plus labour and a couple of parts. For a lot of residential plumbers and sparkies\nthat's <strong>$300 to $700</strong>. Say <strong>$500</strong>.</p>\n<p>6.5 × $500 = <strong>$3,250 a month.</strong>\n<strong>About $39,000 a year.</strong></p>\n<h2>Before you get too excited about that number</h2>\n<p>Three honest caveats, because a number you don't trust is worth nothing:</p>\n<ol>\n<li><strong>Not every enquiry becomes a job.</strong> Some are tyre-kickers, some are outside your area,\n   some want a price you won't do. If you convert two-thirds of the ones you actually speak\n   to, knock a third off.</li>\n<li><strong>You'd never have done all of them anyway.</strong> There are only so many hours. Some of that\n   $39,000 is work you'd have turned down.</li>\n<li><strong>The average job value does the heavy lifting.</strong> Change $500 to $350 and the annual figure\n   drops by nearly $12,000. Use your real number, not a flattering one.</li>\n</ol>\n<p>Adjust for all three and you're probably looking at <strong>$15,000 to $25,000 a year</strong> of real,\nrecoverable work. Which is still a lot of money to lose to a phone ringing out.</p>\n<h2>What to do about it</h2>\n<p>You've got four options and they're all legitimate.</p>\n<p><strong>Answer more calls yourself.</strong> Free, and genuinely the right answer for some people. Doesn't\nwork if you're up a ladder with both hands full, which is most of the day.</p>\n<p><strong>Voicemail with a good greeting.</strong> Cheap. But you're relying on the caller to leave a message,\nand most won't.</p>\n<p><strong>A human answering service.</strong> Around $200 to $600 a month in New Zealand depending on volume.\nReal person, handles nuance well. Business hours only unless you pay more, and they can only\ntake one call at a time.</p>\n<p><strong>An AI receptionist.</strong> What we do. Answers day or night, handles several calls at once, texts\nyou the job details in seconds. It's not a human and it won't handle a genuinely weird\nconversation as well as one would.</p>\n<p>Whichever you pick, the maths above is yours to keep. Run it with your own numbers before you\npay anyone anything — including us.</p>\n<hr />\n<p><em>Kestro AI is an AI phone receptionist built for New Zealand trades. You keep your existing\nnumber, calls divert only when you don't answer, and the job details land as a text.\n<a href=\"/try\">Have a listen</a> — one week free on your own number.</em></p>", "blurb": "Every answering service says missed calls cost you a fortune. Almost none show the arithmetic — including the bits that make the number smaller.", "seoTitle": "What missed calls cost a NZ tradie, with the maths"}, {"slug": "call-forwarding-codes-nz", "title": "NZ call forwarding codes: Spark and One NZ divert codes, and what 2degrees actually publishes", "description": "The call-divert codes Spark and One NZ actually publish, why they differ, and what 2degrees documents instead. Sourced and dated.", "date": "2026-08-12", "html": "<p>If you want unanswered calls to go somewhere other than voicemail — an answering service, your\noffice, your partner's phone — you don't need an app or a new number. You dial a short code and\nyour network does the rest.</p>\n\n<p><b>What you'll read everywhere else, including on this page until recently, is that one set of\ncodes works on every New Zealand network.</b> It doesn't. Spark and One NZ publish different\nformats, their <em>off</em> codes are different, and One NZ doesn't offer call divert to prepay\ncustomers at all. Below are the codes each network actually publishes, with a link to the page I\ntook them from so you can check me.</p>\n\n<div class=\"callout\">\n<p><b>Before you start:</b> use the full number in <code>+64</code> format, dropping the leading\nzero — <code>+64211234567</code>, not <code>0211234567</code>. The short form works on some\nnetworks and silently fails on others.</p>\n</div>\n\n<h2>Which divert do you actually want?</h2>\n<p>There are four, and the distinction matters more than the codes do.</p>\n<ul>\n<li><b>No answer</b> — your phone rings first, every time, and the call moves on only if you\ndon't pick up. This is the one you want for an answering service. You keep first refusal on\nevery call.</li>\n<li><b>Busy</b> — covers the second caller while you're mid-conversation. Often where the work\nis actually being lost, and the one people forget.</li>\n<li><b>Unreachable</b> — phone off, flat battery, no coverage under a house or in a basement.</li>\n<li><b>All calls</b> — your phone stops ringing entirely. Almost never what you want, and it's\nthe only one most handset menus expose.</li>\n</ul>\n\n<h2>Spark</h2>\n<p>Spark's codes carry an extra <code>*11</code> on the end, which tells the network this applies\nto voice calls. Leave it off and the code may not take. Note the <em>off</em> codes especially\n— they are not the <code>##61#</code> form you'll see quoted on most websites.</p>\n\n<table>\n<thead><tr><th>What you want</th><th>Code</th></tr></thead>\n<tbody>\n<tr><td>Divert when you don't answer</td><td><code>*61*[number]*11#</code></td></tr>\n<tr><td>Divert when you're on a call</td><td><code>*67*[number]*11#</code></td></tr>\n<tr><td>Divert when your phone is off</td><td><code>*62*[number]*11#</code></td></tr>\n<tr><td>Divert everything, immediately</td><td><code>*21*[number]*11#</code></td></tr>\n<tr><td>Check the no-answer divert</td><td><code>*#61*11#</code></td></tr>\n<tr><td>Turn the no-answer divert off</td><td><code>#61**11#</code></td></tr>\n<tr><td>Turn the busy divert off</td><td><code>#67*11#</code></td></tr>\n<tr><td>Turn the unreachable divert off</td><td><code>#62*11#</code></td></tr>\n<tr><td>Turn the divert-everything off</td><td><code>#21**11#</code></td></tr>\n</tbody>\n</table>\n\n<p><b>Changing the ring delay on Spark.</b> Add <code>*[seconds]</code> before the final\n<code>#</code>. So <code>*61*[number]*11*25#</code> waits 25 seconds before forwarding. Spark\ndocuments <b>5-second increments up to a maximum of 25 seconds</b>, and says the delay setting\n<b>is not available on Apple iPhones</b>. If you've read that you can set 30 seconds, that's\nlonger than Spark says it supports.</p>\n\n<p>Spark also lets you point a divert at your own voicemail by using <code>083200000</code> as the\nnumber.</p>\n\n<p class=\"src\">Source: <a href=\"https://www.spark.co.nz/help/mobile/manage/mobile-call-features\"\nrel=\"nofollow\">Spark — Set up call diversion</a>. Spark's page was last modified\n12 August 2020.</p>\n\n<h2>One NZ</h2>\n<p>One NZ uses a <b>double</b> asterisk to activate and the <code>##</code> form to cancel — a\ngenuinely different pattern from Spark's. One NZ notes you may need to leave a two-second gap\nbetween the two <code>*</code> presses for the handset to register both.</p>\n\n<table>\n<thead><tr><th>What you want</th><th>Activate</th><th>Cancel</th></tr></thead>\n<tbody>\n<tr><td>Divert when you don't answer</td><td><code>**61*[number]#</code></td><td><code>##61#</code></td></tr>\n<tr><td>Divert when you're on a call</td><td><code>**67*[number]#</code></td><td><code>##67#</code></td></tr>\n<tr><td>Divert when your phone is off</td><td><code>**62*[number]#</code></td><td><code>##62#</code></td></tr>\n<tr><td>Divert everything, immediately</td><td><code>**21*[number]#</code></td><td><code>##21#</code></td></tr>\n<tr><td>Turn off every divert at once</td><td>—</td><td><code>##002#</code></td></tr>\n</tbody>\n</table>\n\n<p>To check a divert, dial <code>*#</code> then the divert number then <code>#</code> — so\n<code>*#61#</code> for the no-answer one.</p>\n\n<div class=\"callout warn\">\n<p><b>Three things One NZ states that change whether this works for you:</b></p>\n<ul>\n<li><b>Prepay customers can't use it.</b> One NZ says the service is not available on\nprepay. Pay Monthly only.</li>\n<li><b>It's already on</b> for On Account mobile customers, at no charge.</li>\n<li><b>You can't divert to an international number.</b></li>\n</ul>\n</div>\n\n<p>One NZ doesn't document a way to change the ring delay. Its page says the no-answer divert\nfires after roughly <b>20 to 30 seconds</b> on a mobile, and about 10 seconds on a rural\nbroadband phone.</p>\n\n<p class=\"src\">Source: <a href=\"https://one.nz/faq/set-up-mobile-call-divert\"\nrel=\"nofollow\">One NZ — Call Divert setup guide for Mobile</a>, published 17 August 2026.</p>\n\n<h2>2degrees</h2>\n<p>Here's the honest answer: <b>I could not find a published list of mobile divert short codes\nfrom 2degrees.</b> The star-code lists on their help site belong to Slingshot and Orcon home\nlandlines, which are different products on different networks, and I'm not going to pass those\noff as working on a 2degrees mobile.</p>\n\n<p>What 2degrees does document:</p>\n<ul>\n<li>Conditional forwarding to voicemail is supported — and they note you're charged for the\nincoming call <em>and</em> the outgoing leg to voicemail each time.</li>\n<li>Their guidance for setting diverts is to use <b>Call Settings on your handset</b> rather than\nshort codes.</li>\n<li>Changing call forwarding isn't supported over WiFi Calling on some older handsets — switch\nto the mobile network first.</li>\n<li>Home landline customers set diverts through Your2degrees, or by ringing 2degrees.</li>\n</ul>\n\n<p>So on 2degrees: try the handset menu first, and if it only offers \"forward all calls\", ring\n2degrees and ask them to enable conditional forwarding on your account. The GSM codes above may\nwell work — a lot of networks accept them — but I haven't verified it on 2degrees and\nwon't claim it.</p>\n\n<h2>Resellers: Skinny, Warehouse Mobile, Kogan and the rest</h2>\n<p>Resellers run on one of the three host networks, so the underlying capability is usually there.\nBut <b>the reseller sets its own plan rules</b>, and that's where this breaks: divert is frequently\nexcluded from prepay plans specifically, and One NZ's own prepay exclusion above shows that isn't\na theoretical worry. Check with your provider rather than assuming you inherit the host network's\nfeatures. If the codes don't take, that's your answer.</p>\n\n<h2>What this does to your voicemail</h2>\n<p>This is the question everyone asks, and the answer is reassuring.</p>\n<p><b>Conditional forwarding sits in front of voicemail, not on top of it.</b> Your network was\nalready sending unanswered calls somewhere — your voicemail box. Setting a no-answer divert\nchanges the destination of that same rule.</p>\n<p>Your voicemail box itself is untouched. Your greeting is still there, your saved messages are\nstill there, nothing is deleted and nothing else on your account is reconfigured. Cancel the\ndivert and voicemail picks up exactly as before.</p>\n<p>While the divert is on, callers won't reach your voicemail <em>on that condition</em>. That's\nthe whole point — but if you rely on voicemail for something specific, plan for it.</p>\n<p>One NZ adds a wrinkle worth knowing: if you divert calls from your number to another number,\na caller who ends up in voicemail reaches <em>that second number's</em> voicemail, not yours.</p>\n\n<h2>What it costs</h2>\n<p>This varies by provider and plan, and the honest answer is to check your own. One NZ says\nthere's no charge for Pay Monthly mobile customers. 2degrees says conditional forwarding to\nvoicemail is charged on both legs — the call in, and the call out. On plans with unlimited NZ\nminutes a forwarded call is typically covered. On prepay or limited-minutes plans, check before\nyou set it up; it's usually trivial, but check.</p>\n\n<h2>Two things that catch people out</h2>\n<p><b>Set the busy divert too, not just the no-answer one.</b> People set no-answer, feel sorted,\nthen keep losing calls every time they're already on the phone. For a one-person trade business\nthe busy divert is arguably the more valuable of the two.</p>\n<p><b>The handset menu usually only offers the wrong one.</b> iPhone and Android call-forwarding\nscreens typically expose \"forward all calls\" and nothing else — which stops your own phone\nringing entirely. The short codes are how you reach the conditional diverts. Dial them like a\nphone number.</p>\n\n<h2>If something looks wrong</h2>\n<p>Cancel the diverts and start again. On One NZ, <code>##002#</code> clears all of them at once.\nOn Spark, cancel each one individually with the codes in the table above. If a code doesn't work,\nring your provider — it's a free call and they can set it from their end.</p>\n\n<hr />\n<p><em>Kestro AI answers the calls you divert. Your number stays exactly as it is, your phone rings\nfirst every time, and you get a text with the caller's name, address and what's gone wrong. Built\nfor New Zealand trades. <a href=\"/#how\">See how it works</a>.</em></p>", "blurb": "The codes are not the same on every network, whatever everyone says. Spark's and One NZ's published codes side by side — plus why 2degrees isn't in the table.", "updated": "2026-12-09", "seoTitle": "NZ call forwarding codes for Spark and One NZ"}, {"slug": "ai-receptionist-vs-answering-service-nz", "title": "AI receptionist vs human answering service: which suits a NZ trade business?", "description": "An honest comparison for New Zealand tradies — cost, after-hours cover, concurrent calls, and the things an AI genuinely does worse than a person.", "date": "2026-08-12", "html": "<p>We sell one of these, so read this knowing that. I've tried to write the version I'd want to\nread if I were choosing, including the parts that don't flatter us.</p>\n<h2>The short version</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th>Human answering service</th>\n<th>AI receptionist</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Typical NZ cost</strong></td>\n<td>~$200–$600/month, often per-call or per-minute on top</td>\n<td>~$150–$450/month flat</td>\n</tr>\n<tr>\n<td><strong>Hours</strong></td>\n<td>Business hours standard; 24/7 costs more</td>\n<td>24/7 at the same price</td>\n</tr>\n<tr>\n<td><strong>Two calls at once</strong></td>\n<td>No — second caller waits or drops out</td>\n<td>Yes, several at once (up to the phone provider's limit)</td>\n</tr>\n<tr>\n<td><strong>Handles a confusing caller</strong></td>\n<td>Much better</td>\n<td>Worse, sometimes noticeably</td>\n</tr>\n<tr>\n<td><strong>Consistency</strong></td>\n<td>Varies by who's on shift</td>\n<td>Identical every time</td>\n</tr>\n<tr>\n<td><strong>Knows your trade</strong></td>\n<td>Only if briefed, and staff turn over</td>\n<td>Briefed once, never forgets</td>\n</tr>\n<tr>\n<td><strong>Sick days, holidays, lunch</strong></td>\n<td>Yes</td>\n<td>No</td>\n</tr>\n<tr>\n<td><strong>Feels like a person</strong></td>\n<td>Is a person</td>\n<td>Isn't, and shouldn't pretend to be</td>\n</tr>\n</tbody>\n</table>\n<h2>Where a human genuinely wins</h2>\n<p><strong>Confusing, emotional or unusual calls.</strong> An elderly customer who's upset and not making much\nsense, someone describing a problem in a way that doesn't fit any script, a caller with a\nstrong accent and a bad line. A good receptionist navigates all of that. AI handles the\nstraightforward 85% well and the difficult 15% variably.</p>\n<p><strong>Judgement calls.</strong> \"Should I put this one through to him even though he said no\ninterruptions?\" A person weighs it. Software follows the rule you gave it.</p>\n<p><strong>Warmth, when it matters.</strong> For some trades — anything touching people's homes in a crisis —\na human voice carries something an AI doesn't, no matter how good the speech synthesis is.</p>\n<p>If your work is mostly high-value, low-volume, relationship-driven jobs, a human service is\nprobably the better fit and I'd tell you that on the phone.</p>\n<h2>Where AI genuinely wins</h2>\n<p><strong>Concurrent calls.</strong> This is the one people underrate. A human answering service takes one\ncall at a time. On a Monday morning after a storm, or at 5:30pm when everyone gets home and\nfinds the hot water's out, calls stack up — and the second caller hears an engaged tone or\nsits on hold. AI answers several at once. For a busy trade phone this is often the single\nbiggest difference in jobs captured.</p>\n<p><strong>After hours, at no extra cost.</strong> A burst pipe at 11pm is the most valuable call you'll get\nall week, and it's the one a business-hours service definitively misses.</p>\n<p><strong>Flat, predictable cost.</strong> Most human services bill per call or per minute. A busy month\nproduces a bill you didn't plan for, which is exactly backwards — your costs spike in the same\nmonth your workload does.</p>\n<p><strong>It never has an off day.</strong> Same greeting, same questions, same details captured, at 3am on a\npublic holiday.</p>\n<h2>Questions worth asking either kind of provider</h2>\n<p>Ask these of us too.</p>\n<ol>\n<li><strong>Do I keep my existing number?</strong> If the answer involves reprinting your van, walk away.\n   Conditional forwarding means nothing about your number changes.</li>\n<li><strong>What happens when two people ring at once?</strong> Get a specific answer, not a reassurance.</li>\n<li><strong>How fast do I get the job details, and in what format?</strong> A text you can read at a glance\n   beats an email you'll find at 9pm.</li>\n<li><strong>What happens with a genuine emergency?</strong> Gas, smoke, live wiring. There should be a hard\n   stop that sends the caller to 111 and doesn't try to book a job.</li>\n<li><strong>Are calls recorded, and are callers told?</strong> In New Zealand, recording is lawful where one\n   party consents — but a provider who doesn't tell callers is making a decision on your\n   behalf about your customers.</li>\n<li><strong>Where does my customer data go?</strong> Most services in this category route audio through\n   overseas providers. That's normal, but under the Privacy Act 2020 you should know who and\n   where, and it should be written down.</li>\n<li><strong>What does it cost to leave?</strong> Setup fees, minimum terms and exit fees are where the\n   friction hides.</li>\n</ol>\n<h2>What I'd actually recommend</h2>\n<p><strong>Low call volume, high job value, lots of nuance</strong> — a human service, or just get better at\nanswering your own phone.</p>\n<p><strong>Steady volume, jobs that are broadly similar, calls arriving at times you physically can't\nanswer</strong> — AI. This is most plumbers, sparkies and appliance repair operators.</p>\n<p><strong>Very high volume, multiple vans, a real dispatch problem</strong> — you probably need both, or an\nactual employee.</p>\n<h2>One thing to refuse from anyone</h2>\n<p>If a provider offers to have their assistant present itself as a person, say no.</p>\n<p>Your customers finding out they were misled by something answering your phone costs you far\nmore goodwill than any missed call ever would. Under the Fair Trading Act, misleading callers\nabout who they're dealing with is also its own problem. A good assistant introduces itself as\nan assistant and gets on with it — and in practice almost nobody minds, because what people\nactually want is for the phone to be answered.</p>\n<hr />\n<p><em>Kestro AI is an Auckland-based AI phone receptionist for New Zealand trades. It introduces\nitself as an assistant, answers as many calls as come in, and texts you the job.\n<a href=\"/try\">One week free</a> — you keep your number.</em></p>", "blurb": "An honest comparison, written by someone who sells one of them. Including where a human genuinely wins.", "seoTitle": "AI receptionist vs answering service for NZ trades"}];
 
 
 const BLOG_CSS = `<style>
   :root{
     --ink:#0a1119; --ink-2:#16202c;
-    --body:#465a6e; --body-2:#7d8fa3;
+    --body:#465a6e; --body-2:#5b6e82;
     --line:#e2e8ee; --line-dark:#22303f;
     --bg:#ffffff; --bg-alt:#f6f9fb;
     --brand:#0e7c68; --brand-dark:#0a5d4e; --brand-soft:#e6f4f0; --brand-glow:#3ddcb6;
@@ -1129,7 +1147,7 @@ const BLOG_CSS = `<style>
   h1 em{font-style:normal;color:var(--brand-glow)}
   .lede{font-size:clamp(17px,2vw,20.5px);color:#a9bccd;margin-top:24px;max-width:54ch;line-height:1.6}
   .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
-  .microcopy{margin-top:20px;font-size:14px;color:#7d94a8}
+  .microcopy{margin-top:20px;font-size:14px;color:#9fb3c6}
 
   /* ---------- stat bar ---------- */
   .statbar{background:var(--ink-2);border-top:1px solid var(--line-dark);padding:0}
@@ -1206,7 +1224,7 @@ const BLOG_CSS = `<style>
   .bub{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14.5px;line-height:1.55}
   .bub.them{background:#1d2937;color:#dbe7f1;border-bottom-left-radius:5px}
   .bub.us{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
-  .meta{font-size:12.5px;color:#6e8497;margin-bottom:2px}
+  .meta{font-size:12.5px;color:#5b6e82;margin-bottom:2px}
 
   /* ---------- feature grid ---------- */
   .grid{display:grid;gap:24px;margin-top:52px}
@@ -1261,7 +1279,7 @@ const BLOG_CSS = `<style>
   .clipcard audio{width:100%;height:34px;display:block}
   .clipcard .broke{display:none;font-size:12.5px;color:#ffb4a2;margin-top:6px}
   .clipcard.broken .broke{display:block}
-  .clipnote{font-size:12.5px;color:#7d8fa3;margin-top:14px;line-height:1.5}
+  .clipnote{font-size:12.5px;color:#9fb3c6;margin-top:14px;line-height:1.5}
   form{display:grid;gap:14px}
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:560px){.frow{grid-template-columns:1fr}}
@@ -1271,7 +1289,7 @@ const BLOG_CSS = `<style>
   input::placeholder,textarea::placeholder{color:#7d94a8}
   input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand-glow);background:rgba(255,255,255,.09)}
   select option{background:var(--ink);color:#fff}
-  .formnote{font-size:13.5px;color:#7d94a8;margin-top:4px}
+  .formnote{font-size:13.5px;color:#9fb3c6;margin-top:4px}
   .msg{display:none;padding:15px 18px;border-radius:11px;font-size:15px;margin-top:6px;line-height:1.55}
   .msg.ok{display:block;background:rgba(61,220,182,.12);border:1px solid rgba(61,220,182,.32);color:#d6f5ec}
   .msg.bad{display:block;background:rgba(255,120,90,.12);border:1px solid rgba(255,120,90,.32);color:#ffd8cd}
@@ -1345,6 +1363,7 @@ const BLOG_CSS = `<style>
   .bcard:hover h2{color:var(--brand)}
   .bcard h2{font-size:22px;color:var(--ink);margin-bottom:8px;transition:color .15s}
   .bcard p{color:var(--body);font-size:16px;line-height:1.6}
+  .bcard p.meta{font-size:13.5px;color:var(--body-2);margin-bottom:6px}
 </style>`;
 
 const SITE_NAV = `
@@ -1356,7 +1375,7 @@ const SITE_NAV = `
       <li><a href="/#how">How it works</a></li>
       <li><a href="/#pricing">Pricing</a></li>
       <li><a href="/blog">Blog</a></li>
-      <li class="cta"><a class="btn" href="/#demo">Hear it yourself</a></li>
+      <li class="cta"><a class="btn" href="/try">Hear it yourself</a></li>
     </ul>
   </div>
 </header>`;
@@ -1380,7 +1399,7 @@ function nzDate(iso){
 
 function blogIndex(){
   const cards = POSTS.map(p =>
-    `<a class="bcard" href="/blog/${p.slug}"><h2>${esc(p.title)}</h2><p>${esc(p.blurb)}</p></a>`
+    `<a class="bcard" href="/blog/${p.slug}"><h2>${esc(p.title)}</h2><p class="meta">${nzDate(p.updated || p.date)}${p.updated ? " (updated)" : ""}</p><p>${esc(p.blurb)}</p></a>`
   ).join("");
   return `<!DOCTYPE html><html lang="en-NZ"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1396,7 +1415,7 @@ function blogIndex(){
 ${SHARE_META}
 ${BLOG_CSS}</head><body>${SITE_NAV}
 <main class="wrap"><div class="bloglist">
-<h1>Straight answers for tradies</h1>
+<h1>Straight answers for NZ tradies</h1>
 <p class="lede">No fluff, no gated PDFs. If a post talks you out of buying this, it's done its job.</p>
 ${cards}
 </div></main>${SITE_FOOT}</body></html>`;
@@ -1432,7 +1451,7 @@ ${BLOG_CSS}</head><body>${SITE_NAV}
 <p class="meta">Jaxon Humphrey &middot; ${nzDate(post.date)}${post.updated ? ` &middot; <b>updated ${nzDate(post.updated)}</b>` : ""}</p>
 ${post.html}
 <div class="postend">
-<p><b>Kestro AI</b> answers the calls you miss and texts you the job — name, address and what's gone wrong. You keep your existing number. <a href="/#demo">Have a listen</a>, or ring me on <a href="tel:+64273474600">027 347 4600</a>.</p>
+<p><b>Kestro AI</b> answers the calls you miss and texts you the job — name, address and what's gone wrong. You keep your existing number. <a href="/try">Have a listen</a>, ring the demo line on <a href="tel:+6498737227">09 873 7227</a>, or ring me on <a href="tel:+64273474600">027 347 4600</a>.</p>
 </div>
 </article></main>${SITE_FOOT}</body></html>`;
 }
@@ -1459,11 +1478,11 @@ const SECURITY_HEADERS = {
   "permissions-policy": "geolocation=(), camera=(), payment=(), usb=()",
   "content-security-policy": [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "media-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     "font-src 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
@@ -1492,7 +1511,9 @@ const SUBPROCESSORS = [
   ["Cloudflare", "Global edge network, including Australia and the United States", "Hosts this website and the job-capture service"],
 ];
 
-const LEGAL_UPDATED = "9 December 2026";
+const LEGAL_UPDATED = "15 December 2026";
+// Change this when the pages change - it feeds the sitemap.
+const SITE_UPDATED = "2026-12-15";
 
 /* Share preview. Most prospects first see the site as a link in a text
    message, and without these every preview was a bare URL. */
@@ -1576,8 +1597,18 @@ No audio recording is kept.</p>
 <p><b>Personal callers:</b> if a business gives us the names and numbers of friends or family so
 their calls are handled as personal rather than as jobs, we keep those names and numbers only for
 that purpose, and delete them when the business asks or leaves.</p>
+<p><b>People who ring our demo line (09 873 7227):</b> the number you rang from, what you said
+on the call, and a written transcript. If you rang from a New Zealand mobile, the job details the
+assistant took are texted back to that mobile so you can see what a business would get, and
+Jaxon gets a copy so he knows who tried it. If you ask about Kestro and leave your details, Jaxon
+gets those by text so he can ring you, and you get one short thank-you text. We send no more than
+a few texts a day to any one number from the demo line, and never marketing.</p>
+<p><b>Text replies:</b> if you reply to a text from Kestro, the reply comes to us. Businesses'
+won/lost/not-a-job replies are recorded against the job; anything else is passed on to Jaxon.</p>
 <p><b>From this website:</b> standard server logs created by our hosting provider, such as IP
-address and browser type, used to keep the site working and secure.</p>
+address and browser type, used to keep the site working and secure. We also use
+<b>Cloudflare Web Analytics</b> to count visits and see which pages are used. It sets no cookies,
+does not track you across other sites, and does not identify you.</p>
 
 <h2>Calls: we keep the words, not the voice</h2>
 <p><b>We do not keep audio recordings of calls.</b> Audio recording is switched off on our
@@ -1614,9 +1645,9 @@ law requires it.</p>
 <tr><td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)"><b>Call transcripts</b></td>
 <td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">Held in our call logs with Vapi for up to <b>90 days</b>, then deleted.</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)"><b>Job details texted to a business</b></td>
-<td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">Sent to the business's phone. Once delivered it is theirs, on their device, and outside our control.</td></tr>
+<td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">Sent to the business's phone. Once delivered it is theirs, on their device, and outside our control. Twilio, which delivers the texts, also keeps a log of each message on its own schedule.</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)"><b>Enquiries from this website</b></td>
-<td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">Kept while we are in contact with you, and for up to <b>24 months</b> afterwards.</td></tr>
+<td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">Sent to Jaxon by text and email. Kept while we are in contact with you, and deleted within <b>24 months</b> afterwards.</td></tr>
 <tr><td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)"><b>Service and error logs</b></td>
 <td style="padding:8px;border-bottom:1px solid rgba(128,128,128,.25)">Held by Cloudflare for a short operational period, typically days rather than months.</td></tr>
 </tbody></table>
@@ -1629,8 +1660,9 @@ to a business sits on their phone.</p>
 <h2>How it is protected</h2>
 <ul>
 <li>The whole site and all connections use HTTPS encryption</li>
-<li>Credentials are stored as encrypted secrets, never in the website's code</li>
-<li>The job-capture service is protected by a secret token</li>
+<li>Account credentials (Twilio, email) are stored as encrypted secrets, not in the website's code</li>
+<li>The job-capture service is protected by a secret token, and text replies are only accepted when they carry Twilio's signature</li>
+<li>Texts from the demo line and the website form are capped per number and per visitor each day</li>
 <li>Access is limited to the operator of Kestro</li>
 </ul>
 <p>No system is perfectly secure, and we will not pretend otherwise. Kestro has <b>not</b> been
@@ -1655,9 +1687,10 @@ complain to the Office of the Privacy Commissioner at
 <a href="https://www.privacy.org.nz" rel="noopener">privacy.org.nz</a> or 0800 803 909.</p>
 
 <h2>Cookies and tracking</h2>
-<p><b>This website currently uses no analytics, no advertising trackers and no third-party
-cookies.</b> Nothing is set that would require a consent banner. If that changes, this page will be
-updated and a cookie consent control will be added first.</p>
+<p><b>This website sets no cookies and uses no advertising trackers.</b> The only analytics is
+Cloudflare Web Analytics, which counts page views without cookies and without identifying you.
+Nothing is set that would require a consent banner. If that changes, this page will be updated and
+a cookie consent control will be added first.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the date at the top changes. Significant changes affecting existing
@@ -1754,6 +1787,10 @@ including calls that turn out not to be a job. Calls you answer yourself never c
 regularly go over yours, we will talk to you about a better-fitting plan. We will not add charges
 for extra calls without agreeing them with you first. The $99 founding price covers the Starter
 limit of 100 answered calls a month.</p>
+<p><b>Fair use on Unlimited.</b> Unlimited covers the normal calls of the business that signed up,
+on the numbers we set up for it. It is not for reselling, call centres or automated calling. If a
+month goes over 1,000 answered calls, we will contact you to talk it through before anything
+changes &mdash; nothing is charged automatically.</p>
 
 <h2>Changes</h2>
 <p>We may change the plan fee by giving 30 days' notice in writing. If you do not accept the change
@@ -1857,26 +1894,30 @@ async function route(request, env, ctx) {
     // Worker, so there is no separate automation platform to keep alive.
     //
     // The token is in the path so it can be set in Vapi's server URL with no
-    // extra header config. Rotate it by changing JOB_TOKEN and redeploying.
+    // extra header config. Rotate it with `npx wrangler secret put JOB_TOKEN`
+    // and update the URLs in Vapi and Twilio (see tokenOk below).
     // Twilio posts inbound texts here - W/L/N feedback on a job, or a reply
     // from a client that gets forwarded on.
     if (url.pathname.startsWith("/api/sms/") && request.method === "POST") {
       const token = url.pathname.slice("/api/sms/".length);
-      if (token !== JOB_TOKEN) return json({ error: "nope" }, 403);
+      if (!tokenOk(env, token)) return json({ error: "nope" }, 403);
+      // Only Twilio can post here: it signs every webhook with the account's
+      // auth token. Anything without a valid signature is refused.
+      if (!(await twilioSignatureOk(request, env))) return json({ error: "bad signature" }, 403);
       return handleInboundSms(request, env);
     }
 
     // Vapi end-of-call report. Tells you when someone used the live demo.
     if (url.pathname.startsWith("/api/demo/") && request.method === "POST") {
       const token = url.pathname.slice("/api/demo/".length);
-      if (token !== JOB_TOKEN) return json({ error: "nope" }, 403);
+      if (!tokenOk(env, token)) return json({ error: "nope" }, 403);
       return handleDemoReport(request, env, ctx);
     }
 
     // Vapi asks which assistant should answer an inbound call. This is what
     // makes the friends-and-family list work. Same token as the job hook.
     if (url.pathname.startsWith("/api/vapi/") && request.method === "POST") {
-      if (url.pathname.slice("/api/vapi/".length) !== JOB_TOKEN) return json({ error: "nope" }, 403);
+      if (!tokenOk(env, url.pathname.slice("/api/vapi/".length))) return json({ error: "nope" }, 403);
       let body;
       try { body = await request.json(); } catch { return json({ error: "bad json" }, 400); }
       const type = body?.message?.type;
@@ -1896,7 +1937,7 @@ async function route(request, env, ctx) {
 
     if (url.pathname.startsWith("/api/job/") && request.method === "POST") {
       const token = url.pathname.slice("/api/job/".length);
-      if (token !== JOB_TOKEN) return json({ error: "nope" }, 403);
+      if (!tokenOk(env, token)) return json({ error: "nope" }, 403);
       return handleJobCapture(request, env, ctx);
     }
 
@@ -1950,11 +1991,11 @@ async function route(request, env, ctx) {
       return new Response(
         '<?xml version="1.0" encoding="UTF-8"?>' +
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-        "<url><loc>https://kestro.co.nz/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>" +
-        "<url><loc>https://kestro.co.nz/try</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>" +
-        "<url><loc>https://kestro.co.nz/blog</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>" +
-        "<url><loc>https://kestro.co.nz/privacy</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority></url>" +
-        "<url><loc>https://kestro.co.nz/terms</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority></url>" +
+        "<url><loc>https://kestro.co.nz/</loc><lastmod>" + SITE_UPDATED + "</lastmod><priority>1.0</priority></url>" +
+        "<url><loc>https://kestro.co.nz/try</loc><lastmod>" + SITE_UPDATED + "</lastmod><priority>0.9</priority></url>" +
+        "<url><loc>https://kestro.co.nz/blog</loc><lastmod>" + SITE_UPDATED + "</lastmod><priority>0.8</priority></url>" +
+        "<url><loc>https://kestro.co.nz/privacy</loc><lastmod>" + SITE_UPDATED + "</lastmod><priority>0.3</priority></url>" +
+        "<url><loc>https://kestro.co.nz/terms</loc><lastmod>" + SITE_UPDATED + "</lastmod><priority>0.3</priority></url>" +
         POSTS.map((p) => "<url><loc>https://kestro.co.nz/blog/" + p.slug + "</loc><lastmod>" + (p.updated || p.date) + "</lastmod><priority>0.7</priority></url>").join("") +
         "</urlset>",
         { headers: { "content-type": "application/xml" } }
@@ -1963,7 +2004,7 @@ async function route(request, env, ctx) {
 
     // The home page, and only the home page.
     if (url.pathname === "/" || url.pathname === "/index.html") {
-      return new Response(HTML, {
+      return new Response(HOME_HTML, {
         headers: {
           "content-type": "text/html;charset=utf-8",
           "cache-control": "public, max-age=300",
@@ -1977,6 +2018,7 @@ async function route(request, env, ctx) {
     // asset store and let the front door add headers on the way out.
     if (env && env.ASSETS && (request.method === "GET" || request.method === "HEAD")) {
       const asset = await env.ASSETS.fetch(request);
+      if (asset.status === 200 && url.pathname.startsWith("/audio/")) return withByteRanges(request, asset);
       if (asset.status !== 404) return asset;
     }
 
@@ -1988,6 +2030,58 @@ async function route(request, env, ctx) {
       404
     );
 }
+
+/* iPhones won't play audio unless the server answers "Range" requests
+   with just the bytes asked for (206 Partial Content). Cloudflare's asset
+   store always sends the whole file, so the clips are sliced here. */
+async function withByteRanges(request, asset) {
+  const buf = await asset.arrayBuffer();
+  const size = buf.byteLength;
+  const headers = new Headers(asset.headers);
+  headers.set("accept-ranges", "bytes");
+  headers.delete("content-length");
+  const range = request.headers.get("range");
+  const head = request.method === "HEAD";
+  if (!range) {
+    headers.set("content-length", String(size));
+    return new Response(head ? null : buf, { status: 200, headers });
+  }
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  let start, end;
+  if (m && m[1] !== "") {
+    start = parseInt(m[1], 10);
+    end = m[2] !== "" ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
+  } else if (m && m[2] !== "") {
+    const n = parseInt(m[2], 10);   // "bytes=-500" = the last 500 bytes
+    start = Math.max(0, size - n);
+    end = size - 1;
+  }
+  if (start === undefined || isNaN(start) || start > end || start >= size) {
+    headers.set("content-range", "bytes */" + size);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("content-range", "bytes " + start + "-" + end + "/" + size);
+  headers.set("content-length", String(end - start + 1));
+  return new Response(head ? null : buf.slice(start, end + 1), { status: 206, headers });
+}
+
+/* FAQ structured data, built from the FAQ on the page itself so the two
+   can never disagree. */
+const HOME_HTML = (() => {
+  const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&mdash;/g, "-").replace(/&amp;/g, "&")
+    .replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim();
+  const items = [];
+  const re = /<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g;
+  let m;
+  while ((m = re.exec(HTML))) {
+    items.push({ "@type": "Question", "name": strip(m[1]),
+      "acceptedAnswer": { "@type": "Answer", "text": strip(m[2]) } });
+  }
+  if (!items.length) return HTML;
+  const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items })
+    .replace(/</g, "\\u003c");
+  return HTML.replace("</head>", '<script type="application/ld+json">' + ld + "</script>\n</head>");
+})();
 
 /* ------------------------------------------------------------
    DAILY HEALTH CHECK
@@ -2095,6 +2189,13 @@ async function handleLead(request, env, ctx) {
   const isForm = ctype.includes("application/x-www-form-urlencoded")
               || ctype.includes("multipart/form-data");
 
+  // Only our own pages may post here. Browsers always send Origin on a
+  // cross-site POST, so a form on someone else's site is refused.
+  const origin = request.headers.get("origin");
+  if (origin && !/^https:\/\/(www\.)?kestro\.co\.nz$/.test(origin) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+    return json({ error: "nope" }, 403);
+  }
+
   let body;
   if (isForm) {
     const fd = await request.formData();
@@ -2109,6 +2210,24 @@ async function handleLead(request, env, ctx) {
   }
 
   const clean = (v, max) => String(v == null ? "" : v).trim().slice(0, max || 80);
+
+  // Honeypot: a hidden "website" box real people never see or fill in.
+  // Bots fill every box. Pretend it worked and send nothing.
+  if (clean(body.website)) {
+    console.warn("LEAD HONEYPOT tripped");
+    return isForm ? leadPage("Got it", "<p>Thanks - I'll be in touch.</p>", 200) : json({ ok: true });
+  }
+
+  // One visitor can't send more than a few a day.
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  if (ip && !(await underDailyCap("lead", ip, LEADS_PER_IP_PER_DAY))) {
+    console.warn("LEAD RATE LIMIT for", ip);
+    return isForm
+      ? leadPage("That's a few already",
+          "<p>I've already had several requests from you today. Please ring me on " +
+          "<a href=\"tel:+64273474600\">027 347 4600</a> instead.</p>", 429)
+      : json({ error: "too many" }, 429);
+  }
 
   const name     = clean(body.name);
   const phone    = clean(body.phone, 32);
@@ -2169,6 +2288,16 @@ async function handleLead(request, env, ctx) {
   } catch (err) {
     failure = String(err && err.message ? err.message : err);
     console.error("LEAD SMS FAILED:", failure);
+  }
+
+  // A copy by email too, so every lead is kept somewhere longer than a
+  // text thread or 7 days of logs. Counts as delivered if the text failed.
+  try {
+    const emailed = await sendAlertEmail(env, "New Kestro enquiry: " + name + (business ? " (" + business + ")" : ""),
+      text + "\n\nReceived " + new Date().toISOString() + " via kestro.co.nz");
+    if (emailed) delivered = true;
+  } catch (err) {
+    console.warn("LEAD EMAIL FAILED:", String(err));
   }
 
   if (!delivered) {
@@ -2244,7 +2373,66 @@ async function sendSMS(env, message, toOverride) {
   return res.json();
 }
 
-const JOB_TOKEN = "OEQDk-7W7Gy-NKzkFFDYzFDXbJ_jI5C4";
+/* The secret in the webhook URLs Vapi and Twilio call. Set it with
+     npx wrangler secret put JOB_TOKEN
+   Once that secret exists, ONLY it works - the old value below stops being
+   accepted. The old value is kept only so nothing breaks before the secret is
+   set; it has been in this file's history, so treat it as public and rotate. */
+const LEGACY_JOB_TOKEN = "OEQDk-7W7Gy-NKzkFFDYzFDXbJ_jI5C4";
+
+function tokenOk(env, given) {
+  const want = String((env && env.JOB_TOKEN) || LEGACY_JOB_TOKEN);
+  const got = String(given || "");
+  if (got.length !== want.length) return false;
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ got.charCodeAt(i);
+  return diff === 0;
+}
+
+/* Twilio signs every webhook: HMAC-SHA1 of the full URL plus the POST
+   parameters sorted by name, keyed with the account auth token, base64.
+   https://www.twilio.com/docs/usage/security#validating-requests */
+async function twilioSignatureOk(request, env) {
+  const secret = env && env.TWILIO_AUTH_TOKEN;
+  const sig = request.headers.get("x-twilio-signature") || "";
+  if (!secret || !sig) return false;
+  let params = [];
+  try {
+    const fd = await request.clone().formData();
+    for (const [k, v] of fd.entries()) params.push([k, String(v)]);
+  } catch { return false; }
+  params.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  const data = request.url + params.map(([k, v]) => k + v).join("");
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data));
+  const want = btoa(String.fromCharCode(...new Uint8Array(mac)));
+  if (want.length !== sig.length) return false;
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ sig.charCodeAt(i);
+  return diff === 0;
+}
+
+/* A simple counter that resets each day, kept in Cloudflare's edge cache.
+   Used to stop one number or one visitor running up texts. It is per data
+   centre and best-effort - if the cache isn't available it lets the request
+   through rather than blocking a real customer. */
+async function underDailyCap(kind, who, max) {
+  try {
+    if (typeof caches === "undefined" || !caches.default) return true;
+    const day = new Date().toISOString().slice(0, 10);
+    const key = new Request("https://kestro.co.nz/__cap/" + kind + "/" + encodeURIComponent(who) + "/" + day);
+    const hit = await caches.default.match(key);
+    const n = hit ? parseInt(await hit.text(), 10) || 0 : 0;
+    if (n >= max) return false;
+    await caches.default.put(key, new Response(String(n + 1), { headers: { "cache-control": "max-age=90000" } }));
+    return true;
+  } catch { return true; }
+}
+// Demo line: texts to any one caller's number per day.
+const DEMO_TEXTS_PER_NUMBER_PER_DAY = 4;
+// Website form: submissions from one IP address per day.
+const LEADS_PER_IP_PER_DAY = 5;
 
 /* ------------------------------------------------------------
    Job capture from the Vapi assistant
@@ -2391,7 +2579,11 @@ async function handleNoCaptureReport(body, env) {
   const details = r.summary
     ? String(r.summary)
     : (r.callerWords ? "What they said: " + r.callerWords : "");
-  const demoCaller = isDemoBusiness(line.business) && details ? nzMobile(r.caller) : null;
+  let demoCaller = isDemoBusiness(line.business) && details ? nzMobile(r.caller) : null;
+  if (demoCaller && !(await underDailyCap("demo", demoCaller, DEMO_TEXTS_PER_NUMBER_PER_DAY))) {
+    console.warn("DEMO CAP reached for", demoCaller);
+    demoCaller = null;
+  }
   if (demoCaller) to = demoCaller;
 
   const L = details
@@ -2791,7 +2983,7 @@ async function handleJobCapture(request, env, ctx) {
     const lout = await deliverJob(env, { text: ltext, detail: null, to: owner, business: "Kestro sales", args: { sales_lead: true } });
     if (!lout.delivered) return json({ error: "lead not sent", detail: lout.errors.join(" | ") }, 502);
     const mob = nzMobile(num);
-    if (mob && mob !== (nzMobile(owner) || owner)) {
+    if (mob && mob !== (nzMobile(owner) || owner) && (await underDailyCap("demo", mob, DEMO_TEXTS_PER_NUMBER_PER_DAY))) {
       try { await sendSMS(env, toGsm("Thanks for your interest in Kestro AI. Jaxon will be in touch soon - or ring him any time on 027 347 4600. kestro.co.nz").trim(), mob); }
       catch (e) { console.warn("LEAD THANK-YOU FAILED:", String(e)); }
     }
@@ -2822,7 +3014,15 @@ async function handleJobCapture(request, env, ctx) {
   // mismatch means you get the job rather than it vanishing.
   let to = clientPhone(business);
   const demo = isDemoBusiness(business);
-  const demoCaller = demo ? nzMobile(findCallerNumber(body) || a.phone_number) : null;
+  let demoCaller = demo ? nzMobile(findCallerNumber(body) || a.phone_number) : null;
+  // Cap texts to any one number on the demo line, so nobody can use it to
+  // spam a phone or run up the Twilio bill. Over the cap: Jaxon gets it instead.
+  if (demoCaller && !(await underDailyCap("demo", demoCaller, DEMO_TEXTS_PER_NUMBER_PER_DAY))) {
+    console.warn("DEMO CAP reached for", demoCaller);
+    text = "DEMO CAP - " + demoCaller + " has had " + DEMO_TEXTS_PER_NUMBER_PER_DAY + " demo texts today, so this one came to you:\n\n" + text;
+    demoCaller = null;
+    to = (env.OWNER_PHONE_NUMBER || "").trim() || to;
+  }
   if (demoCaller) {
     to = demoCaller;
     // A prospect doesn't know what W/L/N means. Tell them who sent it.
