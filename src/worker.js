@@ -295,7 +295,8 @@ const HTML = `<!DOCTYPE html>
   @media(max-width:560px){.startbox{padding:28px 20px}}
   .startbox .btn{width:100%;margin-top:6px}
   .btn-big{font-size:17px;padding:16px 28px}
-  .btn .tn{font-weight:800;margin-left:4px}
+  .btn .tn{font-weight:800;margin-left:4px;white-space:nowrap}
+  @media(max-width:480px){.btn-big{width:100%;flex-direction:column;gap:0;line-height:1.3}.btn-big .tn{margin-left:0}}
   /* Mobile-only call bar, always in reach of a thumb. */
   .callbar{display:none}
   @media(max-width:840px){
@@ -443,6 +444,124 @@ Reply W/L/N - won/lost/not a job</div>
     </div>
   </div>
 </div>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="demo reveal">
+      <div class="inner">
+        <div>
+          <span class="kicker" style="color:var(--brand-glow)">Hear it yourself</span>
+          <h2>Ring it. Tell it a job.</h2>
+          <p class="sub">
+            Ring the demo line from your mobile and talk to it the way one of your customers would.
+            It takes the details, reads the address back, and the job text lands on your phone about
+            a minute later &mdash; the only text we send you from it. The demo business is fictional.
+          </p>
+          <p style="margin-top:24px"><a class="btn btn-big" href="tel:+6498737227">Ring the demo line<span class="tn">09 873 7227</span></a></p>
+          <p class="sub" style="font-size:15.5px">
+            Rather listen first? There are two short clips here too. If it doesn't sound like someone you'd
+            want answering your phone, that's a fair reason not to bother.
+          </p>
+        </div>
+
+        <div class="clips">
+          <div class="clipcard" data-clip>
+            <div class="cliptop">
+              <span class="clipname">What is Kestro AI?</span>
+              <span class="clipvoice">36 sec</span>
+            </div>
+            <p class="clipdesc">
+              The assistant explaining what it does, what it captures, and what it refuses to do.
+            </p>
+            <audio controls preload="none" src="/audio/kestro-intro.mp3"></audio>
+            <p class="broke">Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
+          </div>
+
+          <div class="clipcard lead" data-clip>
+            <div class="cliptop">
+              <span class="clipname">Hear it live &mdash; a gas leak</span>
+              <span class="clipvoice">22 sec</span>
+            </div>
+            <p class="clipdesc">
+              It stops the conversation dead and sends the caller to 111. It doesn't try to be
+              clever, and it doesn't take a booking.
+            </p>
+            <audio controls preload="none" src="/audio/kestro-live.mp3"></audio>
+            <p class="broke">Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
+          </div>
+
+          <p class="ex">Example, fictional business</p>
+          <p class="clipnote">
+            Northside Gasfitting isn't a real business and nothing here is a recording of a real
+            customer call &mdash; it's the assistant handling the scenario. One of several
+            voices; you pick which one answers your phone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="cost">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">The maths nobody does</span>
+      <h2>Work out what your missed calls are actually worth</h2>
+      <p class="sub">
+        Move the sliders to match your week. The numbers are yours, not ours — we've just done
+        the arithmetic you've been avoiding.
+      </p>
+    </div>
+
+    <div class="calc reveal">
+      <div class="calc-in">
+        <div class="field">
+          <label for="calls">Calls you miss in a week <span class="val" id="vCalls">5</span></label>
+          <input type="range" id="calls" min="1" max="25" value="5">
+          <p class="hint">On the tools, driving, or after 5pm. Most solo operators underestimate this.</p>
+        </div>
+        <div class="field">
+          <label for="job">Your average job value <span class="val" id="vJob">$500</span></label>
+          <input type="range" id="job" min="120" max="3000" step="20" value="500">
+          <p class="hint">Callout plus labour and parts, on a typical job.</p>
+        </div>
+        <div class="field">
+          <label for="gen">Genuine new-job enquiries <span class="val" id="vGen">50%</span></label>
+          <input type="range" id="gen" min="10" max="100" step="5" value="50">
+          <p class="hint">The rest are suppliers, existing customers and spam. We assume half by default.</p>
+        </div>
+        <div class="field">
+          <label for="lostp">Share you'd lose to someone else <span class="val" id="vLostp">30%</span></label>
+          <input type="range" id="lostp" min="0" max="100" step="5" value="30">
+          <p class="hint">Your own estimate: of the genuine callers who get no answer, how many ring the next tradie. Nobody has good data on this, so set it to what you think.</p>
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div class="lbl">Work that could be going elsewhere, on your numbers</div>
+        <div class="bignum" id="lostMonth">$1,650</div>
+        <div class="peryear" id="lostYear">roughly $19,800 a year</div>
+
+        <div class="working">
+          <div class="wrow"><span>Missed calls a month</span><b id="wCalls">21.7</b></div>
+          <div class="wrow"><span>Genuine job enquiries</span><b id="wGen">10.9</b></div>
+          <div class="wrow"><span>Lost to someone else (your estimate: <span id="wLostp">30%</span>)</span><b id="wLost">3.3</b></div>
+          <div class="wrow"><span>At your average job value</span><b id="wJob">$500</b></div>
+        </div>
+
+        <div class="verdict" id="verdict">
+          One extra $500 job a month covers Growth.
+        </div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:22px;max-width:70ch">
+      Every number here is your own estimate, and the working is shown. It's a way to size the
+      problem, not a promise of what Kestro will earn you.
+    </p>
+  </div>
+</section>
 
 <!-- SAFETY + FEATURES -->
 <section class="alt">
@@ -600,187 +719,8 @@ Reply W/L/N - won/lost/not a job</div>
   </div>
 </section>
 
-<!-- DEMO -->
-<section id="demo">
-  <div class="wrap">
-    <div class="demo reveal">
-      <div class="inner">
-        <div>
-          <span class="kicker" style="color:var(--brand-glow)">Hear it yourself</span>
-          <h2>Ring it. Tell it a job.</h2>
-          <p class="sub">
-            Ring the demo line from your mobile and talk to it the way one of your customers would.
-            It takes the details, reads the address back, and the job text lands on your phone about
-            a minute later &mdash; the only text we send you from it. The demo business is fictional.
-          </p>
-          <p style="margin-top:24px"><a class="btn btn-big" href="tel:+6498737227">Ring the demo line<span class="tn">09 873 7227</span></a></p>
-          <p class="sub" style="font-size:15.5px">
-            Rather listen first? Two short clips are alongside. If it doesn't sound like someone you'd
-            want answering your phone, that's a fair reason not to bother.
-          </p>
-        </div>
-
-        <div class="clips">
-          <div class="clipcard" data-clip>
-            <div class="cliptop">
-              <span class="clipname">What is Kestro AI?</span>
-              <span class="clipvoice">36 sec</span>
-            </div>
-            <p class="clipdesc">
-              The assistant explaining what it does, what it captures, and what it refuses to do.
-            </p>
-            <audio controls preload="none" src="/audio/kestro-intro.mp3"></audio>
-            <p class="broke">Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
-          </div>
-
-          <div class="clipcard lead" data-clip>
-            <div class="cliptop">
-              <span class="clipname">Hear it live &mdash; a gas leak</span>
-              <span class="clipvoice">22 sec</span>
-            </div>
-            <p class="clipdesc">
-              It stops the conversation dead and sends the caller to 111. It doesn't try to be
-              clever, and it doesn't take a booking.
-            </p>
-            <audio controls preload="none" src="/audio/kestro-live.mp3"></audio>
-            <p class="broke">Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
-          </div>
-
-          <p class="ex">Example, fictional business</p>
-          <p class="clipnote">
-            Northside Gasfitting isn't a real business and nothing here is a recording of a real
-            customer call &mdash; it's the assistant handling the scenario. One of several
-            voices; you pick which one answers your phone.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-<section id="cost">
-  <div class="wrap">
-    <div class="center reveal">
-      <span class="kicker">The maths nobody does</span>
-      <h2>Work out what your missed calls are actually worth</h2>
-      <p class="sub">
-        Move the sliders to match your week. The numbers are yours, not ours — we've just done
-        the arithmetic you've been avoiding.
-      </p>
-    </div>
-
-    <div class="calc reveal">
-      <div class="calc-in">
-        <div class="field">
-          <label for="calls">Calls you miss in a week <span class="val" id="vCalls">5</span></label>
-          <input type="range" id="calls" min="1" max="25" value="5">
-          <p class="hint">On the tools, driving, or after 5pm. Most solo operators underestimate this.</p>
-        </div>
-        <div class="field">
-          <label for="job">Your average job value <span class="val" id="vJob">$500</span></label>
-          <input type="range" id="job" min="120" max="3000" step="20" value="500">
-          <p class="hint">Callout plus labour and parts, on a typical job.</p>
-        </div>
-        <div class="field">
-          <label for="gen">Genuine new-job enquiries <span class="val" id="vGen">50%</span></label>
-          <input type="range" id="gen" min="10" max="100" step="5" value="50">
-          <p class="hint">The rest are suppliers, existing customers and spam. We assume half by default.</p>
-        </div>
-        <div class="field">
-          <label for="lostp">Share you'd lose to someone else <span class="val" id="vLostp">30%</span></label>
-          <input type="range" id="lostp" min="0" max="100" step="5" value="30">
-          <p class="hint">Your own estimate: of the genuine callers who get no answer, how many ring the next tradie. Nobody has good data on this, so set it to what you think.</p>
-        </div>
-      </div>
-
-      <div class="calc-out">
-        <div class="lbl">Work that could be going elsewhere, on your numbers</div>
-        <div class="bignum" id="lostMonth">$1,650</div>
-        <div class="peryear" id="lostYear">roughly $19,800 a year</div>
-
-        <div class="working">
-          <div class="wrow"><span>Missed calls a month</span><b id="wCalls">21.7</b></div>
-          <div class="wrow"><span>Genuine job enquiries</span><b id="wGen">10.9</b></div>
-          <div class="wrow"><span>Lost to someone else (your estimate: <span id="wLostp">30%</span>)</span><b id="wLost">3.3</b></div>
-          <div class="wrow"><span>At your average job value</span><b id="wJob">$500</b></div>
-        </div>
-
-        <div class="verdict" id="verdict">
-          One extra $500 job a month covers Growth.
-        </div>
-      </div>
-    </div>
-    <p class="hint" style="margin-top:22px;max-width:70ch">
-      Every number here is your own estimate, and the working is shown. It's a way to size the
-      problem, not a promise of what Kestro will earn you.
-    </p>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="alt" id="faq">
-  <div class="wrap">
-    <div class="center reveal">
-      <span class="kicker">Questions</span>
-      <h2>The things people actually ask</h2>
-    </div>
-    <div style="margin-top:44px;max-width:860px;margin-left:auto;margin-right:auto" class="reveal">
-      <details open>
-        <summary>Do my customers have to ring a different number?</summary>
-        <p>No — and that's the whole point. You keep your existing number. Nothing on your van, your website or your invoices becomes wrong. Calls divert quietly behind the scenes, and only when you don't answer.</p>
-      </details>
-      <details>
-        <summary>Does it pretend to be a person?</summary>
-        <p>No. Its first sentence tells the caller it's your AI assistant. Getting caught faking it would cost you far more goodwill than a missed call ever would, so we don't.</p>
-      </details>
-      <details>
-        <summary>How many rings before it picks up?</summary>
-        <p>It depends on your network. Spark lets you set the delay in 5-second steps up to 25 seconds (though not from an iPhone). One NZ forwards after roughly 20 to 30 seconds and doesn't publish a way to change it. The exact codes are in <a href="/blog/call-forwarding-codes-nz">this guide</a>, and I'll set it up with you.</p>
-      </details>
-      <details>
-        <summary>What if two people ring me at the same time?</summary>
-        <p>Both get answered, as long as your busy divert is set up as well as the no-answer one. That's the part a human receptionist can't do — Kestro can take several calls at once (our phone providers set an upper limit, far above what a solo trade gets), so a second caller doesn't hear an engaged tone or get parked on hold while someone else finishes describing a blocked drain. On a busy morning that's usually where the jobs are being lost.</p>
-      </details>
-      <details>
-        <summary>Will this mess up my existing voicemail?</summary>
-        <p>No. Conditional forwarding sits <em>in front of</em> voicemail, not on top of it. Your phone rings as normal. If you don't pick up in time, the network passes the call to Kestro before it ever reaches your voicemail — so callers get a conversation instead of a beep.</p>
-        <p style="margin-top:10px">Your voicemail box, greeting and saved messages are untouched. Turn the divert off with one short code and voicemail picks up again exactly as it did before. Nothing is deleted and nothing is reconfigured on your account.</p>
-      </details>
-      <details>
-        <summary>What if I want to answer everything myself for a while?</summary>
-        <p>Turn the divert off with one short code on your phone, and back on the same way. You're never locked into having it running, and there's no penalty either way.</p>
-      </details>
-      <details>
-        <summary>What happens if someone rings with a real emergency?</summary>
-        <p>If a caller mentions gas, smoke, fire or exposed wiring, Kestro is instructed to stop the normal conversation, tell them to hang up and dial 111, and not take a booking. That is how it is built and how it is tested &mdash; but it is software reading a phone call, so it can get it wrong. <b>Kestro is not an emergency service.</b> Anyone in immediate danger should ring 111 themselves rather than relying on an assistant to recognise it.</p>
-      </details>
-      <details>
-        <summary>Can a caller ask to speak to me directly?</summary>
-        <p>They can ask, and Kestro takes their details and tells them you'll ring back. It doesn't put the call through to your mobile: it only answered because your phone wasn't picked up, so sending the call straight back would usually just ring out again. Instead, the text you get says <b>WANTS TO SPEAK TO YOU</b> at the top so you ring them first.</p>
-      </details>
-      <details>
-        <summary>What if it mishears an address?</summary>
-        <p>Kestro reads the address back to the caller and asks them to confirm it, and to spell the street name if it's unclear. If it couldn't get a confirmation, the text you receive says <b>CHECK ADDRESS</b> so you know to double-check before you drive out. It doesn't look addresses up on a map.</p>
-      </details>
-      <details>
-        <summary>Are calls recorded?</summary>
-        <p>No. Audio recording is switched off. What Kestro keeps is a written transcript, so the job details it texts you are accurate and there's a record if a caller ever disputes what was said. Callers are told in the first sentence that they're speaking to an AI assistant and that the call is transcribed. Transcripts are deleted after 90 days. Full detail in the <a href="/privacy">privacy policy</a>.</p>
-      </details>
-      <details>
-        <summary>What does it cost me if it doesn't work out?</summary>
-        <p>Nothing for the first week, and nothing after it unless you tell me you want to carry on — there's no card on file and no subscription ticking away in the background. If you do carry on it's month to month with no contract and no exit fee. Cancel by email before your next billing date and the service runs to the end of the period you've paid for. Full detail in the <a href="/terms">terms</a>.</p>
-      </details>
-      <details>
-        <summary>Is this actually run by a person in New Zealand?</summary>
-        <p>Yes. Kestro AI is run by me — Jaxon Humphrey, sole trader, Auckland, NZBN 9429053898968. When you ring my number in the contact section, I answer it myself. That's not going to change as we grow.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
 <!-- PROOF -->
-<section id="proof" style="padding-top:0">
+<section id="proof">
   <div class="wrap">
     <div class="reveal" style="max-width:66ch;margin:0 auto;text-align:center">
       <span class="kicker">Founding customers</span>
@@ -874,6 +814,67 @@ Reply W/L/N - won/lost/not a job</div>
         </p>
         <div class="msg" id="leadMsg" role="status" aria-live="polite"></div>
       </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">Questions</span>
+      <h2>The things people actually ask</h2>
+    </div>
+    <div style="margin-top:44px;max-width:860px;margin-left:auto;margin-right:auto" class="reveal">
+      <details open>
+        <summary>Do my customers have to ring a different number?</summary>
+        <p>No — and that's the whole point. You keep your existing number. Nothing on your van, your website or your invoices becomes wrong. Calls divert quietly behind the scenes, and only when you don't answer.</p>
+      </details>
+      <details>
+        <summary>Does it pretend to be a person?</summary>
+        <p>No. Its first sentence tells the caller it's your AI assistant. Getting caught faking it would cost you far more goodwill than a missed call ever would, so we don't.</p>
+      </details>
+      <details>
+        <summary>How many rings before it picks up?</summary>
+        <p>It depends on your network. Spark lets you set the delay in 5-second steps up to 25 seconds (though not from an iPhone). One NZ forwards after roughly 20 to 30 seconds and doesn't publish a way to change it. The exact codes are in <a href="/blog/call-forwarding-codes-nz">this guide</a>, and I'll set it up with you.</p>
+      </details>
+      <details>
+        <summary>What if two people ring me at the same time?</summary>
+        <p>Both get answered, as long as your busy divert is set up as well as the no-answer one. That's the part a human receptionist can't do — Kestro can take several calls at once (our phone providers set an upper limit, far above what a solo trade gets), so a second caller doesn't hear an engaged tone or get parked on hold while someone else finishes describing a blocked drain. On a busy morning that's usually where the jobs are being lost.</p>
+      </details>
+      <details>
+        <summary>Will this mess up my existing voicemail?</summary>
+        <p>No. Conditional forwarding sits <em>in front of</em> voicemail, not on top of it. Your phone rings as normal. If you don't pick up in time, the network passes the call to Kestro before it ever reaches your voicemail — so callers get a conversation instead of a beep.</p>
+        <p style="margin-top:10px">Your voicemail box, greeting and saved messages are untouched. Turn the divert off with one short code and voicemail picks up again exactly as it did before. Nothing is deleted and nothing is reconfigured on your account.</p>
+      </details>
+      <details>
+        <summary>What if I want to answer everything myself for a while?</summary>
+        <p>Turn the divert off with one short code on your phone, and back on the same way. You're never locked into having it running, and there's no penalty either way.</p>
+      </details>
+      <details>
+        <summary>What happens if someone rings with a real emergency?</summary>
+        <p>If a caller mentions gas, smoke, fire or exposed wiring, Kestro is instructed to stop the normal conversation, tell them to hang up and dial 111, and not take a booking. That is how it is built and how it is tested &mdash; but it is software reading a phone call, so it can get it wrong. <b>Kestro is not an emergency service.</b> Anyone in immediate danger should ring 111 themselves rather than relying on an assistant to recognise it.</p>
+      </details>
+      <details>
+        <summary>Can a caller ask to speak to me directly?</summary>
+        <p>They can ask, and Kestro takes their details and tells them you'll ring back. It doesn't put the call through to your mobile: it only answered because your phone wasn't picked up, so sending the call straight back would usually just ring out again. Instead, the text you get says <b>WANTS TO SPEAK TO YOU</b> at the top so you ring them first.</p>
+      </details>
+      <details>
+        <summary>What if it mishears an address?</summary>
+        <p>Kestro reads the address back to the caller and asks them to confirm it, and to spell the street name if it's unclear. If it couldn't get a confirmation, the text you receive says <b>CHECK ADDRESS</b> so you know to double-check before you drive out. It doesn't look addresses up on a map.</p>
+      </details>
+      <details>
+        <summary>Are calls recorded?</summary>
+        <p>No. Audio recording is switched off. What Kestro keeps is a written transcript, so the job details it texts you are accurate and there's a record if a caller ever disputes what was said. Callers are told in the first sentence that they're speaking to an AI assistant and that the call is transcribed. Transcripts are deleted after 90 days. Full detail in the <a href="/privacy">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>What does it cost me if it doesn't work out?</summary>
+        <p>Nothing for the first week, and nothing after it unless you tell me you want to carry on — there's no card on file and no subscription ticking away in the background. If you do carry on it's month to month with no contract and no exit fee. Cancel by email before your next billing date and the service runs to the end of the period you've paid for. Full detail in the <a href="/terms">terms</a>.</p>
+      </details>
+      <details>
+        <summary>Is this actually run by a person in New Zealand?</summary>
+        <p>Yes. Kestro AI is run by me — Jaxon Humphrey, sole trader, Auckland, NZBN 9429053898968. When you ring my number in the contact section, I answer it myself. That's not going to change as we grow.</p>
+      </details>
     </div>
   </div>
 </section>
