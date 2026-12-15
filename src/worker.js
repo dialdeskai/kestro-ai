@@ -18,7 +18,7 @@ const HTML = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kestro AI — AI Phone Receptionist for New Zealand Trades</title>
-<meta name="description" content="An AI phone receptionist for NZ plumbers and electricians. Answers the calls you miss, keeps your number, and texts you the job details.">
+<meta name="description" content="For Auckland plumbers, gasfitters and sparkies. When you can't pick up, Kestro answers, gets the name, address and job, and texts it to you.">
 <meta name="theme-color" content="#0a1119">
 <meta property="og:title" content="Kestro AI — AI Phone Receptionist for NZ Trades">
 <meta property="og:description" content="Kestro answers the calls you miss and texts you the job — name, address and what's gone wrong. You keep your number.">
@@ -31,7 +31,7 @@ const HTML = `<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kestro AI - an AI phone receptionist for New Zealand plumbers and electricians">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kestro AI","url":"https://kestro.co.nz/","description":"AI phone receptionist for New Zealand plumbers, electricians and gasfitters.","telephone":"+64273474600","email":"hello@kestro.co.nz","image":"https://kestro.co.nz/og.png","founder":{"@type":"Person","name":"Jaxon Humphrey"},"address":{"@type":"PostalAddress","addressLocality":"Auckland","addressCountry":"NZ"},"areaServed":{"@type":"City","name":"Auckland"},"priceRange":"$197–$449 NZD/month"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kestro AI","url":"https://kestro.co.nz/","description":"AI phone receptionist for New Zealand plumbers, electricians and gasfitters.","telephone":"+64273474600","email":"hello@kestro.co.nz","image":"https://kestro.co.nz/og.png","founder":{"@type":"Person","name":"Jaxon Humphrey"},"address":{"@type":"PostalAddress","addressLocality":"Auckland","addressCountry":"NZ"},"areaServed":{"@type":"City","name":"Auckland"},"priceRange":"$197–$297 NZD/month"}</script>
 <link rel="canonical" href="https://kestro.co.nz/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e7c68'/><text x='50' y='72' font-size='62' font-family='system-ui,sans-serif' font-weight='800' fill='white' text-anchor='middle'>K</text></svg>">
 <style>
@@ -83,10 +83,9 @@ const HTML = `<!DOCTYPE html>
   .planpick h3{font-size:20px;margin-bottom:10px;color:var(--ink)}
   .planpick p{font-size:15.5px;line-height:1.6;color:var(--body);margin:10px 0}
   .planpick b{color:var(--ink)}
-  .planpick table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
-  .planpick th,.planpick td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--body)}
-  .planpick th{background:var(--bg-alt);color:var(--ink);font-weight:650}
-  @media(max-width:560px){.planpick{padding:18px 16px}.planpick th,.planpick td{padding:8px;font-size:14px}}
+  @media(max-width:560px){.planpick{padding:18px 16px}}
+  .spots{display:inline-block;margin-top:16px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);
+         border-radius:999px;padding:6px 16px;font-size:15px}
   .offer{margin:22px auto 0;max-width:62ch;text-align:left;padding:18px 20px;
          border:1px solid var(--line);border-radius:var(--r);background:var(--brand-soft)}
   .offer b{color:var(--ink)}
@@ -127,15 +126,6 @@ const HTML = `<!DOCTYPE html>
   .lede{font-size:clamp(17px,2vw,20.5px);color:#a9bccd;margin-top:24px;max-width:54ch;line-height:1.6}
   .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
   .microcopy{margin-top:20px;font-size:14px;color:#9fb3c6}
-
-  /* ---------- stat bar ---------- */
-  .statbar{background:var(--ink-2);border-top:1px solid var(--line-dark);padding:0}
-  .stats3{display:grid;grid-template-columns:repeat(3,1fr)}
-  .stat{padding:38px 28px;border-right:1px solid var(--line-dark)}
-  .stat:last-child{border-right:0}
-  .stat b{display:block;font-size:clamp(32px,4.4vw,44px);font-weight:800;color:var(--brand-glow);letter-spacing:-.03em;line-height:1}
-  .stat span{display:block;color:#94a9bd;font-size:14.5px;margin-top:10px;line-height:1.5}
-  @media(max-width:800px){.stats3{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line-dark)}}
 
   /* ---------- generic section ---------- */
   section{padding:96px 0}
@@ -203,7 +193,9 @@ const HTML = `<!DOCTYPE html>
   .bub{max-width:82%;padding:12px 16px;border-radius:16px;font-size:14.5px;line-height:1.55}
   .bub.them{background:#1d2937;color:#dbe7f1;border-bottom-left-radius:5px}
   .bub.us{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
-  .meta{font-size:12.5px;color:#5b6e82;margin-bottom:2px}
+  .meta{font-size:12.5px;color:#9fb3c6;margin-bottom:2px}
+  .ex{display:inline-block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+      color:#ffcf9e;border:1px solid rgba(255,207,158,.4);border-radius:6px;padding:2px 8px;margin:10px 0 0}
 
   /* ---------- feature grid ---------- */
   .grid{display:grid;gap:24px;margin-top:52px}
@@ -220,7 +212,7 @@ const HTML = `<!DOCTYPE html>
        font-weight:800;font-size:16px;margin-bottom:18px}
 
   /* ---------- pricing ---------- */
-  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;align-items:start}
+  .prices{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:52px;align-items:start;max-width:780px;margin-left:auto;margin-right:auto}
   @media(max-width:960px){.prices{grid-template-columns:1fr}}
   .plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;position:relative}
   .plan.hot{border:2px solid var(--brand);box-shadow:0 24px 60px rgba(14,124,104,.14);transform:scale(1.02)}
@@ -296,7 +288,24 @@ const HTML = `<!DOCTYPE html>
   .legal ul{margin:8px 0 14px 20px}
   .legal li{margin-bottom:6px}
 
-  footer{background:var(--ink);color:#8fa4b8;padding:52px 0;font-size:14.5px}
+  footer{background:var(--ink);color:#a9bccd;padding:52px 0;font-size:14.5px}
+  label.fl{display:block;font-size:14px;font-weight:600;color:#cfdbe6;margin-bottom:6px}
+  .fhint{font-size:13px;color:#9fb3c6;margin-top:6px}
+  .startbox{max-width:620px;margin:40px auto 0;background:var(--ink);color:#fff;border-radius:24px;padding:40px}
+  @media(max-width:560px){.startbox{padding:28px 20px}}
+  .startbox .btn{width:100%;margin-top:6px}
+  .btn-big{font-size:17px;padding:16px 28px}
+  .btn .tn{font-weight:800;margin-left:4px}
+  /* Mobile-only call bar, always in reach of a thumb. */
+  .callbar{display:none}
+  @media(max-width:840px){
+    .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:200;align-items:center;justify-content:center;gap:8px;
+             background:var(--brand);color:#fff;font-weight:700;font-size:16.5px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+             box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+    .callbar:active{background:var(--brand-dark)}
+    body{padding-bottom:64px}
+    .nav .btn .tn{display:none}
+  }
   .foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
   footer a{color:#a9bccd}
   footer a:hover{color:#fff}
@@ -312,21 +321,22 @@ const HTML = `<!DOCTYPE html>
   <div class="wrap nav">
     <a class="logo" href="#top">Kestro<i> AI</i></a>
     <ul>
-      <li><a href="#cost">The cost</a></li>
       <li><a href="#how">How it works</a></li>
+      <li><a href="#demo">Hear it</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#start">Free week</a></li>
       <li><a href="/blog">Blog</a></li>
-      <li class="cta"><a class="btn" href="/try">Hear it now</a></li>
+      <li class="cta"><a class="btn" href="tel:+6498737227">Ring the demo line<span class="tn">09 873 7227</span></a></li>
     </ul>
   </div>
   <nav class="mnav" aria-label="Sections">
     <ul>
-      <li><a href="#cost">The cost</a></li>
       <li><a href="#how">How it works</a></li>
+      <li><a href="#demo">Hear it</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a href="/try">Hear it</a></li>
+      <li><a href="#start">Free week</a></li>
       <li><a href="/blog">Blog</a></li>
     </ul>
   </nav>
@@ -339,102 +349,16 @@ const HTML = `<!DOCTYPE html>
     <span class="pill"><span class="dot"></span> Auckland · built for New Zealand trades</span>
     <h1>The calls you miss are the jobs you <em>lose</em>.</h1>
     <p class="lede">
-      Kestro picks up the calls you can't get to — under a ladder, on a roof, halfway through a job.
-      It takes the caller's name, address and what's gone wrong, then texts you the lot before
-      you've climbed down.
+      For Auckland plumbers, gasfitters and sparkies. When you can't pick up, Kestro answers,
+      gets the name, address and job, and texts it to you.
     </p>
     <div class="hero-cta">
-      <a class="btn" href="/try">Hear it answer a call</a>
-      <a class="btn btn-ghost" href="#pricing">See pricing</a>
+      <a class="btn btn-big" href="tel:+6498737227">Ring the demo line<span class="tn">09 873 7227</span></a>
+      <a class="btn btn-ghost btn-big" href="#start">Start my free week</a>
     </div>
-    <p class="microcopy">Two short clips, or ring the demo line on <a href="tel:+6498737227" style="color:#cfe3f3;text-decoration:underline">09 873 7227</a> · nothing to install</p>
+    <p class="microcopy">Ring it from your mobile and tell it a job, like a customer would. The job text lands on your phone about a minute later.</p>
   </div>
 </div>
-
-<!-- STAT BAR -->
-<div class="statbar">
-  <div class="wrap">
-    <div class="stats3">
-      <div class="stat">
-        <b>62%</b>
-        <span>of calls to small businesses go unanswered — voicemail or ringing out. Commonly cited estimate from a 2016 study of 85 businesses.</span>
-      </div>
-      <div class="stat">
-        <b>80%</b>
-        <span>of callers who reach voicemail hang up without leaving a message. Same study.</span>
-      </div>
-      <div class="stat">
-        <b>1st</b>
-        <span>The tradie who calls back first often gets the job. Not a statistic &mdash; ask anyone who's quoted against three others.</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- CALCULATOR -->
-<section id="cost">
-  <div class="wrap">
-    <div class="center reveal">
-      <span class="kicker">The maths nobody does</span>
-      <h2>Work out what your missed calls are actually worth</h2>
-      <p class="sub">
-        Move the sliders to match your week. The numbers are yours, not ours — we've just done
-        the arithmetic you've been avoiding.
-      </p>
-    </div>
-
-    <div class="calc reveal">
-      <div class="calc-in">
-        <div class="field">
-          <label for="calls">Calls you miss in a week <span class="val" id="vCalls">5</span></label>
-          <input type="range" id="calls" min="1" max="25" value="5">
-          <p class="hint">On the tools, driving, or after 5pm. Most solo operators underestimate this.</p>
-        </div>
-        <div class="field">
-          <label for="job">Your average job value <span class="val" id="vJob">$500</span></label>
-          <input type="range" id="job" min="120" max="3000" step="20" value="500">
-          <p class="hint">Callout plus labour and parts, on a typical job.</p>
-        </div>
-        <div class="field">
-          <label for="gen">Genuine new-job enquiries <span class="val" id="vGen">50%</span></label>
-          <input type="range" id="gen" min="10" max="100" step="5" value="50">
-          <p class="hint">The rest are suppliers, existing customers and spam. We assume half by default.</p>
-        </div>
-        <div class="field">
-          <label for="lostp">Of those, how many ring someone else <span class="val" id="vLostp">50%</span></label>
-          <input type="range" id="lostp" min="10" max="100" step="5" value="50">
-          <p class="hint">Nobody has good data on this, so it's your call. We've set it to half.</p>
-        </div>
-      </div>
-
-      <div class="calc-out">
-        <div class="lbl">Work going to your competitors</div>
-        <div class="bignum" id="lostMonth">$2,750</div>
-        <div class="peryear" id="lostYear">roughly $33,000 a year</div>
-
-        <div class="working">
-          <div class="wrow"><span>Missed calls a month</span><b id="wCalls">21.7</b></div>
-          <div class="wrow"><span>Genuine job enquiries</span><b id="wGen">10.9</b></div>
-          <div class="wrow"><span>Lost to someone else (your guess: <span id="wLostp">50%</span>)</span><b id="wLost">5.5</b></div>
-          <div class="wrow"><span>At your average job value</span><b id="wJob">$500</b></div>
-        </div>
-
-        <div class="verdict" id="verdict">
-          Kestro Growth costs <b>$297 a month</b>. On these numbers it pays for itself
-          the moment it saves you <b>one job</b>.
-        </div>
-      </div>
-    </div>
-    <p class="hint" style="margin-top:22px;max-width:70ch">
-      The 62% and 80% figures above come from a widely quoted 2016 study of 85 small businesses by
-      411 Locals. The calculator doesn't use them &mdash; how many callers ring someone else is
-      your own guess. It's the number this whole industry cites, and you should know it's a decade
-      old, self-published and based on a small sample. Everything else here is your own input.
-      We'd rather show you the working — and the weak spots in it — than hand you a scary
-      number with no explanation.
-    </p>
-  </div>
-</section>
 
 <!-- STICKY STORY -->
 <div class="story" id="how">
@@ -453,10 +377,10 @@ const HTML = `<!DOCTYPE html>
         <div class="panel">
           <div class="mob-title">01 / 04</div>
           <h3>Your number, unchanged</h3>
-          <p class="pd">A short code on your handset sends unanswered calls through to Kestro after your phone has rung for a while. Another short code turns it off whenever you want.</p>
+          <p class="pd">One short code on your handset sends calls you don't answer through to Kestro after your phone has rung for a while. A second (the busy divert) covers calls that come in while you're already on the phone. Another code turns it off whenever you want.</p>
           <div style="margin-top:22px" class="sms">Incoming · <span class="ok">+64 21 ••• ••••</span>
 Ringing your mobile... 1, 2, 3, 4
-<span style="color:#6e8497">No answer — passing to Kestro</span></div>
+<span style="color:#9fb3c6">No answer — passing to Kestro</span></div>
         </div>
       </div>
 
@@ -465,6 +389,7 @@ Ringing your mobile... 1, 2, 3, 4
           <div class="mob-title">02 / 04</div>
           <h3>It has an actual conversation</h3>
           <p class="pd">A calm, clear voice. It asks what's happened, gets the full address, and works out how urgent it is.</p>
+          <p class="ex">Example, fictional business</p>
           <div style="margin-top:22px" class="convo">
             <div>
               <div class="meta">Kestro</div>
@@ -487,6 +412,7 @@ Ringing your mobile... 1, 2, 3, 4
           <div class="mob-title">03 / 04</div>
           <h3>It reads the address back</h3>
           <p class="pd">Addresses get misheard. Kestro reads the address back to the caller and asks them to confirm it. If it couldn't get a confirmation, your text says so before you drive anywhere.</p>
+          <p class="ex">Example, fictional addresses</p>
           <div style="margin-top:22px" class="sms">12 Beach Road, Milford, Auckland
 <span class="ok">✓ Read back and confirmed by the caller</span>
 
@@ -499,7 +425,8 @@ Ringing your mobile... 1, 2, 3, 4
         <div class="panel">
           <div class="mob-title">04 / 04</div>
           <h3>The job lands in your pocket</h3>
-          <p class="pd">About a minute after the caller hangs up, you get a text with everything you need to ring back and win it. (Example only &mdash; made-up business and caller.)</p>
+          <p class="pd">About a minute after the caller hangs up, you get a text with everything you need to ring back and win it.</p>
+          <p class="ex">Example, fictional business</p>
           <div style="margin-top:22px" class="sms"><span class="hd">URGENT - Rapid Flow Plumbing 7:42am Tue</span>
 
 Sarah Thompson
@@ -523,13 +450,13 @@ Reply W/L/N - won/lost/not a job</div>
     <div class="center reveal">
       <span class="kicker">What's included</span>
       <h2>Everything a good receptionist does. None of the sick days.</h2>
-      <p class="sub">Built specifically for plumbers, electricians and appliance repair — not adapted from a generic office assistant.</p>
+      <p class="sub">Built for plumbers, gasfitters, electricians and appliance repairers &mdash; not adapted from a generic office assistant.</p>
     </div>
 
     <div class="grid g3 reveal">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-        <h3>Picks up when you can't</h3>
+        <h3>Answers diverted calls 24/7</h3>
         <p>No hold music, no voicemail, no "leave a message after the tone". A real conversation, any time your divert is switched on.</p>
         <p class="lim">Not a guarantee. It answers calls your network forwards to it, when the phone and internet services it depends on are up.</p>
       </div>
@@ -568,8 +495,8 @@ Reply W/L/N - won/lost/not a job</div>
   <div class="wrap">
     <div class="center reveal">
       <span class="kicker">Setup</span>
-      <h2>Running in about twenty minutes</h2>
-      <p class="sub">No new hardware, no app for your customers, nothing to reprint.</p>
+      <h2>Running after one 15-minute call</h2>
+      <p class="sub">No new hardware, no app for your customers, nothing to reprint. I'll set it up with you on a 15-minute call.</p>
     </div>
     <div class="grid g3 reveal">
       <div class="card">
@@ -580,7 +507,7 @@ Reply W/L/N - won/lost/not a job</div>
       <div class="card">
         <div class="num">2</div>
         <h3>You dial two short codes</h3>
-        <p>One sends calls you don't answer to Kestro. The other covers calls that come in while you're already on the phone &mdash; often where jobs get lost. A couple of minutes, and I walk you through both.</p>
+        <p>The no-answer divert sends calls you don't pick up to Kestro. The busy divert covers calls that come in while you're already on the phone &mdash; often where jobs get lost. I walk you through both on the call.</p>
       </div>
       <div class="card">
         <div class="num">3</div>
@@ -637,7 +564,7 @@ Reply W/L/N - won/lost/not a job</div>
           <li>Custom greeting in your business name</li>
           <li>Email support</li>
         </ul>
-        <a class="btn btn-line" href="#start">Book a free trial setup call</a>
+        <a class="btn btn-line" href="#start">Start my free week</a>
       </div>
 
       <div class="plan hot">
@@ -651,57 +578,24 @@ Reply W/L/N - won/lost/not a job</div>
           <li>Written transcript of every call</li>
           <li>Priority support</li>
         </ul>
-        <a class="btn" href="#start">Book a free trial setup call</a>
+        <a class="btn" href="#start">Start my free week</a>
       </div>
 
-      <div class="plan">
-        <h3>Unlimited</h3>
-        <div class="price">$449<small> /month</small></div>
-        <p class="planfor">For multi-van operations that genuinely cannot miss a call.</p>
-        <ul>
-          <li>Everything in Growth</li>
-          <li>Unlimited answered calls</li>
-          <li>Multiple numbers or locations</li>
-          <li>Custom call handling rules</li>
-          <li>Priority onboarding</li>
-          <li>Direct line to me</li>
-        </ul>
-        <a class="btn btn-line" href="#start">Talk it through</a>
-      </div>
     </div>
 
     <div class="setup reveal">
       <b>One-off setup: $149.</b> That covers writing and testing your greeting, configuring how
-      calls are handled, and getting you live — I do it personally, not a wizard.
-      <b>Waived if you carry on after your one-week free trial &mdash; and if you try it and don't carry on, you pay nothing.</b>
-      All prices in New Zealand dollars. Kestro is not registered for GST, so there is no GST
-      on top. <a href="/terms">How the trial works</a>.
+      calls are handled, and getting you live &mdash; I do it personally, not a wizard.
+      <b>The $149 setup fee is waived if you continue onto a paid plan at the end of your trial.</b>
+      All prices in New Zealand dollars. Kestro is not registered for GST, so there's no GST to add.
+      <a href="/terms">How the trial works</a>.
     </div>
 
     <div class="planpick reveal" id="which-plan">
-      <h3>Which plan fits? Count the calls you miss.</h3>
-      <p>
-        Each plan has a monthly limit on the calls Kestro answers for you. Your own phone rings
-        first, so only the calls you <b>don't</b> pick up count. Every call Kestro answers counts,
-        including ones that turn out not to be a job.
-      </p>
-      <table>
-        <thead><tr><th>Calls you miss</th><th>Plan</th><th>Monthly limit</th></tr></thead>
-        <tbody>
-          <tr><td>Up to about <b>23 a week</b></td><td><b>Starter</b> &middot; $197</td><td>100 answered calls</td></tr>
-          <tr><td>About <b>23 to 69 a week</b></td><td><b>Growth</b> &middot; $297</td><td>300 answered calls</td></tr>
-          <tr><td><b>More than 69 a week</b>, or more than one number</td><td><b>Unlimited</b> &middot; $449</td><td>No limit</td></tr>
-        </tbody>
-      </table>
-      <p>
-        <b>Not sure?</b> Open your phone's call log, count the missed calls from the last two weeks,
-        and halve it. That's your week. Your free week shows the real number too &mdash; I'll tell
-        you how many calls it answered before you decide anything.
-      </p>
-      <p>
-        <b>If you go over,</b> nothing is charged automatically. I'll tell you, and we'll talk about
-        whether a bigger plan makes sense. No surprise bills.
-      </p>
+      <p><b>Sole traders: Starter. Crews with a busy phone: Growth.</b></p>
+      <p>Only the calls Kestro answers count towards the limit &mdash; your own phone rings first.
+        If you go over, nothing is charged automatically. I'll tell you, and we'll talk about it.</p>
+      <p>More than one number or location? <a href="#contact">Talk to me.</a></p>
     </div>
   </div>
 </section>
@@ -713,42 +607,17 @@ Reply W/L/N - won/lost/not a job</div>
       <div class="inner">
         <div>
           <span class="kicker" style="color:var(--brand-glow)">Hear it yourself</span>
-          <h2>A minute, and you'll know.</h2>
-          <p class="sub" style="margin-bottom:22px">
-            <span style="display:block;font-size:15px;opacity:.75">
-              Two short clips below. Or hear it on a real call: ring the demo line on
-              <a href="tel:+6498737227" style="color:#fff;text-decoration:underline">09 873 7227</a> from your
-              mobile and tell it a job like a customer would. The job text lands on your phone a
-              minute later &mdash; the only text we send you from it.
-            </span>
-          </p>
+          <h2>Ring it. Tell it a job.</h2>
           <p class="sub">
-            First it explains what it does. Then it does it &mdash; someone rings a gasfitter
-            with a gas leak, and you hear how it handles a call that stops being routine.
+            Ring the demo line from your mobile and talk to it the way one of your customers would.
+            It takes the details, reads the address back, and the job text lands on your phone about
+            a minute later &mdash; the only text we send you from it. The demo business is fictional.
           </p>
+          <p style="margin-top:24px"><a class="btn btn-big" href="tel:+6498737227">Ring the demo line<span class="tn">09 873 7227</span></a></p>
           <p class="sub" style="font-size:15.5px">
-            This is the voice your customers would hear. If it doesn't sound like someone you'd
+            Rather listen first? Two short clips are alongside. If it doesn't sound like someone you'd
             want answering your phone, that's a fair reason not to bother.
           </p>
-
-          <form id="leadForm" method="post" action="/api/lead" style="margin-top:26px;scroll-margin-top:90px">
-            <span id="start"></span>
-            <div class="frow">
-              <label class="sr" for="leadName">Your name</label>
-              <input id="leadName" type="text" name="name" placeholder="Your name" required autocomplete="name" maxlength="80">
-              <label class="sr" for="leadPhone">Mobile number</label>
-              <input id="leadPhone" type="tel" name="phone" placeholder="Mobile number" required autocomplete="tel" inputmode="tel" maxlength="32">
-            </div>
-            <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="leadWebsite">Leave this empty</label><input id="leadWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-            <button class="btn" type="submit" id="leadBtn">Get Jaxon to ring me</button>
-            <p class="formnote">
-              <b>What happens next:</b> this doesn't start anything automatically. I ring you,
-              usually the same day, we spend about twenty minutes setting up your greeting, and
-              your free week starts the day it first answers a call for you. No card details, and the $149 setup fee is waived if
-              you carry on after your free week. Or just ring me on 027 347 4600 &mdash; I answer it myself.
-            </p>
-            <div class="msg" id="leadMsg"></div>
-          </form>
         </div>
 
         <div class="clips">
@@ -777,6 +646,7 @@ Reply W/L/N - won/lost/not a job</div>
             <p class="broke">Clip won't play? Ring the demo line on 09 873 7227 instead.</p>
           </div>
 
+          <p class="ex">Example, fictional business</p>
           <p class="clipnote">
             Northside Gasfitting isn't a real business and nothing here is a recording of a real
             customer call &mdash; it's the assistant handling the scenario. One of several
@@ -785,6 +655,66 @@ Reply W/L/N - won/lost/not a job</div>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="cost">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">The maths nobody does</span>
+      <h2>Work out what your missed calls are actually worth</h2>
+      <p class="sub">
+        Move the sliders to match your week. The numbers are yours, not ours — we've just done
+        the arithmetic you've been avoiding.
+      </p>
+    </div>
+
+    <div class="calc reveal">
+      <div class="calc-in">
+        <div class="field">
+          <label for="calls">Calls you miss in a week <span class="val" id="vCalls">5</span></label>
+          <input type="range" id="calls" min="1" max="25" value="5">
+          <p class="hint">On the tools, driving, or after 5pm. Most solo operators underestimate this.</p>
+        </div>
+        <div class="field">
+          <label for="job">Your average job value <span class="val" id="vJob">$500</span></label>
+          <input type="range" id="job" min="120" max="3000" step="20" value="500">
+          <p class="hint">Callout plus labour and parts, on a typical job.</p>
+        </div>
+        <div class="field">
+          <label for="gen">Genuine new-job enquiries <span class="val" id="vGen">50%</span></label>
+          <input type="range" id="gen" min="10" max="100" step="5" value="50">
+          <p class="hint">The rest are suppliers, existing customers and spam. We assume half by default.</p>
+        </div>
+        <div class="field">
+          <label for="lostp">Share you'd lose to someone else <span class="val" id="vLostp">30%</span></label>
+          <input type="range" id="lostp" min="0" max="100" step="5" value="30">
+          <p class="hint">Your own estimate: of the genuine callers who get no answer, how many ring the next tradie. Nobody has good data on this, so set it to what you think.</p>
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div class="lbl">Work that could be going elsewhere, on your numbers</div>
+        <div class="bignum" id="lostMonth">$1,650</div>
+        <div class="peryear" id="lostYear">roughly $19,800 a year</div>
+
+        <div class="working">
+          <div class="wrow"><span>Missed calls a month</span><b id="wCalls">21.7</b></div>
+          <div class="wrow"><span>Genuine job enquiries</span><b id="wGen">10.9</b></div>
+          <div class="wrow"><span>Lost to someone else (your estimate: <span id="wLostp">30%</span>)</span><b id="wLost">3.3</b></div>
+          <div class="wrow"><span>At your average job value</span><b id="wJob">$500</b></div>
+        </div>
+
+        <div class="verdict" id="verdict">
+          One extra $500 job a month covers Growth.
+        </div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:22px;max-width:70ch">
+      Every number here is your own estimate, and the working is shown. It's a way to size the
+      problem, not a promise of what Kestro will earn you.
+    </p>
   </div>
 </section>
 
@@ -843,7 +773,7 @@ Reply W/L/N - won/lost/not a job</div>
       </details>
       <details>
         <summary>Is this actually run by a person in New Zealand?</summary>
-        <p>Yes. Kestro AI is run by me — Jaxon Humphrey, sole trader, Auckland, NZBN 9429053898968. When you ring the number on this page, I answer it. That's not going to change as we grow.</p>
+        <p>Yes. Kestro AI is run by me — Jaxon Humphrey, sole trader, Auckland, NZBN 9429053898968. When you ring my number in the contact section, I answer it myself. That's not going to change as we grow.</p>
       </details>
     </div>
   </div>
@@ -860,9 +790,9 @@ Reply W/L/N - won/lost/not a job</div>
         the AI answering services out there, and you'd have no way to check any of it.
       </p>
       <p class="sub" style="margin-top:14px">
-        Instead: I'm taking on <b>three founding customers</b> in exchange for honest feedback
-        and &mdash; if it actually works for them &mdash; a quote with their real name and trade
-        on it.
+        Instead: I'm taking on <b>ten founding customers</b> in exchange for a short case study and
+        two feedback calls &mdash; and, if it actually works for them, a quote with their real name
+        and trade on it.
       </p>
       <div class="offer">
         <b>The founding-customer deal, in full:</b>
@@ -872,22 +802,84 @@ Reply W/L/N - won/lost/not a job</div>
               urgency captured, emergency callers told to ring 111, your own greeting, email support.</li>
           <li><b>Locked in.</b> You keep $99 for as long as you stay a customer, even once the
               normal price applies to everyone else.</li>
-          <li><b>One week free</b> first, and the <b>$149 setup fee is waived</b> if you carry on
-              after it. If you don't carry on, you pay nothing.</li>
-          <li><b>Three only</b>, Auckland plumbers, electricians and gasfitters. Customer four pays $197.</li>
-          <li>Month to month. No contract, no exit fee. Not registered for GST, so no GST on top.</li>
+          <li><b>In return:</b> a short case study about how it went, and two feedback calls with me.</li>
+          <li><b>One week free</b> first. The $149 setup fee is waived if you continue onto a paid
+              plan at the end of your trial.</li>
+          <li><b>Ten spots</b>, for Auckland plumbers, gasfitters, electricians and appliance
+              repairers. After ten, it's $197.</li>
+          <li>Month to month. No contract, no exit fee. Not registered for GST, so no GST to add.</li>
         </ul>
       </div>
+      <!-- Edit this number as founding spots are taken. -->
+      <p><span class="spots">Spots left: 10</span></p>
       <p class="sub" style="margin-top:14px">
         If it doesn't work for your business, I want to hear that too, and I'll say so on this page.
       </p>
-      <p style="margin-top:24px"><a class="btn" href="#start">Three spots. Auckland trades.</a></p>
+      <p style="margin-top:24px"><a class="btn" href="#start">Start my free week</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- START: the one lead form on the site -->
+<section class="alt" id="start" style="scroll-margin-top:80px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">Free week</span>
+      <h2>Start my free week</h2>
+      <p class="sub">Leave your details and I'll ring you back, usually the same day.</p>
+    </div>
+    <div class="startbox reveal">
+      <form id="leadForm" method="post" action="/api/lead" novalidate>
+        <div class="frow">
+          <div>
+            <label class="fl" for="leadName">Your name</label>
+            <input id="leadName" type="text" name="name" required autocomplete="name" maxlength="80">
+          </div>
+          <div>
+            <label class="fl" for="leadPhone">Mobile number</label>
+            <input id="leadPhone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" maxlength="20" placeholder="021 123 4567">
+          </div>
+        </div>
+        <div class="frow">
+          <div>
+            <label class="fl" for="leadTrade">Trade</label>
+            <select id="leadTrade" name="trade" required>
+              <option value="">Choose one</option>
+              <option value="plumber">Plumber</option>
+              <option value="gasfitter">Gasfitter</option>
+              <option value="electrician">Electrician</option>
+              <option value="appliance repair">Appliance repair</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl" for="leadNetwork">Phone network</label>
+            <select id="leadNetwork" name="network" required aria-describedby="netHint">
+              <option value="">Choose one</option>
+              <option value="spark">Spark</option>
+              <option value="one nz">One NZ</option>
+              <option value="2degrees">2degrees</option>
+              <option value="other">Other</option>
+            </select>
+            <p class="fhint" id="netHint">So I can check your plan supports call divert. One NZ prepay doesn't.</p>
+          </div>
+        </div>
+        <input type="hidden" name="source" value="home">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="leadWebsite">Leave this empty</label><input id="leadWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-big" type="submit" id="leadBtn">Start my free week</button>
+        <p class="formnote">
+          <b>What happens next:</b> nothing starts automatically and there's no card. I ring you,
+          usually the same day, and set it up with you on a 15-minute call. Your free week starts
+          the day it first answers a call for you.
+        </p>
+        <div class="msg" id="leadMsg" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section>
+<section id="contact">
   <div class="wrap">
     <div class="center reveal">
       <span class="kicker">Get in touch</span>
@@ -925,6 +917,8 @@ Reply W/L/N - won/lost/not a job</div>
 </section>
 </main>
 
+<a class="callbar" href="tel:+6498737227">Ring the demo line &middot; 09 873 7227</a>
+
 <footer>
   <div class="wrap foot">
     <div>
@@ -940,8 +934,7 @@ Reply W/L/N - won/lost/not a job</div>
   "use strict";
 
   /* ---- calculator ---- */
-  var WEEKS = 4.33,
-      PLAN = 297;
+  var WEEKS = 4.33;
   var calls = document.getElementById('calls'),
       job   = document.getElementById('job'),
       gen   = document.getElementById('gen'),
@@ -976,13 +969,6 @@ Reply W/L/N - won/lost/not a job</div>
     document.getElementById('wLost').textContent  = lostJobs.toFixed(1);
     document.getElementById('wJob').textContent   = money(j);
 
-    var v = document.getElementById('verdict');
-    if (j >= PLAN) {
-      v.innerHTML = 'Kestro Growth costs <b>' + money(PLAN) + ' a month</b>. On these numbers it pays for itself the moment it saves you <b>one job</b>.';
-    } else {
-      var need = Math.ceil(PLAN / j);
-      v.innerHTML = 'Kestro Growth costs <b>' + money(PLAN) + ' a month</b>. On these numbers it pays for itself if it saves you <b>' + need + ' jobs a month</b>.';
-    }
   }
   [calls, job, gen, lostp].forEach(function(el){ el.addEventListener('input', recalc); });
   recalc();
@@ -1047,10 +1033,21 @@ Reply W/L/N - won/lost/not a job</div>
       btn  = document.getElementById('leadBtn'),
       msg  = document.getElementById('leadMsg');
 
+  var CHECKS = {
+    invalid_name: 'Please put your name in.',
+    invalid_phone: "That doesn't look like a New Zealand mobile number.",
+    invalid_trade: 'Please choose your trade.',
+    invalid_network: 'Please choose your phone network.'
+  };
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     var data = {};
     new FormData(form).forEach(function(v, k){ data[k] = v; });
+    var problem = !String(data.name || '').trim() ? CHECKS.invalid_name
+      : !/^(\\+64|0)[2-9]\\d{6,9}$/.test(String(data.phone || '').replace(/[\\s().-]/g, '')) ? CHECKS.invalid_phone
+      : !data.trade ? CHECKS.invalid_trade
+      : !data.network ? CHECKS.invalid_network : '';
+    if (problem) { msg.className = 'msg bad'; msg.textContent = problem; return; }
     btn.disabled = true;
     btn.textContent = 'Sending...';
     msg.className = 'msg';
@@ -1066,17 +1063,22 @@ Reply W/L/N - won/lost/not a job</div>
         form.reset();
         msg.className = 'msg ok';
         msg.textContent = "Got it — I'll ring you back shortly, usually the same day.";
+      } else if (res.j && /looks wrong|required/.test(res.j.error || '')) {
+        throw new Error('Please check your details.');
+      } else if (res.j && res.j.error === 'too many') {
+        throw new Error("I've had a few requests from you already.");
       } else {
         throw new Error('bad');
       }
     })
-    .catch(function(){
+    .catch(function(err){
       msg.className = 'msg bad';
-      msg.innerHTML = "Something went wrong on our end. Ring me directly on <a href='tel:+64273474600' style='color:#fff;text-decoration:underline'>027 347 4600</a> or email <a href='mailto:hello@kestro.co.nz' style='color:#fff;text-decoration:underline'>hello@kestro.co.nz</a>.";
+      msg.innerHTML = (err && err.message && err.message !== 'bad' ? err.message + ' ' : "That didn't send. ") +
+        "Please ring me on <a href='tel:+64273474600' style='color:#fff;text-decoration:underline'>027 347 4600</a> &mdash; I answer it myself.";
     })
     .then(function(){
       btn.disabled = false;
-      btn.textContent = 'Get Jaxon to ring me';
+      btn.textContent = 'Start my free week';
     });
   });
 })();
@@ -1364,6 +1366,12 @@ const BLOG_CSS = `<style>
   .bcard h2{font-size:22px;color:var(--ink);margin-bottom:8px;transition:color .15s}
   .bcard p{color:var(--body);font-size:16px;line-height:1.6}
   .bcard p.meta{font-size:13.5px;color:var(--body-2);margin-bottom:6px}
+  .callbar{display:none}
+  @media(max-width:840px){
+    .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:200;align-items:center;justify-content:center;
+             background:var(--brand);color:#fff;font-weight:700;font-size:16.5px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+    body{padding-bottom:64px}
+  }
 </style>`;
 
 const SITE_NAV = `
@@ -1371,11 +1379,13 @@ const SITE_NAV = `
   <div class="wrap nav">
     <a class="logo" href="/">Kestro <i>AI</i></a>
     <ul class="links">
-      <li><a href="/#cost">The cost</a></li>
       <li><a href="/#how">How it works</a></li>
+      <li><a href="/#demo">Hear it</a></li>
       <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/#start">Free week</a></li>
       <li><a href="/blog">Blog</a></li>
-      <li class="cta"><a class="btn" href="/try">Hear it yourself</a></li>
+      <li class="cta"><a class="btn" href="tel:+6498737227">Ring the demo line</a></li>
     </ul>
   </div>
 </header>`;
@@ -1386,7 +1396,8 @@ const SITE_FOOT = `
     <p>&copy; 2026 Kestro AI &middot; Auckland, New Zealand</p>
     <p><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:hello@kestro.co.nz">hello@kestro.co.nz</a> &middot; <a href="tel:+64273474600">027 347 4600</a></p>
   </div>
-</footer>`;
+</footer>
+<a class="callbar" href="tel:+6498737227">Ring the demo line &middot; 09 873 7227</a>`;
 
 function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
@@ -1782,20 +1793,16 @@ deliver the service. See the <a href="/privacy">Privacy Policy</a> for who proce
 
 <h2>Call allowances</h2>
 <p>Each plan includes the number of answered calls shown on the pricing page, counted per calendar
-month: Starter 100, Growth 300, Unlimited no limit. A call counts when the assistant answers it,
+month: Starter 100, Growth 300. A call counts when the assistant answers it,
 including calls that turn out not to be a job. Calls you answer yourself never count. If you
 regularly go over yours, we will talk to you about a better-fitting plan. We will not add charges
 for extra calls without agreeing them with you first. The $99 founding price covers the Starter
 limit of 100 answered calls a month.</p>
-<p><b>Fair use on Unlimited.</b> Unlimited covers the normal calls of the business that signed up,
-on the numbers we set up for it. It is not for reselling, call centres or automated calling. If a
-month goes over 1,000 answered calls, we will contact you to talk it through before anything
-changes &mdash; nothing is charged automatically.</p>
 
 <h2>Changes</h2>
 <p>We may change the plan fee by giving 30 days' notice in writing. If you do not accept the change
 you may cancel before it takes effect.</p>
-<p><b>Founding-customer price.</b> If you are one of the first three customers on the $99 founding
+<p><b>Founding-customer price.</b> If you are one of the first ten customers on the $99 founding
 price, we will not increase that price for as long as you remain a customer.</p>
 
 <h2>General</h2>
