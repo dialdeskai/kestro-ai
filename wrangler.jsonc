@@ -18,6 +18,10 @@
   //   npx wrangler secret put ALERT_EMAIL_TO
   "send_email": [{ "name": "EMAIL" }],
   "preview_urls": false,
+  // Optional: shared counters for the rate limits (see README, step 3).
+  // Create with `npx wrangler kv namespace create LIMITS`, paste the id, uncomment.
+  // Until then the Worker falls back to the edge cache.
+  // "kv_namespaces": [{ "binding": "LIMITS", "id": "PASTE_ID_HERE" }],
   "compatibility_date": "2026-08-11",
   // Daily health check. 19:00 UTC = 7am NZST / 8am NZDT.
   // Texts you only when something needs doing.

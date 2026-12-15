@@ -2139,6 +2139,8 @@ async function healthCheck(env) {
   if (!/^AC[0-9a-f]{32}$/i.test(sid)) problems.push("TWILIO_ACCOUNT_SID looks wrong - should be AC + 32 characters.");
   if (!/^\+\d{8,15}$/.test(from))     problems.push("TWILIO_FROM_NUMBER is not a valid number: \"" + from.slice(0, 30) + "\"");
   if (!/^\+\d{8,15}$/.test(own))      problems.push("OWNER_PHONE_NUMBER is not a valid number: \"" + own.slice(0, 30) + "\"");
+  if (String(env.JOB_TOKEN || "").length < 16) problems.push("JOB_TOKEN secret is missing or too short - Vapi and Twilio webhooks are all being refused.");
+  if (!(env.TWILIO_AUTH_TOKEN || "").trim()) problems.push("TWILIO_AUTH_TOKEN is missing - texts cannot be sent and text replies are refused.");
 
   // 3. Every client must have a mobile. NZ landlines cannot receive SMS.
   for (const [name, num] of Object.entries(CLIENTS)) {
@@ -2189,27 +2191,50 @@ async function handleLead(request, env, ctx) {
   const isForm = ctype.includes("application/x-www-form-urlencoded")
               || ctype.includes("multipart/form-data");
 
-  // Only our own pages may post here. Browsers always send Origin on a
-  // cross-site POST, so a form on someone else's site is refused.
+  const RING = "<a href=\"tel:+64273474600\">027 347 4600</a>";
+  const refuse = (heading, msg, status, code) => isForm
+    ? leadPage(heading, "<p>" + msg + " <a href=\"/#start\">Go back and try again</a>, or ring me on " + RING + ".</p>", status)
+    : json({ error: code }, status);
+
+  // Only our own pages may post here. A browser always sends Origin (or at
+  // least Referer) on a form POST, so a form on someone else's site, or a
+  // script that sends neither, is refused. localhost is allowed only when the
+  // Worker itself is running on localhost (wrangler dev).
+  const reqHost = new URL(request.url).hostname;
+  const devHost = reqHost === "localhost" || reqHost === "127.0.0.1";
+  const okSite = (u) => {
+    try {
+      const h = new URL(u).hostname;
+      if (h === "kestro.co.nz" || h === "www.kestro.co.nz") return true;
+      return devHost && (h === "localhost" || h === "127.0.0.1");
+    } catch { return false; }
+  };
   const origin = request.headers.get("origin");
-  if (origin && !/^https:\/\/(www\.)?kestro\.co\.nz$/.test(origin) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+  const referer = request.headers.get("referer");
+  if (origin ? !okSite(origin) : !(referer && okSite(referer))) {
     return json({ error: "nope" }, 403);
   }
 
-  let body;
-  if (isForm) {
-    const fd = await request.formData();
-    body = {};
-    for (const [k, v] of fd.entries()) body[k] = v;
-  } else {
-    try {
-      body = await request.json();
-    } catch {
-      return json({ error: "bad json" }, 400);
-    }
+  // Nothing legitimate is anywhere near this big.
+  if (parseInt(request.headers.get("content-length") || "0", 10) > 4096) {
+    return json({ error: "too big" }, 413);
   }
 
-  const clean = (v, max) => String(v == null ? "" : v).trim().slice(0, max || 80);
+  let body;
+  try {
+    if (isForm) {
+      const fd = await request.formData();
+      body = {};
+      for (const [k, v] of fd.entries()) body[k] = typeof v === "string" ? v : "";
+    } else {
+      body = await request.json();
+    }
+  } catch {
+    return json({ error: "bad request" }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "bad request" }, 400);
+
+  const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max || 80);
 
   // Honeypot: a hidden "website" box real people never see or fill in.
   // Bots fill every box. Pretend it worked and send nothing.
@@ -2218,60 +2243,60 @@ async function handleLead(request, env, ctx) {
     return isForm ? leadPage("Got it", "<p>Thanks - I'll be in touch.</p>", 200) : json({ ok: true });
   }
 
-  // One visitor can't send more than a few a day.
+  // One visitor can't send more than a few in ten minutes.
   const ip = request.headers.get("cf-connecting-ip") || "";
-  if (ip && !(await underDailyCap("lead", ip, LEADS_PER_IP_PER_DAY))) {
-    console.warn("LEAD RATE LIMIT for", ip);
+  if (ip && !(await underCap(env, "lead", ip, LEADS_PER_IP, LEAD_WINDOW_SECS))) {
+    console.warn("LEAD RATE LIMIT hit");
     return isForm
       ? leadPage("That's a few already",
-          "<p>I've already had several requests from you today. Please ring me on " +
-          "<a href=\"tel:+64273474600\">027 347 4600</a> instead.</p>", 429)
+          "<p>I've already had several requests from you in the last few minutes. Please ring me on " + RING + " instead.</p>", 429)
       : json({ error: "too many" }, 429);
   }
 
-  const name     = clean(body.name);
-  const phone    = clean(body.phone, 32);
-  const business = clean(body.business);
-  const trade    = clean(body.trade, 40);
-  const missed   = clean(body.missed, 40);
+  // Server-side checks on every field. The page checks too, but anyone can
+  // post here without the page.
+  const rawName = String(body.name == null ? "" : body.name);
+  const name    = clean(rawName, 80);
+  const phoneIn = clean(body.phone, 32);
+  const trade   = clean(body.trade, 20).toLowerCase();
+  const network = clean(body.network, 20).toLowerCase();
+  const source  = clean(body.source, 10).toLowerCase();
 
-  // Bare minimum to be a usable lead.
-  if (!name || !phone) {
-    return isForm
-      ? leadPage("Something was missing",
-          "<p>I need a name and a mobile number to ring you back. " +
-          "<a href=\"/#demo\">Go back and try again</a>, or just ring " +
-          "<a href=\"tel:+64273474600\">027 347 4600</a>.</p>", 400)
-      : json({ error: "name and phone required" }, 400);
+  if (!name || !phoneIn) return refuse("Something was missing", "I need your name and a mobile number to ring you back.", 400, "name and phone required");
+  if (rawName.trim().length > 80 || name.length < 2 || !/^[\p{L}\p{M}][\p{L}\p{M} .'&()-]*$/u.test(name)) {
+    return refuse("Check your name", "Just your name, please, in letters.", 400, "name looks wrong");
   }
 
-  // Very light spam guard: a phone number needs some digits in it.
-  const digits = (phone.match(/[0-9]/g) || []).length;
-  if (digits < 7) {
-    return isForm
-      ? leadPage("That number looks wrong",
-          "<p>That doesn't look like a New Zealand mobile number. " +
-          "<a href=\"/#demo\">Go back and try again</a>, or ring " +
-          "<a href=\"tel:+64273474600\">027 347 4600</a>.</p>", 400)
-      : json({ error: "phone looks wrong" }, 400);
+  // NZ numbers only: 02x mobiles, or landlines, in 0... or +64 form.
+  const digitsOnly = phoneIn.replace(/[\s().-]/g, "");
+  if (!/^(\+64|0)[2-9]\d{6,9}$/.test(digitsOnly)) {
+    return refuse("That number looks wrong", "That doesn't look like a New Zealand phone number.", 400, "phone looks wrong");
   }
+  const phone = digitsOnly.startsWith("+64") ? digitsOnly : "+64" + digitsOnly.slice(1);
+
+  const TRADES = { plumber: "Plumber", gasfitter: "Gasfitter", electrician: "Electrician", "appliance repair": "Appliance repair", other: "Other" };
+  const NETWORKS = { spark: "Spark", "one nz": "One NZ", "2degrees": "2degrees", other: "Other" };
+  if (!TRADES[trade]) return refuse("Pick your trade", "Choose your trade from the list.", 400, "trade looks wrong");
+  if (!NETWORKS[network]) return refuse("Pick your network", "Choose your phone network from the list.", 400, "network looks wrong");
+  const page = source === "try" ? "/try" : "home page";
 
   // ASCII only - a single smart quote would flip the SMS to UCS-2
   // and halve the characters per segment.
   const lines = [
-    "NEW DEMO REQUEST - kestro.co.nz",
+    "NEW FREE WEEK REQUEST - kestro.co.nz",
     "",
-    name + (business ? " - " + business : ""),
+    name,
     phone,
+    "",
+    "Trade: " + TRADES[trade],
+    "Network: " + NETWORKS[network],
+    "From: " + page,
   ];
-  if (trade)  lines.push("", "Trade: " + trade);
-  if (missed) lines.push("Missing: " + missed + " calls/week");
-
   const text = lines.join("\n");
 
   // Always log first. Observability is on, so even if every delivery channel
   // fails, the lead is recoverable from Cloudflare's Log Explorer.
-  console.log("LEAD:", JSON.stringify({ name, phone, business, trade, missed, at: new Date().toISOString() }));
+  console.log("LEAD:", JSON.stringify({ name, phone, trade, network, page, at: new Date().toISOString() }));
 
   // Deliver it, and WAIT for the result.
   //
@@ -2293,7 +2318,7 @@ async function handleLead(request, env, ctx) {
   // A copy by email too, so every lead is kept somewhere longer than a
   // text thread or 7 days of logs. Counts as delivered if the text failed.
   try {
-    const emailed = await sendAlertEmail(env, "New Kestro enquiry: " + name + (business ? " (" + business + ")" : ""),
+    const emailed = await sendAlertEmail(env, "New Kestro free week request: " + name + " (" + TRADES[trade] + ")",
       text + "\n\nReceived " + new Date().toISOString() + " via kestro.co.nz");
     if (emailed) delivered = true;
   } catch (err) {
@@ -2308,7 +2333,7 @@ async function handleLead(request, env, ctx) {
           "<p>Something went wrong at my end and I did not get your details. " +
           "Please ring me on <a href=\"tel:+64273474600\">027 347 4600</a> " +
           "&mdash; I answer it myself.</p>", 502)
-      : json({ error: "delivery failed", detail: failure }, 502);
+      : json({ error: "delivery failed" }, 502);
   }
 
   return isForm
@@ -2373,16 +2398,16 @@ async function sendSMS(env, message, toOverride) {
   return res.json();
 }
 
-/* The secret in the webhook URLs Vapi and Twilio call. Set it with
+/* The secret in the webhook URLs Vapi and Twilio call. It lives only in
+   Cloudflare's secret store:
      npx wrangler secret put JOB_TOKEN
-   Once that secret exists, ONLY it works - the old value below stops being
-   accepted. The old value is kept only so nothing breaks before the secret is
-   set; it has been in this file's history, so treat it as public and rotate. */
-const LEGACY_JOB_TOKEN = "OEQDk-7W7Gy-NKzkFFDYzFDXbJ_jI5C4";
-
+   If the secret is missing, every webhook is refused (fail closed). The value
+   that used to be hard-coded here is in this repo's history: treat it as
+   public, and use a NEW value when you set the secret. */
 function tokenOk(env, given) {
-  const want = String((env && env.JOB_TOKEN) || LEGACY_JOB_TOKEN);
+  const want = String((env && env.JOB_TOKEN) || "");
   const got = String(given || "");
+  if (want.length < 16) return false;
   if (got.length !== want.length) return false;
   let diff = 0;
   for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ got.charCodeAt(i);
@@ -2413,26 +2438,46 @@ async function twilioSignatureOk(request, env) {
   return diff === 0;
 }
 
-/* A simple counter that resets each day, kept in Cloudflare's edge cache.
-   Used to stop one number or one visitor running up texts. It is per data
-   centre and best-effort - if the cache isn't available it lets the request
-   through rather than blocking a real customer. */
-async function underDailyCap(kind, who, max) {
+/* Counters that stop one phone number or one visitor running up texts.
+
+   underCap(env, kind, who, max, windowSecs) returns false once `who` has used
+   `max` in the current window, and true (and counts one) otherwise.
+
+   Where it keeps the count:
+   - env.LIMITS, a Workers KV namespace, if it is bound (see README, "Deploy
+     checklist"). Shared by every Cloudflare data centre, so it holds across
+     the whole country. KV's free tier covers this easily.
+   - Otherwise Cloudflare's edge cache. Free and needs no setup, but each data
+     centre counts separately, so it is best-effort.
+   If neither is available, or either throws, it lets the request through:
+   a real customer is never blocked by a broken counter. */
+async function underCap(env, kind, who, max, windowSecs) {
   try {
+    const bucket = Math.floor(Date.now() / 1000 / windowSecs);
+    const id = "cap:" + kind + ":" + who + ":" + bucket;
+    const ttl = Math.max(60, windowSecs + 60);
+    const kv = env && env.LIMITS;
+    if (kv && typeof kv.get === "function") {
+      const n = parseInt((await kv.get(id)) || "0", 10) || 0;
+      if (n >= max) return false;
+      await kv.put(id, String(n + 1), { expirationTtl: ttl });
+      return true;
+    }
     if (typeof caches === "undefined" || !caches.default) return true;
-    const day = new Date().toISOString().slice(0, 10);
-    const key = new Request("https://kestro.co.nz/__cap/" + kind + "/" + encodeURIComponent(who) + "/" + day);
+    const key = new Request("https://kestro.co.nz/__cap/" + encodeURIComponent(id));
     const hit = await caches.default.match(key);
     const n = hit ? parseInt(await hit.text(), 10) || 0 : 0;
     if (n >= max) return false;
-    await caches.default.put(key, new Response(String(n + 1), { headers: { "cache-control": "max-age=90000" } }));
+    await caches.default.put(key, new Response(String(n + 1), { headers: { "cache-control": "max-age=" + ttl } }));
     return true;
   } catch { return true; }
 }
+const DAY = 86400;
 // Demo line: texts to any one caller's number per day.
-const DEMO_TEXTS_PER_NUMBER_PER_DAY = 4;
-// Website form: submissions from one IP address per day.
-const LEADS_PER_IP_PER_DAY = 5;
+const DEMO_TEXTS_PER_NUMBER_PER_DAY = 3;
+// Website form: submissions from one IP address per 10 minutes.
+const LEADS_PER_IP = 5;
+const LEAD_WINDOW_SECS = 600;
 
 /* ------------------------------------------------------------
    Job capture from the Vapi assistant
@@ -2580,7 +2625,7 @@ async function handleNoCaptureReport(body, env) {
     ? String(r.summary)
     : (r.callerWords ? "What they said: " + r.callerWords : "");
   let demoCaller = isDemoBusiness(line.business) && details ? nzMobile(r.caller) : null;
-  if (demoCaller && !(await underDailyCap("demo", demoCaller, DEMO_TEXTS_PER_NUMBER_PER_DAY))) {
+  if (demoCaller && !(await underCap(env, "demo", demoCaller, DEMO_TEXTS_PER_NUMBER_PER_DAY, DAY))) {
     console.warn("DEMO CAP reached for", demoCaller);
     demoCaller = null;
   }
@@ -2983,7 +3028,7 @@ async function handleJobCapture(request, env, ctx) {
     const lout = await deliverJob(env, { text: ltext, detail: null, to: owner, business: "Kestro sales", args: { sales_lead: true } });
     if (!lout.delivered) return json({ error: "lead not sent", detail: lout.errors.join(" | ") }, 502);
     const mob = nzMobile(num);
-    if (mob && mob !== (nzMobile(owner) || owner) && (await underDailyCap("demo", mob, DEMO_TEXTS_PER_NUMBER_PER_DAY))) {
+    if (mob && mob !== (nzMobile(owner) || owner) && (await underCap(env, "demo", mob, DEMO_TEXTS_PER_NUMBER_PER_DAY, DAY))) {
       try { await sendSMS(env, toGsm("Thanks for your interest in Kestro AI. Jaxon will be in touch soon - or ring him any time on 027 347 4600. kestro.co.nz").trim(), mob); }
       catch (e) { console.warn("LEAD THANK-YOU FAILED:", String(e)); }
     }
@@ -3017,7 +3062,7 @@ async function handleJobCapture(request, env, ctx) {
   let demoCaller = demo ? nzMobile(findCallerNumber(body) || a.phone_number) : null;
   // Cap texts to any one number on the demo line, so nobody can use it to
   // spam a phone or run up the Twilio bill. Over the cap: Jaxon gets it instead.
-  if (demoCaller && !(await underDailyCap("demo", demoCaller, DEMO_TEXTS_PER_NUMBER_PER_DAY))) {
+  if (demoCaller && !(await underCap(env, "demo", demoCaller, DEMO_TEXTS_PER_NUMBER_PER_DAY, DAY))) {
     console.warn("DEMO CAP reached for", demoCaller);
     text = "DEMO CAP - " + demoCaller + " has had " + DEMO_TEXTS_PER_NUMBER_PER_DAY + " demo texts today, so this one came to you:\n\n" + text;
     demoCaller = null;
