@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Talk to it yourself — Kestro AI</title>
-<meta name="description" content="Hear the AI receptionist that answers the calls tradies miss. Talk to it right now from your phone. No signup.">
-<meta property="og:title" content="Talk to it yourself — Kestro AI">
-<meta property="og:description" content="An AI that answers the calls you miss, gets the job details, and texts them to you. Try it right now — takes 30 seconds.">
+<title>Hear it yourself — Kestro AI</title>
+<meta name="description" content="Hear the AI receptionist that answers the calls tradies miss. Two short clips, no signup.">
+<meta property="og:title" content="Hear it yourself — Kestro AI">
+<meta property="og:description" content="An AI that answers the calls you miss, gets the job details, and texts them to you. Have a listen — under a minute each.">
 <meta property="og:url" content="https://kestro.co.nz/try">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:site_name" content="Kestro AI">
+<meta property="og:image" content="https://kestro.co.nz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kestro AI - an AI phone receptionist for New Zealand plumbers and electricians">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kestro.co.nz/try">
 <meta name="robots" content="index,follow">
 <style>
   :root{
@@ -52,7 +61,13 @@
   .turn .who{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin-bottom:2px}
   .turn.a .who{color:var(--acc)}
 
-  #after{display:none;background:#1a1408;border:1px solid #4a3a15;border-radius:14px;
+  .clip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:16px 0}
+  .clip .ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .clip .ct b{font-size:18px}
+  .clip .ct span{color:var(--dim);font-size:13px;white-space:nowrap}
+  .clip p{color:var(--dim);font-size:15px;margin:6px 0 12px}
+  .clip audio{width:100%}
+  #after{display:block;background:#1a1408;border:1px solid #4a3a15;border-radius:14px;
     padding:20px 20px;margin:24px 0}
   #after h3{margin:0 0 8px;font-size:19px;color:var(--amber)}
   #after p{margin:8px 0;font-size:16px;color:#e5d9bd}
@@ -86,66 +101,67 @@
 
   <div class="brand">Kestro AI · Auckland</div>
 
-  <h1>Talk to it yourself.</h1>
-  <p class="lede">This is a <b>live</b> AI receptionist, set up for a one-man electrical business.
-  Press the button and talk to it like you're a customer whose switchboard is buzzing.</p>
-  <p class="lede" style="font-size:16px">Takes about thirty seconds. No signup, nothing to install.</p>
+  <h1>Hear it yourself.</h1>
+  <p class="lede">This is the voice your customers would hear. Two short clips &mdash; press play.</p>
+  <p class="lede" style="font-size:16px">The businesses in them aren't real and nobody here is a real
+  customer. It's the assistant handling the scenario, start to finish.</p>
 
-  <div class="stage">
-    <button class="mic" id="mic" aria-label="Start talking">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
-        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>
-      </svg>
-    </button>
-    <div class="cta-label" id="ctaLabel">Tap to talk</div>
-    <div class="status" id="status">Your browser will ask for the microphone</div>
-
-    <div class="hint" id="hint">
-      <b>Try saying:</b> “There's a burning smell coming from my switchboard.”<br>
-      Then give it a name and an address when it asks — make them up, it's a demo.
-    </div>
-
-    <div id="convo"></div>
+  <div class="clip">
+    <div class="ct"><b>What is Kestro?</b><span>36 sec</span></div>
+    <p>The assistant explaining what it does, what it captures, and what it won't do.</p>
+    <audio controls preload="none" src="/audio/kestro-intro.mp3"></audio>
+  </div>
+  <div class="clip">
+    <div class="ct"><b>When it's an emergency</b><span>22 sec</span></div>
+    <p>Someone rings a gasfitter with a gas leak. It stops, sends them to 111, and doesn't take a job.</p>
+    <audio controls preload="none" src="/audio/kestro-live.mp3"></audio>
   </div>
 
   <div id="after">
-    <h3>That's the bit that matters.</h3>
-    <p>While you were talking, it worked out what had gone wrong, how urgent it was, and wrote up
-    the job — then texted it straight through. On a real account that text lands on
-    <b>your</b> phone, about ten seconds after the caller hangs up.</p>
-    <p style="margin-bottom:4px;color:#bda869;font-size:14px">Roughly what it sends:</p>
-    <div class="sms">URGENT - Halverson Electrical
+    <h3>Then this lands on your phone.</h3>
+    <p>About a minute after the caller hangs up, you get a text like this:</p>
+    <div class="sms">URGENT - Your Business 2:47pm Wed
 
 Michelle Tan
-+64 21 123 4567
++64211234567
 
-Burning smell at the switchboard, buzzing since this morning.
+Job: Burning smell at the switchboard, buzzing since this morning
 
 22 Bucklands Beach Road, Bucklands Beach
 
 !! SWITCHBOARD FAULT - PRIORITY
 
-Callback: ASAP</div>
-    <p style="font-size:15px">No app to check. No dashboard to log into. Just a text, like a mate
-    sending you a job.</p>
+Ring back: ASAP
+Reply W/L/N - won/lost/not a job</div>
+    <p style="font-size:15px">No app to check. Just a text, like a mate sending you a job.</p>
   </div>
+
+  <p class="body" style="text-align:center">Want to hear it on a real call? Ring me on
+  <a class="tel" style="font-size:inherit" href="tel:+64273474600">027 347 4600</a> and I'll put you through to it.</p>
 
   <h2>What it actually does</h2>
   <ul>
     <li><b>Your number doesn't change.</b> Nothing on your van or your invoices is different.</li>
-    <li><b>Your phone rings first, every time.</b> It only answers if you don't, after four rings.</li>
+    <li><b>Your phone rings first, every time.</b> It only answers if you don't pick up in time.</li>
     <li><b>It never books and never quotes.</b> It takes the details and texts you — you ring back.</li>
-    <li><b>Gas, smoke, fire or a downed line</b> and it stops and tells them to ring one one one.</li>
+    <li><b>Gas, smoke, fire or a downed line</b> and it's built to stop and tell them to ring 111. It's software, so anyone in danger should ring 111 themselves.</li>
     <li><b>One code turns it off.</b> Whenever you want, for as long as you want.</li>
   </ul>
 
   <h2>Want it on your number?</h2>
-  <p class="body">One week free, then $99 a month for the first three customers — half what it'll
-  be after. Month to month, no contract, cancel any time.</p>
+  <p class="body">One week free. After that, the first three customers pay
+  <b>$99 a month instead of $197</b> — that's the Starter plan: up to 100 answered calls a
+  month, job details texted to you, your own greeting, emergency callers told to ring 111, email support.
+  You keep $99 for as long as you stay, even once the price goes back up for everyone else.
+  Three spots, Auckland plumbers and electricians. Month to month, no contract, cancel any time.
+  Not registered for GST, so no GST on top. <a href="/terms">Full terms</a>.</p>
+  <p class="body"><b>What happens when you send this:</b> nothing starts automatically and I
+  don't take card details. I ring you back, usually the same day, we set your greeting up
+  together in about twenty minutes, and your free week starts the day it first answers a call for you. The $149 setup fee is
+  waived if you carry on afterwards.</p>
 
   <div class="card">
-    <form id="lead">
+    <form id="lead" method="post" action="/api/lead">
       <label for="name">Your name</label>
       <input id="name" name="name" autocomplete="name" required>
       <label for="phone">Mobile</label>
@@ -154,114 +170,23 @@ Callback: ASAP</div>
       <input id="business" name="business" autocomplete="organization">
       <label for="trade">Trade</label>
       <input id="trade" name="trade" placeholder="Sparky, plumber, gasfitter…">
+      <input type="hidden" name="missed" value="via /try listen page">
       <button class="send" type="submit" id="send">Get me set up</button>
       <div class="formnote" id="formnote">I'll ring you back myself, usually the same day.</div>
     </form>
   </div>
 
   <div class="foot">
-    Built and run by Jaxon, in Auckland. If you'd rather just ring me:
+    Kestro AI is built and run by <b>Jaxon Humphrey</b>, sole trader, Auckland, New Zealand.
+    NZBN 9429053898968. If you'd rather just ring me:
     <a class="tel" href="tel:+64273474600">027 347 4600</a><br><br>
-    <a href="/">kestro.co.nz</a>
+    <a href="/">kestro.co.nz</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a>
+    &nbsp;·&nbsp; <a href="/terms">Terms</a>
   </div>
 
 </div>
 
-<script type="module">
-  import Vapi from "https://esm.sh/@vapi-ai/web@2.3.9";
-
-  const PUBLIC_KEY  = "9718bb9d-e2bb-486d-937d-c989a2fb8706";
-  const ASSISTANT   = "946c4b95-59c1-4381-8c07-848c6c1125b1";
-
-  const mic    = document.getElementById("mic");
-  const label  = document.getElementById("ctaLabel");
-  const status = document.getElementById("status");
-  const convo  = document.getElementById("convo");
-  const after  = document.getElementById("after");
-  const hint   = document.getElementById("hint");
-
-  let vapi = null, live = false, starting = false;
-
-  function say(t, isErr){ status.textContent = t; status.classList.toggle("err", !!isErr); }
-
-  function addTurn(role, text){
-    convo.style.display = "block";
-    const d = document.createElement("div");
-    d.className = "turn" + (role === "assistant" ? " a" : "");
-    const w = document.createElement("span");
-    w.className = "who";
-    w.textContent = role === "assistant" ? "Kestro" : "You";
-    d.appendChild(w);
-    d.appendChild(document.createTextNode(text));
-    convo.appendChild(d);
-    convo.scrollTop = convo.scrollHeight;
-  }
-
-  function ended(){
-    live = false; starting = false;
-    mic.classList.remove("live","busy");
-    label.textContent = "Talk to it again";
-    say("Call ended");
-    after.style.display = "block";
-    after.scrollIntoView({ behavior:"smooth", block:"center" });
-  }
-
-  mic.addEventListener("click", async () => {
-    if (starting) return;
-
-    if (live) { try { vapi.stop(); } catch(e){} ended(); return; }
-
-    if (!navigator.mediaDevices || !window.isSecureContext) {
-      say("Your browser can't do this — try Chrome or Safari, or just ring 027 347 4600", true);
-      return;
-    }
-
-    starting = true;
-    mic.classList.add("busy");
-    label.textContent = "Connecting…";
-    say("Allow the microphone when your browser asks");
-
-    try {
-      if (!vapi) {
-        vapi = new Vapi(PUBLIC_KEY);
-
-        vapi.on("call-start", () => {
-          starting = false; live = true;
-          mic.classList.remove("busy"); mic.classList.add("live");
-          label.textContent = "Tap to hang up";
-          say("Connected — start talking");
-          hint.style.display = "none";
-          convo.innerHTML = "";
-          after.style.display = "none";
-        });
-
-        vapi.on("call-end", ended);
-
-        vapi.on("message", (m) => {
-          if (m && m.type === "transcript" && m.transcriptType === "final" && m.transcript) {
-            addTurn(m.role, m.transcript);
-          }
-        });
-
-        vapi.on("error", (e) => {
-          console.error(e);
-          starting = false; live = false;
-          mic.classList.remove("live","busy");
-          label.textContent = "Tap to talk";
-          say("Couldn't connect. Ring 027 347 4600 and I'll do it live.", true);
-        });
-      }
-
-      await vapi.start(ASSISTANT);
-    } catch (err) {
-      console.error(err);
-      starting = false;
-      mic.classList.remove("busy");
-      label.textContent = "Tap to talk";
-      say("Microphone blocked, or the demo's busy. Ring 027 347 4600.", true);
-    }
-  });
-
+<script>
   /* ---- callback form ---- */
   const form = document.getElementById("lead");
   const send = document.getElementById("send");
@@ -278,7 +203,7 @@ Callback: ASAP</div>
       phone:    document.getElementById("phone").value.trim(),
       business: document.getElementById("business").value.trim(),
       trade:    document.getElementById("trade").value.trim(),
-      missed:   "via /try demo page",
+      missed:   "via /try listen page",
     };
 
     try {

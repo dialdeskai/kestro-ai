@@ -3,9 +3,20 @@
   "main": "src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    // Every request hits the Worker first, so HTTPS, www and security
+    // headers are enforced on static files too (they used to skip it).
+    "run_worker_first": true,
+    // public/try/index.html is served at /try (the URL in every link and
+    // the sitemap) instead of redirecting to /try/.
+    "html_handling": "drop-trailing-slash",
     "not_found_handling": "none"
   },
   "workers_dev": true,
+  // Email backup for failed job texts. Sends only to ALERT_EMAIL_TO, which
+  // must be an address verified in Cloudflare Email Routing. Set it with:
+  //   npx wrangler secret put ALERT_EMAIL_TO
+  "send_email": [{ "name": "EMAIL" }],
   "preview_urls": false,
   "compatibility_date": "2026-08-11",
   // Daily health check. 19:00 UTC = 7am NZST / 8am NZDT.
@@ -20,6 +31,13 @@
       "custom_domain": true,
       "enabled": true,
       "previews_enabled": false
+    },
+    {
+      // www did not resolve at all. Deploying creates its DNS record and
+      // certificate; the Worker sends it on to kestro.co.nz.
+      "pattern": "www.kestro.co.nz",
+      "zone_name": "kestro.co.nz",
+      "custom_domain": true
     }
   ],
   "observability": {
