@@ -76,6 +76,15 @@ for the demo line and Cloudflare Web Analytics.
 - Terms: Unlimited plan removed (call allowance line and fair-use paragraph); founding customers
   "three" to "ten". No other legal text changed.
 
+## 2026-12-16 — Vapi demo assistant v23 (applied in Vapi)
+- Assistant 946c4b95 "Kestro Electrical (DEMO)" published as v23 ("Mobile-only text promise, demo line wording, up to 90 days"). Every call goes to it (no traffic split).
+- Text promise now "if you're on a mobile" (job-path line, example call, sales-lead success line): landlines, hidden numbers and a 4th demo text in a day go to Jaxon instead.
+- Opening line and First message: "This is a demo line: pretend you're ringing a tradie, or ask me about Kestro." replaces "This is a demo line, so the business is made up."
+- Recording line: "A written transcript is kept for up to ninety days" (was "for ninety days").
+- Prompt and First message match vapi/production-assistant-prompt.proposed.md. Vapi's publish diff showed only those two fields changed.
+- Phone number label was already "Kestro Electrical (DEMO)", so the planned rename to "Kestro demo line" was skipped.
+- Rollback: Vapi dashboard > assistant > version history > Restore v22 (makes a new version with v22's config), or route 100% of traffic to v22.
+
 ## 2026-12-15 — Vapi demo assistant v22 (applied in Vapi, approved by Jaxon)
 - Assistant 946c4b95 "Kestro Electrical (DEMO)" published as v22 ("111 rule, demo disclosure, current pricing"), 100% traffic.
 - System prompt replaced with vapi/production-assistant-prompt.proposed.md (prompt part only); first message now includes "This is a demo line, so the business is made up."; max duration 300 -> 420 s.
