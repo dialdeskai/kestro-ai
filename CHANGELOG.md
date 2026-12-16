@@ -1,9 +1,20 @@
 # Changelog
 
-## Unreleased: branch `phase1-fixes` (15 Dec 2026, not deployed)
+## Unreleased: branch `phase1-fixes` (15–16 Dec 2026, not deployed)
 
 Rollback point: tag `live-2026-12-15` is exactly what was live on kestro.co.nz on 15 Dec 2026
 (the live /try page was checked byte-for-byte against it).
+
+### Copy fixes (16 Dec 2026)
+- Turning the divert off: "one short code" was wrong on Spark once the busy divert is set (Spark
+  cancels each divert separately; One NZ's `##002#` clears them all). Now "a short code ... (one code
+  on One NZ, one per divert on Spark)" in How it works step 1, the "On when you want it" card, the
+  voicemail and "answer everything myself" FAQs, and the /try list.
+- Transcripts: "deleted after 90 days" / "for 90 days" changed to "up to 90 days" (FAQ "Are calls
+  recorded?" and the Legal summary), matching the privacy page.
+- New FAQ "What about my mates and family ringing?" (personal-callers list, PERSONAL text, still
+  counts towards monthly calls). The FAQ structured data picks it up automatically.
+- Plan limits (`#which-plan`): added "That includes calls from friends and family."
 
 ### Carried over (commit 50ca50e)
 Edits that were sitting uncommitted on top of the live snapshot, from an earlier session. They

@@ -378,7 +378,7 @@ const HTML = `<!DOCTYPE html>
         <div class="panel">
           <div class="mob-title">01 / 04</div>
           <h3>Your number, unchanged</h3>
-          <p class="pd">One short code on your handset sends calls you don't answer through to Kestro after your phone has rung for a while. A second (the busy divert) covers calls that come in while you're already on the phone. Another code turns it off whenever you want.</p>
+          <p class="pd">One short code on your handset sends calls you don't answer through to Kestro after your phone has rung for a while. A second (the busy divert) covers calls that come in while you're already on the phone. A short code turns it off whenever you want (one code on One NZ, one per divert on Spark).</p>
           <div style="margin-top:22px" class="sms">Incoming · <span class="ok">+64 21 ••• ••••</span>
 Ringing your mobile... 1, 2, 3, 4
 <span style="color:#9fb3c6">No answer — passing to Kestro</span></div>
@@ -603,7 +603,7 @@ Reply W/L/N - won/lost/not a job</div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
         <h3>On when you want it</h3>
-        <p>One short code turns it on, another turns it off. How long your phone rings first depends on your network &mdash; <a href="/blog/call-forwarding-codes-nz">see the codes</a>.</p>
+        <p>Short codes on your phone turn it on and off. Turning it off is one code on One NZ, or one per divert on Spark. How long your phone rings first depends on your network &mdash; <a href="/blog/call-forwarding-codes-nz">see the codes</a>.</p>
       </div>
     </div>
   </div>
@@ -713,6 +713,7 @@ Reply W/L/N - won/lost/not a job</div>
     <div class="planpick reveal" id="which-plan">
       <p><b>Sole traders: Starter. Crews with a busy phone: Growth.</b></p>
       <p>Only the calls Kestro answers count towards the limit &mdash; your own phone rings first.
+        That includes calls from friends and family.
         If you go over, nothing is charged automatically. I'll tell you, and we'll talk about it.</p>
       <p>More than one number or location? <a href="#contact">Talk to me.</a></p>
     </div>
@@ -845,11 +846,15 @@ Reply W/L/N - won/lost/not a job</div>
       <details>
         <summary>Will this mess up my existing voicemail?</summary>
         <p>No. Conditional forwarding sits <em>in front of</em> voicemail, not on top of it. Your phone rings as normal. If you don't pick up in time, the network passes the call to Kestro before it ever reaches your voicemail — so callers get a conversation instead of a beep.</p>
-        <p style="margin-top:10px">Your voicemail box, greeting and saved messages are untouched. Turn the divert off with one short code and voicemail picks up again exactly as it did before. Nothing is deleted and nothing is reconfigured on your account.</p>
+        <p style="margin-top:10px">Your voicemail box, greeting and saved messages are untouched. Turn the divert off with a short code on your phone (one code on One NZ, one per divert on Spark) and voicemail picks up again exactly as it did before. Nothing is deleted and nothing is reconfigured on your account.</p>
+      </details>
+      <details>
+        <summary>What about my mates and family ringing?</summary>
+        <p>Give me their numbers. When one of them rings and you don't pick up, it greets them by name, says it's your phone, takes a message, and you get a text marked PERSONAL instead of a job. Someone ringing from a number that isn't on the list gets your business greeting, though it switches to taking a message if they say they're a mate. Their calls still count towards your monthly calls. Or turn the divert off when you knock off.</p>
       </details>
       <details>
         <summary>What if I want to answer everything myself for a while?</summary>
-        <p>Turn the divert off with one short code on your phone, and back on the same way. You're never locked into having it running, and there's no penalty either way.</p>
+        <p>Turn the divert off with a short code on your phone (one code on One NZ, one per divert on Spark), and back on the same way. You're never locked into having it running, and there's no penalty either way.</p>
       </details>
       <details>
         <summary>What happens if someone rings with a real emergency?</summary>
@@ -865,7 +870,7 @@ Reply W/L/N - won/lost/not a job</div>
       </details>
       <details>
         <summary>Are calls recorded?</summary>
-        <p>No. Audio recording is switched off. What Kestro keeps is a written transcript, so the job details it texts you are accurate and there's a record if a caller ever disputes what was said. Callers are told in the first sentence that they're speaking to an AI assistant and that the call is transcribed. Transcripts are deleted after 90 days. Full detail in the <a href="/privacy">privacy policy</a>.</p>
+        <p>No. Audio recording is switched off. What Kestro keeps is a written transcript, so the job details it texts you are accurate and there's a record if a caller ever disputes what was said. Callers are told in the first sentence that they're speaking to an AI assistant and that the call is transcribed. Transcripts are kept for up to 90 days, then deleted. Full detail in the <a href="/privacy">privacy policy</a>.</p>
       </details>
       <details>
         <summary>What does it cost me if it doesn't work out?</summary>
@@ -910,7 +915,7 @@ Reply W/L/N - won/lost/not a job</div>
     <p style="margin-bottom:10px">
       <a href="/privacy"><b>Privacy Policy</b></a> &mdash; what we collect, who overseas sees it,
       how long we keep it, and how to get it deleted. Audio recording is switched off; we keep a
-      written transcript for 90 days.
+      written transcript for up to 90 days.
     </p>
     <p>
       <a href="/terms"><b>Terms of Service</b></a> &mdash; the trial, what you pay, what we
