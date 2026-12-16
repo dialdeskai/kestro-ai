@@ -1,0 +1,49 @@
+{
+  "_note": "Read from the Vapi dashboard (org: dialdesk.ai@gmail.com's Org) on 2026-12-15, read-only. Not an API export: fields are what the dashboard showed. Tokens in URLs replaced with <token>.",
+  "phoneNumbers": [
+    {
+      "number": "+6498737227",
+      "id": "ac03b70f-60b4-43e3-8885-b6a70fcebba4",
+      "label": "Halverson Electrical (TEST)",
+      "provider": "twilio",
+      "assistantId": null,
+      "serverUrl": "https://kestro.co.nz/api/vapi/<token>",
+      "serverTimeoutSeconds": 20,
+      "_routing": "No assistant set on the number; Vapi asks the Worker (assistant-request), which returns 946c4b95..."
+    },
+    {
+      "number": "+14174203872",
+      "id": "77c61f15-939c-4ecc-920a-842322b4e834",
+      "label": "Rapid Flow Plumbing Main Line",
+      "provider": "twilio",
+      "serverUrl": "https://api.vapi.ai/twilio/inbound_call"
+    }
+  ],
+  "assistant": {
+    "id": "946c4b95-59c1-4381-8c07-848c6c1125b1",
+    "name": "Kestro Electrical (DEMO)",
+    "publishedVersion": "v21",
+    "model": { "provider": "anthropic", "model": "Claude Haiku 4.5", "temperature": "not shown on the dashboard page I read" },
+    "voice": { "provider": "11labs", "voiceId": "I9VVAGGSjpxHJqji4rzb", "model": "Eleven Flash v2", "fallbackVoices": [] },
+    "transcriber": { "provider": "soniox", "model": "STT RT v5", "language": "English", "fallbackTranscriber": null },
+    "firstMessageMode": "assistant-speaks-first",
+    "firstMessage": "Hi, you've reached Kestro. I'm Kestro's AI receptionist - I take a business's calls, grab the details and send them straight through. Just so you know, this call is transcribed. What can I help you with today?",
+    "systemPrompt": "see production-assistant-prompt.md",
+    "maxDurationSeconds": 300,
+    "silenceTimeoutSeconds": 30,
+    "endCallPhrases": "dashboard field showed 'goodbye,take care,have a good day' (may be the placeholder, not a set value)",
+    "artifactPlan": { "audioRecording": false, "logging": true, "transcript": true, "recordingFormat": "wav", "videoRecording": false },
+    "compliance": { "hipaa": false, "zeroDataRetention": false, "recordingConsentPlan": "not available (Enterprise only)" },
+    "voicemailDetection": "off",
+    "assistantServerUrl": "empty on the assistant; Worker supplies routing",
+    "tools": [
+      { "name": "capture_job", "id": "6df819e0-3072-4a42-9645-302605d1aaf1", "type": "apiRequest", "url": "https://kestro.co.nz/api/job/<token>" }
+    ],
+    "structuredOutputs": [],
+    "analysisPlan": "not checked"
+  },
+  "otherAssistants": [
+    { "name": "Kestro Web Demo", "id": "fe20...432d", "stack": "Soniox / Anthropic / ElevenLabs", "version": "v5" },
+    { "name": "Trade Receptionist V1", "stack": "Soniox / Anthropic / ElevenLabs", "version": "v5" }
+  ]
+}

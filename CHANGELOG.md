@@ -64,3 +64,9 @@ for the demo line and Cloudflare Web Analytics.
 - Blog nav matches the home nav; CTA "Ring the demo line".
 - Terms: Unlimited plan removed (call allowance line and fair-use paragraph); founding customers
   "three" to "ten". No other legal text changed.
+
+## 2026-12-15 — Vapi demo assistant v22 (applied in Vapi, approved by Jaxon)
+- Assistant 946c4b95 "Kestro Electrical (DEMO)" published as v22 ("111 rule, demo disclosure, current pricing"), 100% traffic.
+- System prompt replaced with vapi/production-assistant-prompt.proposed.md (prompt part only); first message now includes "This is a demo line, so the business is made up."; max duration 300 -> 420 s.
+- Unchanged: model, voice, transcriber, tool, server URLs, phone numbers.
+- Rollback: Vapi dashboard > assistant > Traffic, route 100% to v21 (or paste vapi/production-assistant-prompt.md back and set max duration 300).
