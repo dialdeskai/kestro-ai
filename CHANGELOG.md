@@ -5,6 +5,10 @@
 Rollback point: tag `live-2026-12-15` is exactly what was live on kestro.co.nz on 15 Dec 2026
 (the live /try page was checked byte-for-byte against it).
 
+### Mobile tap targets (17 Dec 2026)
+- Checked every page at 375px: no sideways scrolling anywhere; nav strip, calculator, FAQ, audio clips and lead form all work.
+- Made small touch targets bigger: FAQ questions (44px rows), calculator sliders (36px touch area, bigger thumb), contact links, footer links, /try footer links, blog "All posts" link.
+
 ### New pricing (17 Dec 2026, approved by Jaxon)
 - Plans: Solo $129 (60 answered calls), Busy $199 (150), Crew $299 (300, up to 3 numbers);
   founding $99 for 60 calls, locked in. Three cards again (grid back to 3 columns). Schema price

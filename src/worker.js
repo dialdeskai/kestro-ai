@@ -145,10 +145,13 @@ const HTML = `<!DOCTYPE html>
   .field:last-child{margin-bottom:0}
   .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:15.5px;margin-bottom:14px}
   .field .val{color:var(--brand);font-weight:800;font-size:19px}
-  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:var(--line);outline:0}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:36px;background:transparent;outline:0;touch-action:pan-y;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--line)}
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--line)}
+  input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--brand-glow);outline-offset:2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;
     background:var(--brand);cursor:pointer;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
-  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brand);cursor:pointer;
+  input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--brand);cursor:pointer;
     border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
   .hint{font-size:13.5px;color:var(--body-2);margin-top:10px}
   .calc-out{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;display:flex;flex-direction:column;justify-content:center}
@@ -267,9 +270,9 @@ const HTML = `<!DOCTYPE html>
   .msg.bad{display:block;background:rgba(255,120,90,.12);border:1px solid rgba(255,120,90,.32);color:#ffd8cd}
 
   /* ---------- faq ---------- */
-  details{border-bottom:1px solid var(--line);padding:22px 0}
+  details{border-bottom:1px solid var(--line);padding:15px 0}
   summary{font-weight:650;font-size:17.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;
-          align-items:center;gap:22px}
+          align-items:center;gap:22px;min-height:44px}
   summary::-webkit-details-marker{display:none}
   summary:after{content:"";width:11px;height:11px;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);
                 transform:rotate(45deg);flex:none;transition:transform .2s;margin-bottom:4px}
@@ -282,6 +285,7 @@ const HTML = `<!DOCTYPE html>
   .cc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
   .cc span{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--body-2);font-weight:700;margin-bottom:10px}
   .cc a,.cc p{font-size:17px;font-weight:650;color:var(--ink)}
+  .cc a{display:inline-block;padding:12px 0;margin:-12px 0}
   .legal{font-size:14.5px;color:var(--body)}
   .legal h3{font-size:16.5px;color:var(--ink);margin:28px 0 8px}
   .legal p{margin-bottom:10px;max-width:80ch}
@@ -308,7 +312,7 @@ const HTML = `<!DOCTYPE html>
     .nav .btn .tn{display:none}
   }
   .foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
-  footer a{color:#a9bccd}
+  footer a{color:#a9bccd;display:inline-block;padding:10px 0}
   footer a:hover{color:#fff}
 
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
@@ -1195,10 +1199,13 @@ const BLOG_CSS = `<style>
   .field:last-child{margin-bottom:0}
   .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:15.5px;margin-bottom:14px}
   .field .val{color:var(--brand);font-weight:800;font-size:19px}
-  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:var(--line);outline:0}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:36px;background:transparent;outline:0;touch-action:pan-y;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--line)}
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--line)}
+  input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--brand-glow);outline-offset:2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;
     background:var(--brand);cursor:pointer;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
-  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brand);cursor:pointer;
+  input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--brand);cursor:pointer;
     border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22)}
   .hint{font-size:13.5px;color:var(--body-2);margin-top:10px}
   .calc-out{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;display:flex;flex-direction:column;justify-content:center}
@@ -1314,9 +1321,9 @@ const BLOG_CSS = `<style>
   .msg.bad{display:block;background:rgba(255,120,90,.12);border:1px solid rgba(255,120,90,.32);color:#ffd8cd}
 
   /* ---------- faq ---------- */
-  details{border-bottom:1px solid var(--line);padding:22px 0}
+  details{border-bottom:1px solid var(--line);padding:15px 0}
   summary{font-weight:650;font-size:17.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;
-          align-items:center;gap:22px}
+          align-items:center;gap:22px;min-height:44px}
   summary::-webkit-details-marker{display:none}
   summary:after{content:"";width:11px;height:11px;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);
                 transform:rotate(45deg);flex:none;transition:transform .2s;margin-bottom:4px}
@@ -1329,6 +1336,7 @@ const BLOG_CSS = `<style>
   .cc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
   .cc span{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--body-2);font-weight:700;margin-bottom:10px}
   .cc a,.cc p{font-size:17px;font-weight:650;color:var(--ink)}
+  .cc a{display:inline-block;padding:12px 0;margin:-12px 0}
   .legal{font-size:14.5px;color:var(--body)}
   .legal h3{font-size:16.5px;color:var(--ink);margin:28px 0 8px}
   .legal p{margin-bottom:10px;max-width:80ch}
@@ -1337,7 +1345,7 @@ const BLOG_CSS = `<style>
 
   footer{background:var(--ink);color:#8fa4b8;padding:52px 0;font-size:14.5px}
   .foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
-  footer a{color:#a9bccd}
+  footer a{color:#a9bccd;display:inline-block;padding:10px 0}
   footer a:hover{color:#fff}
 
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
@@ -1372,7 +1380,7 @@ const BLOG_CSS = `<style>
   .post hr{border:0;border-top:1px solid var(--line);margin:38px 0}
   .post em{color:var(--body-2)}
   .post blockquote{border-left:3px solid var(--brand);padding-left:18px;margin:22px 0;color:var(--body-2)}
-  .post .backlink{display:inline-block;margin-bottom:26px;font-size:14.5px}
+  .post .backlink{display:inline-block;margin-bottom:16px;padding:10px 0;font-size:14.5px}
   .postend{margin-top:44px;padding:26px 28px;background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--r)}
   .postend p{margin:0;font-size:16px}
   .bloglist{max-width:74ch;margin:0 auto;padding:70px 0 30px}
