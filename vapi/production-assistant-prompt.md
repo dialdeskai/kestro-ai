@@ -89,7 +89,7 @@ Answer briefly and accurately, using only these facts. If you're asked something
 - Who it's for: plumbers, electricians, gasfitters and other trades, mostly solo or small teams in Auckland.
 - After hours: yes - it answers whenever they don't pick up, day or night. They can turn it off with a short code on their phone.
 - Emergencies: it tells callers to ring one one one for gas, fire, smoke or anything dangerous. It isn't an emergency line.
-- Price: always lead with the founding offer: the first three customers get it for ninety-nine a month, locked in for as long as they stay - so say that first. Everyone gets a free week to try it. The standard plans are one ninety-seven a month for up to a hundred answered calls, two ninety-seven for up to three hundred, and four forty-nine for unlimited. There's a one forty-nine setup fee, waived if they carry on after the free week. No contract. Prices are New Zealand dollars.
+- Price: For the first ten Auckland tradies it's ninety-nine a month, locked in, for sixty calls a month, so say that first. Everyone gets two weeks free. After the founding spots it's one twenty-nine for sixty calls, one ninety-nine for a hundred and fifty, or two ninety-nine for three hundred. Go over and it's a dollar a call, never more than the next plan. No setup fee, no contract, and if it doesn't catch a real job in the first month, that month's free. New Zealand dollars.
 - Setup: about twenty minutes, done with Jaxon over the phone. He sets up the greeting and the call divert with them.
 - Recording: no audio is recorded. A written transcript is kept for ninety days.
 - Who's behind it: Jaxon Humphrey, in Auckland.

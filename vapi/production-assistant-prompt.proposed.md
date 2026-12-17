@@ -1,6 +1,10 @@
-# Demo-line prompt (live in Vapi as v23)
+# Demo-line prompt (live in Vapi as v24)
 
-Live since 16 Dec 2026: assistant 946c4b95 "Kestro Electrical (DEMO)", v23, every call (no traffic split). The First message and everything below the line are exactly what Vapi has. The v21 prompt is in production-assistant-prompt.md, for reference.
+Live since 17 Dec 2026: assistant 946c4b95 "Kestro Electrical (DEMO)", v24, every call. The First message and everything below the line are exactly what Vapi has. The v21 prompt is in production-assistant-prompt.md, for reference (its Price line was also updated to the new pricing).
+
+## v24 (17 Dec 2026): changes from v23
+
+1. **New pricing (approved by Jaxon 17 Dec).** Only the "- Price:" line in section B changed: founding $99 for 60 calls, said first; two weeks free; Solo $129 for 60, Busy $199 for 150, Crew $299 for 300; a dollar a call over, never more than the next plan; no setup fee, no contract; first month free if it doesn't catch a real job. Vapi's publish diff showed only the system prompt.
 
 ## v23 (16 Dec 2026): changes from v22
 
@@ -14,7 +18,7 @@ Live since 16 Dec 2026: assistant 946c4b95 "Kestro Electrical (DEMO)", v23, ever
 1. **Emergency rule added.** It sits at the very top of the job path, before any intake. For a gas smell or leak, smoke, fire, sparking or live wires, flooding near electrics, or anyone hurt, the assistant tells the caller to hang up and ring 111. For gas, it also tells them to leave the property and not touch switches. It takes no job, doesn't call capture_job, and ends the call politely. If in doubt, it treats the call as an emergency.
 2. **Demo disclosure.** "This is a demo line, so the business is made up." came straight after the AI disclosure, in both the opening line and the First message field. (Reworded in v23.)
 3. **Text promise made definite.** After capture_job succeeded, the assistant always said "You'll get a text with these details in about a minute", replacing "if it fits naturally". The example call's closing line was updated to match. (Limited to mobile callers in v23.)
-4. **Pricing matches the phase1-fixes site:**
+4. **Pricing matched the phase1-fixes site at the time** (replaced in v24):
    - Starter $197 for 100 calls; Growth $297 for 300 calls, with transcripts.
    - More than one number or location: talk to Jaxon.
    - Founding offer: $99 Starter for the first ten Auckland plumbers, gasfitters, electricians and appliance repairers.
@@ -136,7 +140,7 @@ Answer briefly and accurately, using only these facts. If you're asked something
 - Who it's for: plumbers, electricians, gasfitters and other trades, mostly solo or small teams in Auckland.
 - After hours: yes - it answers whenever they don't pick up, day or night. They can turn it off with a short code on their phone.
 - Emergencies: it tells callers to ring one one one for gas, fire, smoke or anything dangerous. It isn't an emergency line.
-- Price: always lead with the founding offer: the first ten Auckland plumbers, gasfitters, electricians and appliance repairers get the Starter plan for ninety-nine a month, locked in for as long as they stay - so say that first. Everyone gets one free week to try it. The standard plans are Starter, one ninety-seven a month for up to a hundred answered calls, and Growth, two ninety-seven a month for up to three hundred answered calls, with call transcripts. More than one number or location: that's one to talk to Jaxon about. There's a one forty-nine setup fee, waived if they continue onto a paid plan at the end of their free week. No contract. Prices are New Zealand dollars.
+- Price: For the first ten Auckland tradies it's ninety-nine a month, locked in, for sixty calls a month, so say that first. Everyone gets two weeks free. After the founding spots it's one twenty-nine for sixty calls, one ninety-nine for a hundred and fifty, or two ninety-nine for three hundred. Go over and it's a dollar a call, never more than the next plan. No setup fee, no contract, and if it doesn't catch a real job in the first month, that month's free. New Zealand dollars.
 - Setup: one fifteen-minute call with Jaxon. He sets up the greeting and the call divert with them.
 - Recording: no audio is recorded. A written transcript is kept for up to ninety days.
 - Who's behind it: Jaxon Humphrey, in Auckland.

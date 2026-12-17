@@ -91,6 +91,12 @@ for the demo line and Cloudflare Web Analytics.
 - Terms: Unlimited plan removed (call allowance line and fair-use paragraph); founding customers
   "three" to "ten". No other legal text changed.
 
+## 2026-12-17 — Vapi demo assistant v24 (applied in Vapi, pricing approved by Jaxon)
+- Assistant 946c4b95 published as v24 ("New pricing: Solo/Busy/Crew, two weeks free, no setup fee"); every call goes to it.
+- Only the "- Price:" line changed: founding $99 for 60 calls (said first), two weeks free, Solo $129/60, Busy $199/150, Crew $299/300, $1 a call over (never more than the next plan), no setup fee, no contract, first month free if no real job. Vapi's publish diff showed only the system prompt.
+- vapi/production-assistant-prompt.proposed.md matches v24; vapi/production-assistant-prompt.md (v21 reference) got the same Price line.
+- Rollback: Vapi dashboard > assistant > version history > Restore v23, or route 100% of traffic to v23.
+
 ## 2026-12-16 — Vapi demo assistant v23 (applied in Vapi)
 - Assistant 946c4b95 "Kestro Electrical (DEMO)" published as v23 ("Mobile-only text promise, demo line wording, up to 90 days"). Every call goes to it (no traffic split).
 - Text promise now "if you're on a mobile" (job-path line, example call, sales-lead success line): landlines, hidden numbers and a 4th demo text in a day go to Jaxon instead.
