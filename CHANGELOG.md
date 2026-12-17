@@ -5,6 +5,21 @@
 Rollback point: tag `live-2026-12-15` is exactly what was live on kestro.co.nz on 15 Dec 2026
 (the live /try page was checked byte-for-byte against it).
 
+### New pricing (17 Dec 2026, approved by Jaxon)
+- Plans: Solo $129 (60 answered calls), Busy $199 (150), Crew $299 (300, up to 3 numbers);
+  founding $99 for 60 calls, locked in. Three cards again (grid back to 3 columns). Schema price
+  range $99–$299.
+- No setup fee anywhere (the $149 block, founding box, /try and Terms paragraph removed).
+- Free trial: 14 days or the first 20 answered calls, whichever is later. Every "free week" is now
+  "free trial" (nav, buttons, form, lead text and email subject) or "two weeks free" (blog).
+- Over the limit: $1 a call, never more than the next plan up; texts at 80% and 100%. Guarantee:
+  no real job in the first 30 days of paid service, first paid month free. Both on the pricing
+  section, FAQ "What does it cost me" and Terms.
+- Terms: trial, new Guarantee section, Call allowances rewritten (15-second rule, $1 extras, Crew
+  fair use), founding paragraph says 60 calls and a $199 monthly cap.
+- Calculator verdict now compares against Solo ($129). Growth's "Written transcript of every
+  call" and "Priority support" are not on the new cards.
+
 ### Copy fixes (16 Dec 2026)
 - Turning the divert off: "one short code" was wrong on Spark once the busy divert is set (Spark
   cancels each divert separately; One NZ's `##002#` clears them all). Now "a short code ... (one code
